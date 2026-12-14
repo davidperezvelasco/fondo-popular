@@ -56,7 +56,8 @@ function fechaLarga(iso) {
   return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 function parseHash(hash) {
-  const bruto = String(hash || '').replace(/^#\/?/, '');
+  const fuente = hash === undefined ? (typeof location !== 'undefined' ? location.hash : '') : hash;
+  const bruto = String(fuente || '').replace(/^#\/?/, '');
   const [camino, query] = bruto.split('?');
   const partes = camino.split('/').filter(Boolean);
   let params;
