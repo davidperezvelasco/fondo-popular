@@ -96,7 +96,7 @@ function qs(objeto) {
   return s ? '?' + s : '';
 }
 function pct(valor, decimales = 0) {
-  if (valor === null || valor === undefined || valor === '') return '?';
+  if (valor === null || valor === undefined || valor === '') return '—';
   const n = Number(valor);
   if (!Number.isFinite(n)) return '—';
   return (decimales ? n.toFixed(decimales).replace('.', ',') : String(Math.round(n))) + ' %';
@@ -792,7 +792,7 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'tarjeta-cabecera' },
           h('div', null,
             h('h2', null, 'Clasificaci?n final estimada'),
-            h('p', { class: 'sub', style: 'margin-top:3px' }, 'Media de ' + (filasSim[0].simulaciones || '?') + ' simulaciones del resto de la temporada' + (calculado ? ' ? calculada el ' + calculado : ''))),
+            h('p', { class: 'sub', style: 'margin-top:3px' }, 'Media de ' + (filasSim[0].simulaciones || '—') + ' simulaciones del resto de la temporada' + (calculado ? ' · calculada el ' + calculado : ''))),
           h('span', { class: 'sub' }, filasSim[0].partidos_pendientes !== null && filasSim[0].partidos_pendientes !== undefined ? filasSim[0].partidos_pendientes + ' partidos pendientes' : '')),
         h('div', { class: 'tabla-scroll' },
           h('table', { class: 'tabla' },
@@ -810,10 +810,10 @@ async function vistaCompeticion(cont, token, ruta) {
                 h('td', null, Number(f.posicion_esperada).toFixed(2).replace('.', ',')),
                 h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' }, escudo(f.equipo), h('span', null, f.equipo))),
                 h('td', { class: 'pts' }, Number(f.puntos_medios).toFixed(1).replace('.', ',')),
-                h('td', null, probs.length ? pct(probs[0], 1) : '?'),
-                h('td', null, maxI >= 0 ? (maxI + 1) + '? (' + pct(probs[maxI], 1) + ')' : '?'));
+                h('td', null, probs.length ? pct(probs[0], 1) : '—'),
+                h('td', null, maxI >= 0 ? (maxI + 1) + 'º (' + pct(probs[maxI], 1) + ')' : '—'));
             })))), 
-        h('div', { class: 'nota-tabla' }, 'Estimaci?n propia por Monte Carlo; no es un resultado oficial. ' + (filasSim[0].partidos_deducidos ? filasSim[0].partidos_deducidos + ' partidos deducidos del formato de liga.' : '')));
+        h('div', { class: 'nota-tabla' }, 'Estimación propia por Monte Carlo; no es un resultado oficial. ' + (filasSim[0].partidos_deducidos ? filasSim[0].partidos_deducidos + ' partidos deducidos del formato de liga.' : '')));
     }
   }
 
@@ -1164,7 +1164,7 @@ async function vistaEquipo(cont, token, ruta) {
 }
 
 async function vistaJugador(cont, token, ruta) {
-  cont.appendChild(cargando('Cargando ficha?'));
+  cont.appendChild(cargando('Cargando ficha…'));
   const id = ruta.id;
   let d = null; let error = null;
   try { d = await apiGet('/ficha/jugador/' + id); } catch (e) { error = e; }
@@ -1184,7 +1184,7 @@ async function vistaJugador(cont, token, ruta) {
     const cols = Object.keys(v[0] || {}).slice(0, 8);
     const cabeceraTabla = h('thead', null, h('tr', null, cols.map((col) => h('th', { scope: 'col', class: 'eq' }, col.replaceAll('_', ' ')))));
     const cuerpoTabla = h('tbody', null, v.slice(0, 20).map((fila) =>
-      h('tr', null, cols.map((col) => h('td', { class: 'eq' }, fila[col] === null || fila[col] === undefined ? '?' : String(fila[col]))))));
+      h('tr', null, cols.map((col) => h('td', { class: 'eq' }, fila[col] === null || fila[col] === undefined ? '—' : String(fila[col]))))));
     filas.push(h('section', { class: 'tarjeta' },
       h('div', { class: 'tarjeta-cabecera' }, h('h2', null, k.replaceAll('_', ' '))),
       h('div', { class: 'tabla-scroll' }, h('table', { class: 'tabla' }, cabeceraTabla, cuerpoTabla))));
