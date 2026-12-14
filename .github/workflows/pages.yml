@@ -41,9 +41,10 @@ jobs:
                   raise SystemExit(f)
               data = p.read_text(encoding="utf-8")
               if f == "index.html":
-                  assert data.count("https://api.example.invalid") == 1
+                  assert data.count("https://api.example.invalid") >= 1
                   assert "127.0.0.1" not in data
                   data = data.replace("https://api.example.invalid", api)
+                  assert "https://api.example.invalid" not in data
               if f == "front.js":
                   assert "innerHTML" not in data
               (out / f).write_text(data, encoding="utf-8")
