@@ -26,6 +26,7 @@ jobs:
       - name: Preparar solo la carcasa pública
         env:
           API_ORIGIN: ${{ vars.API_ORIGIN }}
+          VERSION: ${{ github.run_id }}
         run: |
           python3 - <<'PY'
           import json, os, re, shutil
@@ -41,6 +42,7 @@ jobs:
                   raise SystemExit(f)
               data = p.read_text(encoding="utf-8")
               if f == "index.html":
+                  data = data.replace("__VERSION__", os.environ.get("VERSION", "0"))
                   assert data.count("https://api.example.invalid") >= 1
                   assert "127.0.0.1" not in data
                   data = data.replace("https://api.example.invalid", api)
