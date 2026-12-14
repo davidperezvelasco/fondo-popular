@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+  --fondo: oklch(.95 .004 250); --panel: white; --texto: oklch(.24 .012 250);
+  --suave: oklch(.38 .010 250); --borde: oklch(.88 .005 250);
+  --barra: oklch(.18 .012 250); --tiza: oklch(.98 .003 250);
+  --acento: oklch(.42 .105 215); --realce: oklch(.93 .030 215);
+  --aviso: oklch(.38 .080 75); --marca: oklch(.82 .088 185); --fila: 12px;
+  --alto-barra-inferior: 0px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: oklch(.18 .012 250); --panel: oklch(.24 .012 250);
+    --texto: oklch(.98 .003 250); --suave: oklch(.82 .006 250);
+    --borde: oklch(.41 .010 250); --realce: oklch(.32 .04 215);
+    --acento: var(--marca); --aviso: oklch(.80 .130 75) }
+}
+* { box-sizing: border-box }
+html, body { overflow-x: hidden; overflow-x: clip }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+  font: 15px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+body.compacto { --fila: 6px }
+header { background: var(--barra); color: var(--tiza) }
+main, nav { max-width: 790px; margin: auto; padding: 0 14px }
+main { padding-bottom: calc(40px + var(--alto-barra-inferior)) }
+nav, #acciones, .titulo-grupo, .acciones-cabecera { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+nav { min-height: 60px }
+a, button { color: var(--acento); font: inherit; font-size: 14px; font-weight: 650;
+  display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+a:hover { text-decoration: underline }
+button { cursor: pointer; padding: 0 8px; border: 0; background: none }
+nav a, nav button { color: inherit }
+.marca { margin-right: auto; font-size: 16px; letter-spacing: -.4px }
+.marca span { color: var(--barra); background: var(--marca); padding: 3px 6px; border-radius: 4px;
+  margin-right: 8px; font-weight: 900; transform: skew(-7deg) }
+button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px }
+nav :focus-visible { outline-color: var(--marca) }
+[hidden] { display: none }
+.saltar { position: absolute; left: 8px; top: -60px; z-index: 20; background: var(--panel);
+  color: var(--texto); padding: 10px 14px; border-radius: 6px }
+.saltar:focus-visible { top: 8px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+#recargar { margin-left: auto }
+#estado, small, .meta { font-size: 13px; color: var(--suave) }
+#estado { margin: 0 }
+#estado.aviso { padding: 9px 12px; border-left: 3px solid var(--aviso); background: var(--panel) }
+h1 { margin: 18px 0 4px; font-size: clamp(23px, 5vw, 32px); line-height: 1.15; letter-spacing: -.7px }
+h2 { font-size: 17px; margin: 18px 0 8px }
+h3 { font-size: 15px; margin: 16px 0 4px }
+.cabecera-vista .meta { margin: 0 0 8px }
+article, .tabla-wrap, .ficha, .guardados-lista, .resumen { background: var(--panel); border-radius: 9px; margin-top: 12px }
+article { padding: 0 14px 6px }
+.titulo-grupo { padding-top: 12px; gap: 4px 14px }
+.titulo-grupo a { min-height: 44px; flex: 1 1 124px }
+.titulo-grupo a:last-child { flex: 0 0 auto }
+.partido, .gol { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px; align-items: center; border-top: 1px solid var(--borde); padding: var(--fila) 0;
+  width: 100%; min-height: 52px; font-size: 14px; font-weight: 550; color: var(--texto) }
+.nombre-equipo { display: flex; align-items: center; gap: 2px; min-width: 0 }
+.partido > .nombre-equipo:first-child { justify-content: flex-end; text-align: right }
+.estrella-mini { min-width: 36px; min-height: 36px; padding: 0; justify-content: center; font-size: 18px }
+.marcador { min-width: 54px; text-align: center; font-size: 17px; font-weight: 750 }
+.marcador small { display: block; font-size: 11px; font-weight: 500; max-width: 66px; margin: auto }
+.marcador b { display: block; border-radius: 5px; background: var(--barra); color: var(--tiza); padding: 4px }
+.marcador a { color: inherit; min-height: 44px; justify-content: center }
+.marcador a small { color: var(--acento); font-weight: 700 }
+.acciones-partido { display: flex; justify-content: flex-end; padding: 2px 0 8px }
+.estrella { border: 1px solid var(--borde); border-radius: 6px; padding: 0 12px; background: var(--panel) }
+.acciones-cabecera { gap: 8px 14px; margin-top: 4px }
+.tabla-wrap { overflow-x: auto; max-width: 100%; min-width: 0 }
+table { border-spacing: 0; width: 100%; font-size: 14px; border-collapse: separate }
+th, td { text-align: right; padding: calc(var(--fila) * .75) 9px; border-bottom: 1px solid var(--borde); white-space: nowrap }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--panel); z-index: 1 }
+th { font-size: 13px; color: var(--suave) }
+td:last-child { font-weight: 750 }
+td .posicion { display: inline-block; min-width: 24px; color: var(--suave) }
+.sin-dato { font-size: 12px; font-weight: 500; color: var(--suave) }
+.meta-antes-tabla { font-size: 13px; color: var(--suave); margin: 0 0 4px }
+.ficha { padding: 18px 14px }
+.ficha .partido { border: 0; font-size: 16px; font-weight: 700 }
+.ficha b { font-size: 24px; padding: 6px 12px }
+.gol { grid-template-columns: 72px 1fr; min-height: 36px }
+.gol strong { color: var(--acento) }
+.enlaces { display: flex; gap: 10px; flex-wrap: wrap }
+.enlaces a { padding: 0 12px; margin-top: 12px; background: var(--realce); border-radius: 6px }
+.pestanas { display: flex; gap: 4px; flex-wrap: wrap; padding: 0; min-height: 0; margin: 8px 0 4px }
+.pestanas a { padding: 0 12px; background: var(--realce); border-radius: 6px }
+.pestanas a[aria-current=page] { background: var(--barra); color: var(--tiza); text-decoration: underline; text-underline-offset: 4px }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin: 10px 0 4px }
+.filtros label, .herramientas label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 650 }
+select, input[type=date], input[type=number], input[type=file] { font: inherit; font-size: 14px;
+  min-height: 44px; padding: 8px; border: 1px solid var(--borde); border-radius: 6px;
+  background: var(--panel); color: var(--texto); max-width: 100% }
+.boton-primario { background: var(--realce); border-radius: 6px; padding: 0 14px; border: 1px solid var(--borde) }
+.boton-peligro { border: 1px solid var(--borde); border-radius: 6px; padding: 0 14px }
+.resumen { margin: 0; padding: 6px 14px }
+.resumen-fila { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+  padding: 10px 0; border-bottom: 1px solid var(--borde) }
+.resumen-fila:last-child { border-bottom: 0 }
+.resumen dt { font-weight: 650 }
+.resumen dd { margin: 0; font-weight: 750 }
+.resumen-detalle { font-size: 13px; color: var(--suave); flex-basis: 100% }
+.guardados-lista { padding: 4px 14px }
+.guardado-fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 10px 0; border-bottom: 1px solid var(--borde) }
+.guardado-fila:last-child { border-bottom: 0 }
+.guardado-texto { display: flex; flex-direction: column; flex: 1 1 180px; min-width: 0 }
+.boton-quitar { border: 1px solid var(--borde); border-radius: 6px; padding: 0 12px }
+.herramientas { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end }
+.barra-inferior { display: none }
+@media (max-width: 640px) {
+  :root { --alto-barra-inferior: 64px }
+  .barra-inferior { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    max-width: none; margin: 0; padding: 0 8px calc(4px + env(safe-area-inset-bottom));
+    background: var(--barra); color: var(--tiza); justify-content: space-around }
+  .barra-inferior a { color: inherit; flex: 1 1 0; justify-content: center; min-height: 56px; border-radius: 6px }
+  .barra-inferior a[aria-current=page] { text-decoration: underline; text-underline-offset: 4px; background: var(--panel); color: var(--texto) }
+  header nav { gap: 8px }
+  .marca { font-size: 14px }
+  .partido { gap: 6px }
+}
+@media print {
+  header, .barra-inferior, #acciones, .filtros, .pestanas, .estrella, .estrella-mini { display: none }
+  body { background: white; color: black }
+}

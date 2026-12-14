@@ -1,0 +1,71 @@
+# Fondo Popular · despliegue en GitHub Pages desde un repositorio limpio.
+# Solo se publica el directorio estático (_site): index.html, estilo.css,
+# front.js, config.json generado e instantanea/ si el repo la trae.
+# Sin muestra de laboratorio, sin scripts locales y sin capturas.
+# Aislamiento: este workflow vive en el repo público de Pages. El repo
+# privado de facylf no se toca; las instantáneas llegan aquí copiadas
+# y ya escaneadas por scripts/genera-instantanea-publica.mjs.
+name: Fondo Popular
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Preparar solo la carcasa pública
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shutil
+          from pathlib import Path
+          api = os.environ["API_ORIGIN"]
+          if not re.fullmatch(r"https://(?:servidor\.tail4263a0\.ts\.net|api\.[a-z0-9-]+(?:\.[a-z0-9-]+)+)", api):
+              raise SystemExit("Configura el origen HTTPS aprobado (vars.API_ORIGIN)")
+          out = Path("_site")
+          out.mkdir()
+          for f in ("index.html", "estilo.css", "front.js"):
+              p = Path(f)
+              if p.is_symlink() or not p.is_file():
+                  raise SystemExit(f)
+              data = p.read_text(encoding="utf-8")
+              if f == "index.html":
+                  assert data.count("https://api.example.invalid") == 1
+                  assert "127.0.0.1" not in data
+                  data = data.replace("https://api.example.invalid", api)
+              if f == "front.js":
+                  assert "innerHTML" not in data
+              (out / f).write_text(data, encoding="utf-8")
+          (out / "config.json").write_text(
+              json.dumps({"api": api + "/api/v1", "instantanea": "./instantanea"}),
+              encoding="utf-8")
+          inst = Path("instantanea")
+          if inst.is_dir():
+              shutil.copytree(inst, out / "instantanea")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  desplegar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
