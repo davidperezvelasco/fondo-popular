@@ -261,7 +261,8 @@ a.tarjeta-comp:hover { border-color: var(--borde-fuerte); text-decoration: none;
 .resumen-card { padding: 11px 14px; display: flex; flex-direction: column; gap: 2px; }
 .resumen-card .etiqueta { font-size: 10px; }
 .comp-columnas { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr); gap: 18px; align-items: start; }
-.tabla-scroll { overflow-x: auto; }
+.tabla-scroll { overflow-x: auto; max-width: 100%; }
+.comp-columnas > *, .acta-columnas > *, .rejilla-2 > *, .rejilla-3 > *, .esta-semana > *, .lado-grid > * { min-width: 0; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabla caption { text-align: left; padding: 0 0 8px; color: var(--texto-suave); font-size: 12px; }
 .tabla th {
@@ -411,7 +412,7 @@ details.grupo-prox .contenido-grupo { padding: 4px 0; }
   .marcador-numero { font-size: 30px; }
   .evento { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); padding: 8px 10px; }
   .tabla { font-size: 13px; min-width: 560px; }
-  .tabla-scroll { margin: 0 -14px; padding: 0 14px; }
+  .tabla-scroll { margin: 0; padding: 0; }
   .comp-titulo { padding: 14px 14px 10px; }
   .comp-progreso { padding: 0 14px 10px; }
   .pestanas { padding: 0 6px; }
