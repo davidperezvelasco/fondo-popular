@@ -1,39 +1,19 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tema="claro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- CSP estricta compatible con GitHub Pages (sin cabeceras de servidor).
-       El workflow sustituye https://api.example.invalid por vars.API_ORIGIN
-       y genera config.json con esa misma base. frame-ancestors no vale en
-       meta: el no encuadre total lo dan las cabeceras del borde si se usa
-       dominio propio; aquí se deja constancia en el informe de despliegue. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.example.invalid; img-src 'none'; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example.invalid; img-src 'none'; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>Fondo Popular · Resultados</title>
+  <title>Fondo Popular · Fútbol federado de Castilla y León y Extremadura</title>
+  <meta name="description" content="Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.">
   <link rel="stylesheet" href="./estilo.css">
   <script defer src="./front.js"></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <header><nav aria-label="Principal">
-    <a href="#hoy" class="marca" data-nav="hoy"><span aria-hidden="true">FP</span>Fondo Popular</a>
-    <a href="#guardados" data-nav="guardados">Guardados<span id="contador-guardados"></span></a>
-    <button type="button" id="densidad" aria-pressed="false">Compacto</button>
-  </nav></header>
-  <main id="contenido">
-    <div id="acciones">
-      <button id="recargar" type="button">Actualizar</button>
-    </div>
-    <p id="estado" role="status">Cargando resultados…</p>
-    <section id="vista" aria-label="Resultados"></section>
-    <noscript>Activa JavaScript para consultar las jornadas.</noscript>
-  </main>
-  <nav class="barra-inferior" aria-label="Navegación inferior">
-    <a href="#hoy" data-nav="hoy">Hoy</a>
-    <a href="#hoy" id="enlace-competicion-inferior" data-nav="competicion">Competición</a>
-    <a href="#guardados" data-nav="guardados">Guardados</a>
-  </nav>
+  <div id="app"></div>
+  <noscript>Activa JavaScript para consultar resultados y clasificaciones.</noscript>
 </body>
 </html>
