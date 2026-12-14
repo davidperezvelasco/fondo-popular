@@ -591,8 +591,13 @@ async function vistaCompeticion(cont, token, ruta) {
   const jSel = ruta.jornada || jornadaActual;
   let jornadaDatos = null;
   let errorJornada = null;
+  let jornadaSiguiente = null;
   try { jornadaDatos = await apiGet('/publico/jornada/' + id + '/' + jSel); } catch (e) { errorJornada = e; }
   if (token !== tokenRender) return;
+  if (jornadaDatos && !(jornadaDatos.partidos || []).some((p) => p.goles_local === null || p.goles_local === undefined)) {
+    try { jornadaSiguiente = await apiGet('/publico/jornada/' + id + '/' + (jSel + 1)); } catch { jornadaSiguiente = null; }
+    if (token !== tokenRender) return;
+  }
   let stats = null;
   if (tab === 'estadisticas') {
     try { stats = await apiGet('/estadisticas/competicion/' + id); } catch (e) { stats = { error: e }; }
@@ -688,7 +693,8 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'))));
 
   const ultimoRes = (jornadaDatos && jornadaDatos.partidos || []).filter((p) => p.goles_local !== null && p.goles_local !== undefined).slice(-1)[0];
-  const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => p.goles_local === null || p.goles_local === undefined);
+  const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => p.goles_local === null || p.goles_local === undefined)
+    || (jornadaSiguiente && (jornadaSiguiente.partidos || [])[0]) || null;
   const resumen = h('div', { class: 'resumen-cards' },
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
@@ -785,14 +791,14 @@ async function vistaCompeticion(cont, token, ruta) {
   } else if (tab === 'final') {
     const filasSim = (simMap && simMap.get(id)) || [];
     if (!filasSim.length) {
-      cuerpo = aviso('Todav?a no hay una clasificaci?n final estimada publicada para este grupo.', 'info');
+      cuerpo = aviso('Todavía no hay una clasificación final estimada publicada para este grupo.', 'info');
     } else {
       const calculado = filasSim[0].calculado_en ? new Date(filasSim[0].calculado_en).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
       const filas = filasSim.slice().sort((a, b) => a.posicion_esperada - b.posicion_esperada);
       cuerpo = h('section', { class: 'tarjeta' },
         h('div', { class: 'tarjeta-cabecera' },
           h('div', null,
-            h('h2', null, 'Clasificaci?n final estimada'),
+            h('h2', null, 'Clasificación final estimada'),
             h('p', { class: 'sub', style: 'margin-top:3px' }, 'Media de ' + (filasSim[0].simulaciones || '—') + ' simulaciones del resto de la temporada' + (calculado ? ' · calculada el ' + calculado : ''))),
           h('span', { class: 'sub' }, filasSim[0].partidos_pendientes !== null && filasSim[0].partidos_pendientes !== undefined ? filasSim[0].partidos_pendientes + ' partidos pendientes' : '')),
         h('div', { class: 'tabla-scroll' },
@@ -803,7 +809,7 @@ async function vistaCompeticion(cont, token, ruta) {
                 h('th', { scope: 'col', class: 'eq' }, 'Equipo'),
                 h('th', { scope: 'col' }, 'Puntos medios'),
                 h('th', { scope: 'col' }, 'Prob. 1?'),
-                h('th', { scope: 'col' }, 'Puesto m?s probable'))),
+                h('th', { scope: 'col' }, 'Puesto más probable'))),
             h('tbody', null, filas.map((f) => {
               const probs = Array.isArray(f.prob_posiciones) ? f.prob_posiciones.map(Number) : [];
               const maxI = probs.reduce((me, v, i) => (v > me.v ? { i, v } : me), { i: -1, v: -1 }).i;
@@ -880,9 +886,9 @@ async function vistaPartido(cont, token, ruta) {
   const tipoEvento = (ev) => {
     const t = String(ev.tipo || '').toLowerCase();
     if (t === 'gol') return { texto: ev.subtipo === 'penalti' ? 'Gol de penalti' : (ev.subtipo === 'propia' ? 'Gol en propia puerta' : 'Gol'), badge: '⚽' };
-    if (t === 'amarilla') return { texto: 'Tarjeta amarilla', badge: 'A', clase: 'tarjeta-a' };
-    if (t === 'roja' || t === 'doble_amarilla') return { texto: 'Tarjeta roja', badge: 'R', clase: 'tarjeta-r' };
-    if (t === 'cambio' || t === 'sustitucion') return { texto: 'Cambio', badge: '⇄', clase: 'cambio' };
+    if (t === 'amarilla' || t === 'tarjeta_amarilla') return { texto: 'Tarjeta amarilla', badge: 'A', clase: 'tarjeta-a' };
+    if (t === 'roja' || t === 'tarjeta_roja' || t === 'doble_amarilla' || t === 'segunda_amarilla') return { texto: 'Tarjeta roja', badge: 'R', clase: 'tarjeta-r' };
+    if (t === 'cambio' || t === 'sustitucion' || t === 'sustitución') return { texto: 'Cambio', badge: '⇄', clase: 'cambio' };
     return { texto: ev.tipo || 'Evento', badge: '•', clase: 'cambio' };
   };
   const cronologia = h('section', { class: 'tarjeta' },
