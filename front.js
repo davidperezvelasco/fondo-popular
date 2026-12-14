@@ -703,7 +703,7 @@ async function vistaCompeticion(cont, token, ruta) {
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Próximo partido'),
       proximo ? h('strong', null, proximo.local + ' — ' + proximo.visitante) : h('span', { class: 'muted' }, 'Sin próximo partido en esta jornada'),
-      proximo ? h('span', { class: 'sub' }, fechaCorta(proximo.fecha) + (proximo.hora ? ' · ' + proximo.hora : ' · hora sin confirmar') + ' · J' + jSel) : null));
+      proximo ? h('span', { class: 'sub' }, fechaCorta(proximo.fecha) + (proximo.hora ? ' · ' + proximo.hora : ' · hora sin confirmar') + ' · J' + (proximo.jornada || (jornadaSiguiente ? jSel + 1 : jSel))) : null));
 
   const tablaCard = h('section', { class: 'tarjeta' },
     h('div', { class: 'tarjeta-cabecera' },
@@ -1003,10 +1003,40 @@ async function vistaCalendario(cont, token, ruta) {
   const texto = params.get('texto') || '';
   const pagina = Math.max(1, Number(params.get('pagina') || 1) || 1);
   const preds = await cargaPredicciones().catch(() => new Map());
-  const consulta = '/calendario' + qs({ federacion: fed, temporada: '2026-27', desde, hasta, texto, pagina, porPagina: 100 });
-  let sobre = null;
+  await obtenerConfig();
+  const dias = [];
+  {
+    const d0 = new Date(desde + 'T12:00:00Z');
+    const d1 = new Date(hasta + 'T12:00:00Z');
+    if (Number.isFinite(d0.getTime()) && Number.isFinite(d1.getTime()) && d0 <= d1) {
+      const span = Math.round((d1 - d0) / 86400000) + 1;
+      if (span >= 1 && span <= 10) {
+        for (let i = 0; i < span; i += 1) dias.push(sumaDias(desde, i));
+      }
+    }
+  }
+  let partidos = [];
+  let pag = {};
+  let hayMasDia = false;
   let error = null;
-  try { await obtenerConfig(); sobre = await pide(API + consulta); } catch (e) { error = e; }
+  try {
+    if (dias.length) {
+      const sobres = await Promise.all(dias.map((d) => pide(API + '/calendario' + qs({
+        federacion: fed, temporada: '2026-27', desde: d, hasta: d, texto, pagina: 1, porPagina: 100,
+      })).catch(() => null)));
+      if (sobres.some((s) => !s)) error = new Error('calendario');
+      for (const s of sobres.filter(Boolean)) {
+        partidos.push(...(Array.isArray(s.datos) ? s.datos : []));
+        if (s.paginacion && s.paginacion.hayMas) hayMasDia = true;
+      }
+      const vistos = new Set();
+      partidos = partidos.filter((m) => { if (vistos.has(m.partido_id)) return false; vistos.add(m.partido_id); return true; });
+    } else {
+      const sobre = await pide(API + '/calendario' + qs({ federacion: fed, temporada: '2026-27', desde, hasta, texto, pagina, porPagina: 100 }));
+      partidos = Array.isArray(sobre.datos) ? sobre.datos : [];
+      pag = sobre.paginacion || {};
+    }
+  } catch (e) { error = e; }
   if (token !== tokenRender) return;
   vacia(cont);
   const selectFed = h('select', { name: 'fed' },
@@ -1029,19 +1059,17 @@ async function vistaCalendario(cont, token, ruta) {
   const cabecera = h('div', null,
     h('h1', null, 'Calendario'),
     h('p', { class: 'sub', style: 'margin-top:4px' }, 'Partidos de la temporada 2026-27 entre ' + fechaCorta(desde) + ' y ' + fechaCorta(hasta)));
-  if (error || !sobre) {
+  if (error) {
     cont.appendChild(h('div', { class: 'pila' }, migas(enlace('/', null, 'Inicio'), h('span', null, 'Calendario')), cabecera, form, aviso('No se pudo cargar el calendario en este momento.', 'error')));
     return;
   }
-  const partidos = Array.isArray(sobre.datos) ? sobre.datos : (sobre.partidos || []);
-  const pag = sobre.paginacion || {};
   const porDia = new Map();
   for (const m of partidos) {
     const f = m.fecha || m.fecha_prevista || '';
     if (!porDia.has(f)) porDia.set(f, []);
     porDia.get(f).push(m);
   }
-  const fechas = [...porDia.keys()].sort().reverse();
+  const fechas = [...porDia.keys()].sort();
   const lista = fechas.length ? h('div', { class: 'lista-fechas' }, fechas.map((f) => h('section', null,
     h('div', { class: 'cabecera-fecha' }, h('h3', null, fechaLarga(f)), h('span', { class: 'sub' }, porDia.get(f).length + ' partidos')),
     h('div', { class: 'tarjeta' }, porDia.get(f).map((m) => tarjetaResumenPartido(m, preds.get(Number(m.partido_id)))))))) :
@@ -1053,8 +1081,8 @@ async function vistaCalendario(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Calendario')),
     cabecera, form,
-    h('p', { class: 'sub' }, partidos.length + ' partidos mostrados' + (texto ? ' que coinciden con «' + texto + '»' : '')),
-    lista, (pagina > 1 || pag.hayMas) ? paginacion : null));
+    h('p', { class: 'sub' }, partidos.length + ' partidos mostrados' + (texto ? ' que coinciden con «' + texto + '»' : '') + (hayMasDia ? ' · algún día supera los 100 partidos del límite por página' : '')),
+    lista, (!dias.length && (pagina > 1 || pag.hayMas)) ? paginacion : null));
 }
 
 async function vistaBuscar(cont, token, ruta) {
