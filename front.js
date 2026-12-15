@@ -1277,7 +1277,7 @@ async function vistaPartido(cont, token, ruta) {
       'Goles esperados: ' + Number(pred.xg_local).toFixed(2).replace('.', ',') + ' - ' + Number(pred.xg_visitante).toFixed(2).replace('.', ',')
       + (pred.p_over25 !== null && pred.p_over25 !== undefined ? ' · Más de 2,5 goles: ' + pct(pred.p_over25, 0) : '')
       + (pred.p_btts !== null && pred.p_btts !== undefined ? ' · Marcan ambos: ' + pct(pred.p_btts, 0) : '')) : null,
-    pred ? pintaMatriz(pred) : null) : h('section', { class: 'tarjeta tarjeta-pad' }, h('p', { class: 'muted' }, 'Sin pronóstico publicado para este partido.'));
+    pred ? pintaMatriz(pred) : null) : null;
 
   const eventos = acta && Array.isArray(acta.eventos) ? acta.eventos : [];
   const minutoTxt = (ev) => (ev.minuto === null || ev.minuto === undefined ? '—' : String(ev.minuto) + (ev.minuto_extra ? '+' + ev.minuto_extra : '') + "'");
