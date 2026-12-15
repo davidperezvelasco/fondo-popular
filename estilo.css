@@ -382,6 +382,63 @@ details.grupo-prox summary span { font-size: 12px; color: var(--texto-suave); }
 details.grupo-prox[open] summary { border-bottom: 1px solid var(--borde); }
 details.grupo-prox .contenido-grupo { padding: 4px 0; }
 
+/* Escudos reales */
+.escudo.con-escudo { background: #fff !important; padding: 2px; overflow: hidden; border: 1px solid var(--borde); }
+.escudo.con-escudo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.escudo-grande.con-escudo { padding: 4px; }
+.escudo-grande-xl.con-escudo { padding: 5px; }
+
+/* Portada: buscador y seguimiento */
+.buscador-hero { display: flex; gap: 8px; margin: 6px 0 4px; max-width: 600px; }
+.buscador-hero-input {
+  flex: 1; min-width: 0; height: 46px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-lg);
+  padding: 0 14px; background: var(--fondo); color: var(--texto);
+}
+.buscador-hero-input:focus { border-color: var(--accion); outline: none; }
+.tarjeta-seguimiento { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.seguimiento-cabecera { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.seguimiento-titulo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.seguimiento-nombre { font-weight: 800; font-size: 16px; color: var(--texto); }
+.seguimiento-nombre:hover { color: var(--accion); }
+.seguimiento-datos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--texto-suave); }
+.seguimiento-datos strong { color: var(--texto); }
+.seguimiento-linea { display: flex; flex-direction: column; gap: 2px; padding-top: 9px; border-top: 1px solid var(--borde); }
+.seguimiento-valor { font-size: 14px; font-weight: 700; color: var(--texto); }
+a.seguimiento-valor:hover { color: var(--accion); }
+
+/* Filtros jerárquicos */
+.filtros-jerarquicos { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: flex-end; }
+.filtros-paso { display: flex; align-items: flex-end; gap: 7px; min-width: 145px; flex: 1 1 145px; }
+.filtros-paso .campo { flex: 1; min-width: 120px; }
+.paso-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accion-suave); color: var(--accion);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none;
+  margin-bottom: 10px;
+}
+.filtros-buscar { flex: 2 1 220px; }
+.filtros-buscar .campo { min-width: 160px; }
+.forma-toggle { display: inline-flex; gap: 4px; }
+.forma-toggle .boton-secundario { min-height: 32px; padding: 0 9px; font-size: 12px; }
+.forma { flex-wrap: wrap; }
+
+/* Matriz de resultados probables */
+.matriz-caja { margin-top: 14px; border-top: 1px solid var(--borde); padding-top: 12px; }
+.matriz-caja summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--texto); margin-bottom: 6px; }
+.matriz { border-collapse: collapse; font-size: 11px; width: max-content; min-width: 100%; }
+.matriz caption { text-align: left; color: var(--texto-suave); font-size: 12px; padding-bottom: 6px; }
+.matriz th { color: var(--texto-suave); font-weight: 600; padding: 3px 5px; text-align: center; font-size: 11px; }
+.matriz-eje { background: var(--fondo-sutil); border-radius: 4px; }
+.matriz-celda { width: 42px; height: 28px; text-align: center; color: var(--texto); font-variant-numeric: tabular-nums; border: 1px solid var(--fondo-elevado); }
+.matriz-fuerte { color: #fff; }
+.matriz-marca { outline: 2px solid var(--texto); outline-offset: -2px; font-weight: 800; }
+.pred-resumen { margin-top: 6px; font-size: 14px; color: var(--texto-medio); }
+.temporada-partidos { border-top: 1px solid var(--borde); }
+.temporada-partidos > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; font-size: 14px; color: var(--accion); }
+.temporada-partidos[open] > summary { border-bottom: 1px solid var(--borde); }
+.cuerpo-tecnico { background: var(--fondo-sutil); }
+.equipo-nombre { color: inherit; font-weight: 600; }
+.equipo-nombre:hover { color: var(--accion); }
+
 /* Pie */
 .pie { border-top: 1px solid var(--borde); background: var(--fondo-elevado); margin-top: 28px; }
 .pie-interno { max-width: var(--ancho); margin: 0 auto; padding: 22px 20px 34px; display: flex; flex-direction: column; gap: 8px; color: var(--texto-suave); font-size: 12px; }
@@ -416,4 +473,7 @@ details.grupo-prox .contenido-grupo { padding: 4px 0; }
   .comp-titulo { padding: 14px 14px 10px; }
   .comp-progreso { padding: 0 14px 10px; }
   .pestanas { padding: 0 6px; }
+  .buscador-hero { flex-direction: column; }
+  .filtros-paso { flex-basis: 100%; }
+  .matriz-celda { width: 32px; height: 26px; font-size: 10px; }
 }
