@@ -115,6 +115,11 @@ function parseId(texto) {
   const n = Number(texto);
   return esEnteroPositivo(n) ? n : null;
 }
+function horaValida(hora) {
+  const texto = String(hora ?? '').trim();
+  return /^00:00(?::00)?$/.test(texto) ? '' : texto;
+}
+
 function diaMadrid(ahora = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(ahora);
 }
@@ -503,7 +508,7 @@ function tarjetaResumenPartido(m, pred) {
   const meta = [fechaCorta(m.fecha), m.jornada ? 'Jornada ' + m.jornada : null, m.federacion_nombre || FED[m.federacion]].filter(Boolean).join(' · ');
   const contenido = [
     h('span', { class: 'partido-mini-meta' }, meta),
-    h('span', { class: 'partido-mini-linea' }, h('span', null, m.local), h('span', { class: 'marcador' }, conRes ? m.goles_local + ' - ' + m.goles_visitante : (m.hora || 'Hora sin confirmar'))),
+    h('span', { class: 'partido-mini-linea' }, h('span', null, m.local), h('span', { class: 'marcador' }, conRes ? m.goles_local + ' - ' + m.goles_visitante : (horaValida(m.hora) || 'Hora sin confirmar'))),
     h('span', { class: 'partido-mini-linea' }, h('span', null, m.visitante), conRes ? null : h('span', { class: 'muted' }, '')),
     prediccionMini(pred),
   ];
@@ -621,7 +626,7 @@ async function vistaInicio(cont, token) {
           h('span', { class: 'etiqueta' }, 'Próximo partido'),
           enlace('/partido/' + proximoDest.partido_id, { class: 'seguimiento-valor' },
             (proximoDest.local === e.nombre_en_fuente ? 'vs ' + proximoDest.visitante : 'en ' + proximoDest.local)
-            + ' · ' + fechaCorta(proximoDest.fecha) + (proximoDest.hora ? ' ' + proximoDest.hora : '')),
+            + ' · ' + fechaCorta(proximoDest.fecha) + (horaValida(proximoDest.hora) ? ' ' + horaValida(proximoDest.hora) : '')),
           prediccionMini(pred));
       } else if (proximoFicha) {
         contenidoProximo = h('div', { class: 'seguimiento-linea' },
@@ -656,7 +661,7 @@ async function vistaInicio(cont, token) {
         lider ? h('div', { class: 'seguimiento-linea' }, h('span', { class: 'etiqueta' }, 'Líder'), enlace('/equipo/' + '', { class: 'seguimiento-valor' }, lider.equipo).style ? null : h('span', { class: 'seguimiento-valor' }, lider.equipo)) : null,
         prox ? h('div', { class: 'seguimiento-linea' },
           h('span', { class: 'etiqueta' }, 'Próximo partido'),
-          enlace('/partido/' + prox.partido_id, { class: 'seguimiento-valor' }, prox.local + ' — ' + prox.visitante + ' · ' + fechaCorta(prox.fecha) + (prox.hora ? ' ' + prox.hora : '')),
+          enlace('/partido/' + prox.partido_id, { class: 'seguimiento-valor' }, prox.local + ' — ' + prox.visitante + ' · ' + fechaCorta(prox.fecha) + (horaValida(prox.hora) ? ' ' + horaValida(prox.hora) : '')),
           prediccionMini(preds.get(Number(prox.partido_id)))) : null);
     });
     principal = h('section', { 'aria-labelledby': 'tit-seguimiento' },
@@ -1025,7 +1030,7 @@ async function vistaCompeticion(cont, token, ruta) {
       h('div', { class: 'equipo-jornada' }, escudo(p.local, '', eqL), nombreEquipo(p.local), conRes ? h('span', { class: 'marcador' }, String(p.goles_local)) : null),
       h('div', { class: 'equipo-jornada' }, escudo(p.visitante, '', eqV), nombreEquipo(p.visitante), conRes ? h('span', { class: 'marcador' }, String(p.goles_visitante)) : null),
       h('div', { class: 'jornada-pie' },
-        h('span', null, fechaCorta(p.fecha) + (p.hora ? ' · ' + p.hora : '')),
+        h('span', null, fechaCorta(p.fecha) + (horaValida(p.hora) ? ' · ' + horaValida(p.hora) : '')),
         h('span', null, tieneActa ? 'Acta' : '')),
       prediccionMini(pred),
     ];
@@ -1051,11 +1056,11 @@ async function vistaCompeticion(cont, token, ruta) {
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
       ultimoRes ? h('strong', null, ultimoRes.local + ' ' + ultimoRes.goles_local + ' - ' + ultimoRes.goles_visitante + ' ' + ultimoRes.visitante) : h('span', { class: 'muted' }, 'Sin resultados en esta jornada'),
-      ultimoRes ? h('span', { class: 'sub' }, fechaCorta(ultimoRes.fecha) + (ultimoRes.hora ? ' · ' + ultimoRes.hora : '') + ' · J' + jSel) : null),
+      ultimoRes ? h('span', { class: 'sub' }, fechaCorta(ultimoRes.fecha) + (horaValida(ultimoRes.hora) ? ' · ' + horaValida(ultimoRes.hora) : '') + ' · J' + jSel) : null),
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Próximo partido'),
       proximo ? h('strong', null, proximo.local + ' — ' + proximo.visitante) : h('span', { class: 'muted' }, 'Sin próximo partido en esta jornada'),
-      proximo ? h('span', { class: 'sub' }, fechaCorta(proximo.fecha) + (proximo.hora ? ' · ' + proximo.hora : ' · hora sin confirmar') + ' · J' + (proximo.jornada || (jornadaSiguiente ? jSel + 1 : jSel))) : null));
+      proximo ? h('span', { class: 'sub' }, fechaCorta(proximo.fecha) + (horaValida(proximo.hora) ? ' · ' + horaValida(proximo.hora) : ' · hora sin confirmar') + ' · J' + (proximo.jornada || (jornadaSiguiente ? jSel + 1 : jSel))) : null));
 
   const oficialJornada = oficial[String(jSel)] || null;
   const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0;
@@ -1073,8 +1078,12 @@ async function vistaCompeticion(cont, token, ruta) {
     h('div', { class: 'forma-toggle', role: 'group', 'aria-label': 'Número de partidos en la forma' },
       enlace('/competicion/' + id + qs({ tab: 'clasificacion', jornada: jSel }), { class: 'boton-secundario' + (forma === 5 ? ' activo' : '') }, 'Últimos 5'),
       enlace('/competicion/' + id + qs({ tab: 'clasificacion', jornada: jSel, forma: 10 }), { class: 'boton-secundario' + (forma === 10 ? ' activo' : '') }, 'Últimos 10')));
+  const notaClasificacion = usandoOficial
+    ? 'Clasificación oficial publicada por la federación' + (jSel ? ' para la jornada ' + jSel : '') + '.'
+    : (tablaActual ? 'Clasificación reconstruida con los resultados publicados; no es la oficial.' : 'No hay clasificación publicada para la jornada ' + jSel + '.');
   const tablaCard = h('section', { class: 'tarjeta' },
     cabeceraTabla,
+    h('p', { class: 'sub', style: 'margin:0;padding:0 16px 10px' }, notaClasificacion),
     h('div', { class: 'tabla-scroll' },
       h('table', { class: 'tabla' },
         h('caption', null, 'Clasificación de ' + edicion + ' · ' + grupoNombre
@@ -1282,7 +1291,7 @@ async function vistaPartido(cont, token, ruta) {
     enlace('/competicion/' + base.grupo_id, null, (base.edicion || 'Competición') + ' · ' + (base.grupo || '')),
     h('span', { 'aria-current': 'page' }, 'Jornada ' + base.jornada + (acta ? ' · Acta' : ' · Partido')));
   const fecha = base.fecha || base.fecha_prevista || '';
-  const meta = [fechaLarga(fecha), base.hora || 'Hora sin confirmar', base.campo].filter(Boolean).join(' · ');
+  const meta = [fechaLarga(fecha), horaValida(base.hora) || 'Hora sin confirmar', base.campo].filter(Boolean).join(' · ');
   const escudoL = { club_id: base.local_club_id, tiene_escudo: base.local_tiene_escudo };
   const escudoV = { club_id: base.visitante_club_id, tiene_escudo: base.visitante_tiene_escudo };
   const panel = h('section', { class: 'marcador-panel' },
@@ -1318,12 +1327,14 @@ async function vistaPartido(cont, token, ruta) {
 
   const eventos = acta && Array.isArray(acta.eventos) ? acta.eventos : [];
   let avisoAdmin = null;
-  if (acta && conRes && ((base.goles_local === 3 && base.goles_visitante === 0) || (base.goles_local === 0 && base.goles_visitante === 3)) && eventos.length) {
+  let desgloseIncompleto = false;
+  if (acta && conRes) {
     const golesEvL = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'local').length;
     const golesEvV = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'visitante').length;
     if (golesEvL !== Number(base.goles_local) || golesEvV !== Number(base.goles_visitante)) {
+      desgloseIncompleto = true;
       avisoAdmin = h('div', { class: 'aviso aviso-info' },
-        'El marcador publicado (' + base.goles_local + '-' + base.goles_visitante + ') difiere de los goles registrados en el acta (' + golesEvL + '-' + golesEvV + ').');
+        'El marcador publicado (' + base.goles_local + '-' + base.goles_visitante + ') no cuadra con los goles registrados en el acta (' + golesEvL + '-' + golesEvV + '). El desglose de goles no est' + String.fromCharCode(225) + ' completo.');
     }
   }
   const minutoTxt = (ev) => (ev.minuto === null || ev.minuto === undefined ? '—' : String(ev.minuto) + (ev.minuto_extra ? '+' + ev.minuto_extra : '') + "'");
@@ -1386,7 +1397,7 @@ async function vistaPartido(cont, token, ruta) {
     acta ? h('section', { class: 'tarjeta tarjeta-pad' },
       h('h2', null, 'Acta'),
       h('p', { style: 'margin-top:5px;font-weight:700' }, etiquetaCalidad(acta.calidad_acta)),
-      h('p', { class: 'sub', style: 'margin-top:3px' }, alineaciones.length ? 'Con alineaciones y eventos.' : 'Sin alineaciones publicadas.')) : null);
+      h('p', { class: 'sub', style: 'margin-top:3px' }, desgloseIncompleto ? 'El marcador no cuadra con los goles del acta.' : (alineaciones.length ? 'Con alineaciones y eventos.' : 'Sin alineaciones publicadas.'))) : null);
 
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
