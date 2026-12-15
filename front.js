@@ -219,6 +219,12 @@ function qs(objeto) {
   const s = p.toString();
   return s ? '?' + s : '';
 }
+function comoPorcentaje(valor) {
+  const n = Number(valor);
+  if (!Number.isFinite(n)) return n;
+  return n <= 1.5 ? n * 100 : n;
+}
+
 function pct(valor, decimales = 0) {
   if (valor === null || valor === undefined || valor === '') return '—';
   const n = Number(valor);
@@ -383,7 +389,7 @@ async function cargaPredicciones() {
   const mapa = new Map();
   for (const p of d.partidos || []) {
     mapa.set(Number(p.partido_id), {
-      p1: Number(p.p_local) * 100, px: Number(p.p_empate) * 100, p2: Number(p.p_visitante) * 100,
+      p1: comoPorcentaje(p.p_local), px: comoPorcentaje(p.p_empate), p2: comoPorcentaje(p.p_visitante),
       marcador: p.marcador_probable, prob: p.prob_marcador, generado: p.generado_en,
     });
   }
@@ -1320,9 +1326,9 @@ async function vistaPartido(cont, token, ruta) {
   }
   const base = acta || pred;
   const conRes = base.goles_local !== null && base.goles_local !== undefined && base.goles_visitante !== null && base.goles_visitante !== undefined;
-  const p1 = pred ? Number(pred.p_local) : Number(acta && acta.pred_local);
-  const px = pred ? Number(pred.p_empate) : Number(acta && acta.pred_empate);
-  const p2 = pred ? Number(pred.p_visitante) : Number(acta && acta.pred_visitante);
+  const p1 = comoPorcentaje(pred ? pred.p_local : acta && acta.pred_local);
+  const px = comoPorcentaje(pred ? pred.p_empate : acta && acta.pred_empate);
+  const p2 = comoPorcentaje(pred ? pred.p_visitante : acta && acta.pred_visitante);
   const sumaPred = [p1, px, p2].reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0);
   const hayPred = Number.isFinite(p1) && Number.isFinite(px) && Number.isFinite(p2) && sumaPred > 0.5;
   const marcadorProb = pred ? pred.marcador_probable : (acta && acta.pred_marcador);
