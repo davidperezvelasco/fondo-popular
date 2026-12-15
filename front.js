@@ -62,12 +62,14 @@ function categoriaDe(g) {
   return 'otros';
 }
 function ambitoDe(g) {
-  if (g.ambito && !['desconocido', 'otros'].includes(g.ambito)) return g.ambito;
+  if (g.ambito && !['desconocido', 'otros', 'otras'].includes(g.ambito)) return g.ambito;
   const t = normaliza([g.edicion || '', g.grupo || ''].join(' '));
-  if (t.includes('nacional')) return 'nacional';
+  if (t.includes('copa')) return 'copa';
+  if (t.includes('tercera federacion') || t.includes('tercera division') || t.includes('segunda federacion')
+      || t.includes('primera federacion') || t.includes('liga nacional') || t.includes('division de honor')
+      || t.includes('nacional')) return 'nacional';
   if (t.includes('regional') || t.includes('autonom')) return 'regional';
   if (t.includes('provincial')) return 'provincial';
-  if (t.includes('copa')) return 'copa';
   return 'otros';
 }
 function divisionDe(g) {
@@ -356,11 +358,15 @@ async function cargaPrediccion(partidoId) {
 async function cargaEquipos(grupoId) {
   try {
     const d = await apiGet('/publico/equipos/' + grupoId, 300_000);
-    const mapa = new Map();
-    for (const e of d.equipos || []) mapa.set(normaliza(e.nombre), e);
-    return mapa;
+    const porNombre = new Map();
+    const porId = new Map();
+    for (const e of d.equipos || []) {
+      porNombre.set(normaliza(e.nombre), e);
+      porId.set(Number(e.equipo_id), e);
+    }
+    return { porNombre, porId, oficial: d.oficial || {} };
   } catch {
-    return new Map();
+    return { porNombre: new Map(), porId: new Map(), oficial: {} };
   }
 }
 async function cargaGrupoPersona(personaId) {
@@ -578,7 +584,7 @@ async function vistaInicio(cont, token) {
     }, input, h('button', { type: 'submit', class: 'boton' }, 'Buscar'));
   })();
 
-  const hero = h('section', { class: 'hero' },
+  const hero = h('section', { class: 'hero solo' },
     h('div', { class: 'hero-izq' },
       h('span', { class: 'etiqueta' }, 'Fútbol federado · temporada a temporada'),
       h('h1', null, 'Fútbol de Castilla y León y Extremadura'),
@@ -588,17 +594,7 @@ async function vistaInicio(cont, token) {
         enlace('/proximos', { class: 'acceso principal' }, h('strong', null, 'Próximos partidos'), h('span', null, 'Lo que se juega estos días')),
         enlace('/competiciones', { class: 'acceso' }, h('strong', null, 'Competiciones'), h('span', null, 'Ligas, grupos y clasificaciones')),
         enlace('/calendario', { class: 'acceso' }, h('strong', null, 'Calendario'), h('span', null, 'Partidos por fecha')),
-        enlace('/guardados', { class: 'acceso' }, h('strong', null, 'Guardados'), h('span', null, 'Tus equipos y competiciones')))),
-    h('aside', { class: 'hero-panel', 'aria-label': 'Cobertura de datos' },
-      h('span', { class: 'etiqueta' }, 'Cobertura de hoy'),
-      h('h2', null, 'Castilla y León y Extremadura, con datos al día.'),
-      h('div', { class: 'hero-datos' },
-        h('div', { class: 'hero-dato' }, h('strong', null, String(resumen.federaciones ?? 2)), h('span', null, 'federaciones')),
-        h('div', { class: 'hero-dato' }, h('strong', null, Number(resumen.competiciones || 0).toLocaleString('es-ES')), h('span', null, 'competiciones 2026-27')),
-        h('div', { class: 'hero-dato' }, h('strong', null, Number(resumen.partidos || 0).toLocaleString('es-ES')), h('span', null, 'partidos conocidos')),
-        h('div', { class: 'hero-dato' }, h('strong', null, resumen.pct_resultado !== null && resumen.pct_resultado !== undefined ? pct(resumen.pct_resultado, 1) : 'Sin medir'), h('span', null, Number(resumen.con_resultado || 0).toLocaleString('es-ES') + ' con resultado'))),
-      h('p', { class: 'nota' }, 'Temporada 2026-27 · datos de Castilla y León y Extremadura.')));
-
+        enlace('/guardados', { class: 'acceso' }, h('strong', null, 'Guardados'), h('span', null, 'Tus equipos y competiciones')))));
   let principal = null;
   if (hayFav) {
     const tarjetasEquipo = favoritosEquipos.map(({ ficha }) => {
@@ -878,6 +874,19 @@ async function vistaCompeticiones(cont, token, ruta) {
   const PorPagina = 30;
   const total = resultados.length;
   const paginas = Math.max(1, Math.ceil(total / PorPagina));
+  const paginaPedida = Math.max(1, Number(params.get('pagina') || 1) || 1);
+  const pagina = Math.min(paginaPedida, paginas);
+  const visibles = resultados.slice((pagina - 1) * PorPagina, pagina * PorPagina);
+  const paginacion = h('div', { class: 'pastillas', style: 'justify-content:center;margin-top:6px' },
+    pagina > 1 ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, q, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Anterior') : null,
+    h('span', { class: 'sub', style: 'align-self:center' }, 'Página ' + pagina + ' de ' + paginas),
+    pagina < paginas ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, q, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Siguiente ›') : null);
+  const accesosRapidos = h('div', { class: 'pastillas' },
+    h('span', { class: 'etiqueta', style: 'align-self:center;margin-right:4px' }, 'Accesos rápidos'),
+    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'nacional' }), { class: 'pastilla' }, 'Ligas nacionales'),
+    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'nacional', div: 'tercera-federacion' }), { class: 'pastilla' }, 'Tercera Federación'),
+    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'regional' }), { class: 'pastilla' }, 'Regionales'),
+    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'provincial' }), { class: 'pastilla' }, 'Provinciales'));
 
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Competiciones')),
@@ -886,9 +895,11 @@ async function vistaCompeticiones(cont, token, ruta) {
         h('p', { class: 'sub', style: 'margin-top:4px' }, total.toLocaleString('es-ES') + ' grupos' + (filtrosActivos.length ? ' · ' + filtrosActivos.join(' · ') : '') + ' · ' + temp)),
       filtrosActivos.length ? enlace('/competiciones' + qs({ temp }), { class: 'boton-fantasma' }, 'Limpiar filtros') : null),
     pillsFed,
+    accesosRapidos,
     form,
-    resultados.length ? h('div', { class: 'rejilla-tarjetas' }, resultados.slice(0, PorPagina).map(tarjetaCompeticion)) :
-      aviso('No hay competiciones con estos filtros. Prueba a ampliar la categoría, el ámbito o la provincia.', 'info')));
+    resultados.length ? h('div', { class: 'rejilla-tarjetas' }, visibles.map(tarjetaCompeticion)) :
+      aviso('No hay competiciones con estos filtros. Prueba a ampliar la categoría, el ámbito o la provincia.', 'info'),
+    paginas > 1 ? paginacion : null));
 }
 
 async function vistaCompeticion(cont, token, ruta) {
@@ -896,7 +907,7 @@ async function vistaCompeticion(cont, token, ruta) {
   const id = ruta.id;
   const tab = ruta.tab;
   const forma = ruta.forma === 10 ? 10 : 5;
-  const [cat, cabecera, comp, preds, equipos] = await Promise.all([
+  const [cat, cabecera, comp, preds, aux] = await Promise.all([
     cargaCatalogo(),
     apiGet('/competiciones/' + id).catch(() => null),
     apiGet('/publico/competicion/' + id),
@@ -936,13 +947,14 @@ async function vistaCompeticion(cont, token, ruta) {
     if (token !== tokenRender) return;
   }
   const tabla = Array.isArray(comp.tabla) ? comp.tabla : [];
+  const equipos = aux.porNombre;
+  const eqPorId = aux.porId;
+  const oficial = aux.oficial || {};
   const eqDe = (nombre) => equipos.get(normaliza(nombre)) || null;
-  const eqPorId = new Map();
-  for (const e of equipos.values()) eqPorId.set(Number(e.equipo_id), e);
   const formas = new Map();
   if (tab === 'clasificacion') {
     const numeros = [];
-    for (let n = Math.max(1, jornadaActual - forma + 1); n <= jornadaActual; n += 1) numeros.push(n);
+    for (let n = Math.max(1, jSel - forma + 1); n <= jSel; n += 1) numeros.push(n);
     const resultados = await Promise.all(numeros.map((n) =>
       apiGet('/publico/jornada/' + id + '/' + n).then((d) => ({ n, d })).catch(() => null)));
     if (token !== tokenRender) return;
@@ -1043,8 +1055,18 @@ async function vistaCompeticion(cont, token, ruta) {
       proximo ? h('strong', null, proximo.local + ' — ' + proximo.visitante) : h('span', { class: 'muted' }, 'Sin próximo partido en esta jornada'),
       proximo ? h('span', { class: 'sub' }, fechaCorta(proximo.fecha) + (proximo.hora ? ' · ' + proximo.hora : ' · hora sin confirmar') + ' · J' + (proximo.jornada || (jornadaSiguiente ? jSel + 1 : jSel))) : null));
 
+  const oficialJornada = oficial[String(jSel)] || null;
+  const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0;
+  const filasTabla = usandoOficial
+    ? oficialJornada.map((f) => ({
+        ...f,
+        equipo_id: f.equipo_id,
+        ajuste: f.puntos !== null && f.puntos !== undefined && f.ganados !== null && f.ganados !== undefined && f.empatados !== null && f.empatados !== undefined
+          ? Number(f.puntos) - (3 * Number(f.ganados) + Number(f.empatados)) : null,
+      }))
+    : tabla.map((f) => ({ ...f, equipo_id: eqDe(f.equipo)?.equipo_id || null, ajuste: null }));
   const cabeceraTabla = h('div', { class: 'tarjeta-cabecera' },
-    h('h2', null, 'Clasificación'),
+    h('h2', null, usandoOficial ? 'Clasificación oficial' : 'Clasificación'),
     h('div', { class: 'forma-toggle', role: 'group', 'aria-label': 'Número de partidos en la forma' },
       enlace('/competicion/' + id + qs({ tab: 'clasificacion', jornada: jSel }), { class: 'boton-secundario' + (forma === 5 ? ' activo' : '') }, 'Últimos 5'),
       enlace('/competicion/' + id + qs({ tab: 'clasificacion', jornada: jSel, forma: 10 }), { class: 'boton-secundario' + (forma === 10 ? ' activo' : '') }, 'Últimos 10')));
@@ -1052,21 +1074,33 @@ async function vistaCompeticion(cont, token, ruta) {
     cabeceraTabla,
     h('div', { class: 'tabla-scroll' },
       h('table', { class: 'tabla' },
-        h('caption', null, 'Clasificación de ' + edicion + ' · ' + grupoNombre + (completaHasta ? ' · hasta la jornada ' + completaHasta : '')),
+        h('caption', null, 'Clasificación de ' + edicion + ' · ' + grupoNombre
+          + (usandoOficial ? ' · jornada ' + jSel : (completaHasta ? ' · hasta la jornada ' + completaHasta : ''))),
         h('thead', null, h('tr', null,
           h('th', { scope: 'col' }, '#'), h('th', { scope: 'col', class: 'eq' }, 'Equipo'),
           h('th', { scope: 'col' }, 'PJ'), h('th', { scope: 'col' }, 'G-E-P'), h('th', { scope: 'col' }, 'Goles'),
           h('th', { scope: 'col', class: 'eq' }, 'Forma'), h('th', { scope: 'col' }, 'Pts'))),
-        h('tbody', null, tabla.map((f) => {
-          const eq = eqDe(f.equipo);
+        h('tbody', null, filasTabla.map((f) => {
+          const eq = eqDe(f.equipo) || (f.equipo_id
+            ? { equipo_id: f.equipo_id, club_id: f.club_id, tiene_escudo: f.tiene_escudo } : null);
+          const nombre = f.equipo_id
+            ? enlace('/equipo/' + f.equipo_id, { class: 'equipo-nombre' }, f.equipo)
+            : nombreEquipo(f.equipo);
+          const puntos = h('td', { class: 'pts' }, f.puntos ?? '—');
+          if (f.ajuste !== null && f.ajuste < 0) {
+            puntos.appendChild(h('span', { class: 'ajuste-puntos', title: 'Puntos restados respecto a victorias y empates' }, ' −' + Math.abs(f.ajuste) + ' pts'));
+          }
+          if (Number(f.sancion) > 0) {
+            puntos.appendChild(h('span', { class: 'ajuste-puntos', title: 'Sanción' }, ' · Sanción ' + f.sancion));
+          }
           return h('tr', null,
             h('td', null, f.posicion),
-            h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' }, escudo(f.equipo, '', eq), nombreEquipo(f.equipo))),
+            h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' }, escudo(f.equipo, '', eq), nombre)),
             h('td', null, f.jugados ?? '—'),
             h('td', null, [f.ganados ?? '—', f.empatados ?? '—', f.perdidos ?? '—'].join('-')),
             h('td', null, (f.goles_favor ?? '—') + ':' + (f.goles_contra ?? '—')),
             h('td', { class: 'eq' }, h('span', { class: 'forma' }, (formas.get(f.equipo) || []).map(chipForma))),
-            h('td', { class: 'pts' }, f.puntos ?? '—'));
+            puntos);
         })))));
 
   const lado = (contenido) => h('div', { class: 'comp-columnas' }, contenido);
@@ -1654,20 +1688,32 @@ async function vistaJugador(cont, token, ruta) {
   cont.appendChild(cargando('Cargando ficha…'));
   const id = ruta.id;
   const grupo = await cargaGrupoPersona(id);
-  const ids = (grupo.length ? grupo.map((p) => p.persona_id) : [id]).slice(0, 20);
-  const historiales = await Promise.all(ids.map((pid) =>
+  const personas = grupo.length ? grupo : [{ persona_id: id, nombre: '', partidos: 0, staff: [] }];
+  let idsHist = personas.filter((p) => Number(p.partidos) > 0).map((p) => Number(p.persona_id));
+  if (!grupo.length) idsHist = [id];
+  const historiales = await Promise.all(idsHist.slice(0, 25).map((pid) =>
     apiGet('/ficha/jugador/' + pid + '/historial', 180_000).catch(() => null)));
   if (token !== tokenRender) return;
   const validos = historiales.filter((x) => x && Array.isArray(x.apariciones));
+  const staffTodos = [];
+  const vistosStaff = new Set();
+  for (const p of personas) {
+    for (const s of p.staff || []) {
+      const clave = [s.temporada, s.equipo_id, s.rol].join('|');
+      if (vistosStaff.has(clave)) continue;
+      vistosStaff.add(clave);
+      staffTodos.push(s);
+    }
+  }
   vacia(cont);
-  if (!validos.length) {
+  if (!validos.length && !staffTodos.length) {
     cont.appendChild(h('div', { class: 'pila' },
       migas(enlace('/', null, 'Inicio'), h('span', null, 'Jugador')),
       aviso('No se pudo cargar la ficha del jugador.', 'error')));
     return;
   }
-  const basePersona = grupo.find((p) => p.persona_id === id) || grupo[0] || validos[0];
-  const nombre = basePersona.nombre || validos[0].nombre_mostrado || 'Jugador';
+  const basePersona = grupo.find((p) => Number(p.persona_id) === Number(id)) || grupo[0] || validos[0] || {};
+  const nombre = basePersona.nombre || validos[0]?.nombre_mostrado || 'Jugador';
   const porPartido = new Map();
   for (const h of validos) {
     for (const a of h.apariciones) {
@@ -1690,6 +1736,39 @@ async function vistaJugador(cont, token, ruta) {
   const totalAmarillas = apariciones.reduce((n, a) => n + (Number(a.amarillas) || 0), 0);
   const totalRojas = apariciones.reduce((n, a) => n + (Number(a.rojas) || 0), 0);
   const equiposDistintos = new Set(apariciones.map((a) => a.team_entry_id)).size;
+
+  const etiquetaRol = (rol) => String(rol || '')
+    .replace(/DEL\.\s*Campo/i, 'Delegado de campo')
+    .replace(/DEL\.\s*Equipo/i, 'Delegado de equipo')
+    .replace(/2[ºo]\s*Entrenador/i, 'Segundo entrenador');
+  const tarjetasStaff = (titulo, filas) => {
+    if (!filas.length) return null;
+    const ordenadas = filas.slice().sort((a, b) =>
+      (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0)
+      || String(a.edicion || '').localeCompare(String(b.edicion || ''))
+      || String(a.equipo || '').localeCompare(String(b.equipo || '')));
+    return h('section', { class: 'tarjeta' },
+      h('div', { class: 'tarjeta-cabecera' }, h('h2', null, titulo), h('span', { class: 'sub' }, ordenadas.length + ' etapas')),
+      h('div', { class: 'tabla-scroll' },
+        h('table', { class: 'tabla' },
+          h('thead', null, h('tr', null,
+            h('th', { scope: 'col', class: 'eq' }, 'Temporada'),
+            h('th', { scope: 'col', class: 'eq' }, 'Equipo'),
+            h('th', { scope: 'col', class: 'eq' }, 'Competición'),
+            h('th', { scope: 'col', class: 'eq' }, 'Rol'),
+            h('th', { scope: 'col' }, 'Partidos'))),
+          h('tbody', null, ordenadas.map((s) => h('tr', null,
+            h('td', { class: 'eq' }, s.temporada),
+            h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' },
+              escudo(s.equipo, '', { club_id: s.club_id, tiene_escudo: true }),
+              enlace('/equipo/' + s.equipo_id, null, s.equipo))),
+            h('td', { class: 'eq' }, enlace('/competicion/' + s.grupo_id, null, s.edicion + ' · ' + s.grupo)),
+            h('td', { class: 'eq' }, etiquetaRol(s.rol)),
+            h('td', null, s.partidos ?? '—')))))));
+  };
+  const staffEntrenador = staffTodos.filter((s) => /entrenador|coach|manager/i.test(s.rol || '') && !/porter/i.test(s.rol || ''));
+  const staffDelegado = staffTodos.filter((s) => /delegad|del\./i.test(s.rol || ''));
+  const staffOtros = staffTodos.filter((s) => !staffEntrenador.includes(s) && !staffDelegado.includes(s));
 
   const tarjetasTemporada = listaTemporadas.map((t) => {
     const tramosMap = new Map();
@@ -1763,49 +1842,40 @@ async function vistaJugador(cont, token, ruta) {
             h('tbody', null, detallePartidos)))));
   });
 
-  cont.appendChild(h('div', { class: 'pila' },
+  const bloques = [
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, nombre)),
     h('section', { class: 'tarjeta tarjeta-pad' },
       h('div', { style: 'display:flex;gap:14px;align-items:center;flex-wrap:wrap' },
         escudo(nombre, 'escudo-grande-xl'),
         h('div', null,
           h('h1', null, nombre),
-          h('p', { class: 'sub', style: 'margin-top:4px' }, listaTemporadas.length + ' temporadas · ' + equiposDistintos + ' equipos · ' + apariciones.length + ' partidos')))),
-    h('div', { class: 'dato-rejilla' },
+          h('p', { class: 'sub', style: 'margin-top:4px' },
+            [
+              listaTemporadas.length ? listaTemporadas.length + ' temporadas como jugador' : null,
+              equiposDistintos ? equiposDistintos + ' equipos' : null,
+              apariciones.length ? apariciones.length + ' partidos jugados' : null,
+              staffEntrenador.length ? staffEntrenador.length + ' etapas como entrenador' : null,
+              staffDelegado.length ? staffDelegado.length + ' etapas como delegado' : null,
+            ].filter(Boolean).join(' · '))))),
+  ];
+  if (apariciones.length) {
+    bloques.push(h('div', { class: 'dato-rejilla' },
       [['Temporadas', listaTemporadas.length], ['Equipos', equiposDistintos], ['Partidos', apariciones.length],
         ['Goles', totalGoles], ['Amarillas', totalAmarillas], ['Rojas', totalRojas]]
-        .map(([k, v]) => h('div', { class: 'dato' }, h('strong', null, v), h('span', null, k)))),
-    ...tarjetasTemporada));
-}
-
-async function vistaClub(cont, token, ruta) {
-  cont.appendChild(cargando('Cargando club…'));
-  const id = ruta.id;
-  let d = null; let error = null;
-  try { d = await apiGet('/ficha/club/' + id); } catch (e) { error = e; }
-  if (token !== tokenRender) return;
-  vacia(cont);
-  if (error || !d) {
-    cont.appendChild(h('div', { class: 'pila' }, migas(enlace('/', null, 'Inicio'), h('span', null, 'Club')), aviso(error && error.status === 404 ? 'No se ha encontrado ese club.' : 'No se pudo cargar la ficha del club.', error && error.status === 404 ? 'info' : 'error')));
-    return;
+        .map(([k, v]) => h('div', { class: 'dato' }, h('strong', null, v), h('span', null, k)))));
   }
-  const c = d.club || d;
-  const nombre = c.nombre_canonico || c.nombre || 'Club';
-  const equipos = Array.isArray(d.equipos) ? d.equipos : [];
-  const escudoClub = d.escudo || { club_id: id, tiene_escudo: false };
-  cont.appendChild(h('div', { class: 'pila' },
-    migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, nombre)),
-    h('section', { class: 'tarjeta tarjeta-pad' },
-      h('div', { style: 'display:flex;gap:14px;align-items:center' }, escudo(nombre, 'escudo-grande-xl', escudoClub),
-        h('div', null, h('h1', null, nombre),
-          h('p', { class: 'sub', style: 'margin-top:4px' }, [c.provincia, c.federacion_nombre || (c.federacion ? FED[c.federacion] : null)].filter(Boolean).join(' · '))))),
-    equipos.length ? h('section', null, h('h2', null, 'Equipos'), h('div', { class: 'rejilla-tarjetas', style: 'margin-top:10px' },
-      equipos.slice().sort((a, b) => String(b.temporada || '').localeCompare(String(a.temporada || ''))).map((e) => enlace('/equipo/' + (e.equipo_id || e.id), { class: 'tarjeta tarjeta-comp' },
-        h('span', { class: 'etiqueta' }, [e.temporada, e.federacion_nombre || FED[e.federacion]].filter(Boolean).join(' · ')),
-        h('span', { class: 'edicion' }, e.nombre_en_fuente || e.nombre || 'Equipo'),
-        h('span', { class: 'contexto' }, [e.edicion, e.grupo].filter(Boolean).join(' · ')))))) : null));
+  const bloqueEntrenador = tarjetasStaff('Como entrenador', staffEntrenador);
+  const bloqueDelegado = tarjetasStaff('Como delegado', staffDelegado);
+  const bloqueOtros = tarjetasStaff('Cuerpo técnico', staffOtros);
+  if (bloqueEntrenador) bloques.push(bloqueEntrenador);
+  if (bloqueDelegado) bloques.push(bloqueDelegado);
+  if (bloqueOtros) bloques.push(bloqueOtros);
+  if (tarjetasTemporada.length) {
+    bloques.push(h('h2', null, 'Como jugador'));
+    bloques.push(...tarjetasTemporada);
+  }
+  cont.appendChild(h('div', { class: 'pila' }, ...bloques));
 }
-
 function vistaGuardados(cont) {
   vacia(cont);
   const g = leeGuardados();

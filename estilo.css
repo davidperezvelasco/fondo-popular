@@ -163,6 +163,7 @@ p { margin: 0; }
 .lista-limpia { list-style: none; margin: 0; padding: 0; }
 
 /* Portada */
+.hero.solo { grid-template-columns: 1fr; }
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); gap: 22px;
   background: var(--fondo-elevado); border: 1px solid var(--borde); border-radius: var(--radio);
@@ -438,6 +439,8 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .cuerpo-tecnico { background: var(--fondo-sutil); }
 .equipo-nombre { color: inherit; font-weight: 600; }
 .equipo-nombre:hover { color: var(--accion); }
+
+.ajuste-puntos { font-size: 10px; font-weight: 700; color: var(--rojo); white-space: nowrap; }
 
 /* Pie */
 .pie { border-top: 1px solid var(--borde); background: var(--fondo-elevado); margin-top: 28px; }
