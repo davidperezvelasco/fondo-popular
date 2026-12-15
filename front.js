@@ -1179,7 +1179,8 @@ function pintaMatriz(pred) {
     }
   }
   const marcaI = iProb >= 0 && iProb < matriz.length ? iProb : iMax;
-  const marcaJ = jProb >= 0 && jProb < (matriz[marcaJ] || matriz[iMax] || []).length ? jProb : jMax;
+  const filaParaMarca = matriz[iProb >= 0 && iProb < matriz.length ? iProb : iMax] || [];
+  const marcaJ = jProb >= 0 && jProb < filaParaMarca.length ? jProb : jMax;
   const cabecera = h('tr', null,
     h('th', { scope: 'col', class: 'matriz-eje' }, 'L \\ V'),
     matriz[0].map((_, j) => h('th', { scope: 'col' }, String(j))));
@@ -1866,6 +1867,16 @@ async function render() {
     await despacha(ruta, main, token);
   } catch (e) {
     if (token !== tokenRender) return;
+    if (typeof location !== 'undefined' && location.hostname.endsWith('github.io')
+        && !(e && typeof e.status === 'number')) {
+      try {
+        if (sessionStorage.getItem('fp:srv') !== '1') {
+          sessionStorage.setItem('fp:srv', '1');
+          location.href = 'https://servidor.tail4263a0.ts.net/' + (location.hash || '');
+          return;
+        }
+      } catch { /* sin almacenamiento */ }
+    }
     vacia(main);
     main.appendChild(h('div', { class: 'pila' },
       h('h1', null, 'No se pudo cargar la página'),
