@@ -1059,6 +1059,7 @@ async function vistaCompeticion(cont, token, ruta) {
 
   const oficialJornada = oficial[String(jSel)] || null;
   const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0;
+  const tablaActual = !usandoOficial && Number(jSel) === Number(jornadaActual);
   const filasTabla = usandoOficial
     ? oficialJornada.map((f) => ({
         ...f,
@@ -1066,7 +1067,7 @@ async function vistaCompeticion(cont, token, ruta) {
         ajuste: f.puntos !== null && f.puntos !== undefined && f.ganados !== null && f.ganados !== undefined && f.empatados !== null && f.empatados !== undefined
           ? Number(f.puntos) - (3 * Number(f.ganados) + Number(f.empatados)) : null,
       }))
-    : tabla.map((f) => ({ ...f, equipo_id: eqDe(f.equipo)?.equipo_id || null, ajuste: null }));
+    : (tablaActual ? tabla.map((f) => ({ ...f, equipo_id: eqDe(f.equipo)?.equipo_id || null, ajuste: null })) : []);
   const cabeceraTabla = h('div', { class: 'tarjeta-cabecera' },
     h('h2', null, usandoOficial ? 'Clasificación oficial' : 'Clasificación'),
     h('div', { class: 'forma-toggle', role: 'group', 'aria-label': 'Número de partidos en la forma' },
@@ -1077,7 +1078,7 @@ async function vistaCompeticion(cont, token, ruta) {
     h('div', { class: 'tabla-scroll' },
       h('table', { class: 'tabla' },
         h('caption', null, 'Clasificación de ' + edicion + ' · ' + grupoNombre
-          + (usandoOficial ? ' · jornada ' + jSel : (completaHasta ? ' · hasta la jornada ' + completaHasta : ''))),
+          + (usandoOficial ? ' · jornada ' + jSel : (tablaActual ? (completaHasta ? ' · hasta la jornada ' + completaHasta : '') : ' · sin clasificación publicada para la jornada ' + jSel))),
         h('thead', null, h('tr', null,
           h('th', { scope: 'col' }, '#'), h('th', { scope: 'col', class: 'eq' }, 'Equipo'),
           h('th', { scope: 'col' }, 'PJ'), h('th', { scope: 'col' }, 'G-E-P'), h('th', { scope: 'col' }, 'Goles'),
@@ -1100,7 +1101,7 @@ async function vistaCompeticion(cont, token, ruta) {
             h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' }, escudo(f.equipo, '', eq), nombre)),
             h('td', null, f.jugados ?? '—'),
             h('td', null, [f.ganados ?? '—', f.empatados ?? '—', f.perdidos ?? '—'].join('-')),
-            h('td', null, (f.goles_favor ?? '—') + ':' + (f.goles_contra ?? '—')),
+            h('td', null, (Number(f.ganados) > 0 && Number(f.goles_favor) === 0 && Number(f.goles_contra) === 0) ? '—:—' : ((f.goles_favor ?? '—') + ':' + (f.goles_contra ?? '—'))),
             h('td', { class: 'eq' }, h('span', { class: 'forma' }, (formas.get(f.equipo) || []).map(chipForma))),
             puntos);
         })))));
@@ -1322,7 +1323,7 @@ async function vistaPartido(cont, token, ruta) {
     const golesEvV = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'visitante').length;
     if (golesEvL !== Number(base.goles_local) || golesEvV !== Number(base.goles_visitante)) {
       avisoAdmin = h('div', { class: 'aviso aviso-info' },
-        'Resultado administrativo: el acta registra ' + golesEvL + '-' + golesEvV + ' en los goles y la clasificación oficial usa ' + base.goles_local + '-' + base.goles_visitante + '.');
+        'El marcador publicado (' + base.goles_local + '-' + base.goles_visitante + ') difiere de los goles registrados en el acta (' + golesEvL + '-' + golesEvV + ').');
     }
   }
   const minutoTxt = (ev) => (ev.minuto === null || ev.minuto === undefined ? '—' : String(ev.minuto) + (ev.minuto_extra ? '+' + ev.minuto_extra : '') + "'");
@@ -1703,7 +1704,7 @@ async function vistaJugador(cont, token, ruta) {
   const personas = grupo.length ? grupo : [{ persona_id: id, nombre: '', partidos: 0, staff: [] }];
   let idsHist = personas.filter((p) => Number(p.partidos) > 0).map((p) => Number(p.persona_id));
   if (!grupo.length) idsHist = [id];
-  const historiales = await Promise.all(idsHist.slice(0, 25).map((pid) =>
+  const historiales = await Promise.all(idsHist.slice(0, 6).map((pid) =>
     apiGet('/ficha/jugador/' + pid + '/historial', 180_000).catch(() => null)));
   if (token !== tokenRender) return;
   const validos = historiales.filter((x) => x && Array.isArray(x.apariciones));
