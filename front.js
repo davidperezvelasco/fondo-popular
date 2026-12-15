@@ -716,10 +716,12 @@ async function vistaCompeticiones(cont, token, ruta) {
   const tokensQ = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
   const resultados = trasComp.filter((g) => {
     if (!tokensQ.length) return true;
-    const texto = normalizaFiltro([
+    const textoBase = normalizaFiltro([
       g.edicion, g.grupo, g.federacion_nombre, g.federacion, categoriaDe(g),
       ambitoDe(g), divisionDe(g), modalidadDe(g), (provinciasDe(g) || []).join(' '),
     ].filter(Boolean).join(' '));
+    const alias = textoBase.replace(/\btercera division\b/g, 'tercera federacion').replace(/\btercera federacion\b/g, 'tercera division');
+    const texto = textoBase + ' ' + alias;
     return tokensQ.every((t) => texto.includes(t));
   });
 
@@ -1314,6 +1316,15 @@ async function vistaPartido(cont, token, ruta) {
     pred ? pintaMatriz(pred) : null) : null;
 
   const eventos = acta && Array.isArray(acta.eventos) ? acta.eventos : [];
+  let avisoAdmin = null;
+  if (acta && conRes && ((base.goles_local === 3 && base.goles_visitante === 0) || (base.goles_local === 0 && base.goles_visitante === 3)) && eventos.length) {
+    const golesEvL = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'local').length;
+    const golesEvV = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'visitante').length;
+    if (golesEvL !== Number(base.goles_local) || golesEvV !== Number(base.goles_visitante)) {
+      avisoAdmin = h('div', { class: 'aviso aviso-info' },
+        'Resultado administrativo: el acta registra ' + golesEvL + '-' + golesEvV + ' en los goles y la clasificación oficial usa ' + base.goles_local + '-' + base.goles_visitante + '.');
+    }
+  }
   const minutoTxt = (ev) => (ev.minuto === null || ev.minuto === undefined ? '—' : String(ev.minuto) + (ev.minuto_extra ? '+' + ev.minuto_extra : '') + "'");
   const tipoEvento = (ev) => {
     const t = String(ev.tipo || '').toLowerCase();
@@ -1379,6 +1390,7 @@ async function vistaPartido(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
     panel,
+    avisoAdmin,
     tarjetaPred,
     acta ? h('div', { class: 'acta-columnas' }, cronologia, laterales) : null,
     ladoBloques.length ? h('div', { class: 'pila' }, h('h2', null, 'Alineaciones'), h('div', { class: 'lado-grid' }, ladoBloques)) : null));
