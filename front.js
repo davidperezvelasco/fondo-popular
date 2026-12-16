@@ -1351,11 +1351,17 @@ async function vistaPartido(cont, token, ruta) {
         : h('div', { class: 'marcador-equipo' }, escudo(base.local, 'escudo-grande-xl', escudoL), h('strong', null, base.local)),
       h('div', { class: 'marcador-centro' },
         h('span', { class: 'marcador-numero' }, conRes ? base.goles_local + ' - ' + base.goles_visitante : 'vs'),
-        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : 'Próximo partido')),
+        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : (base.estado === 'unknown' ? 'Estado pendiente de confirmar' : 'Pr?ximo partido'))),
       base.visitante_id ? enlace('/equipo/' + base.visitante_id, { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante), h('span', null, FED[base.federacion] || ''))
         : h('div', { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante))),
     h('div', { class: 'marcador-enlace' }, enlace(enlaceComp, null, 'Ver la jornada y la competición')));
 
+  const diaGenPred = pred && /^(\d{4}-\d\d-\d\d)/.test(String(pred.generado_en || '')) ? String(pred.generado_en).slice(0, 10) : '';
+  const diaPartidoPred = pred ? String(pred.fecha || fecha || '') : '';
+  const etiquetaPrevia = !diaGenPred || !diaPartidoPred ? 'Estimaci?n del modelo'
+    : (diaGenPred < diaPartidoPred ? 'Estimaci?n previa del modelo'
+      : (diaGenPred > diaPartidoPred ? 'C?lculo posterior al partido: no es una previsi?n previa'
+        : 'Estimaci?n del modelo del mismo d?a: no es una previsi?n previa'));
   const tarjetaPred = hayPred ? h('section', { class: 'tarjeta tarjeta-pred' },
     h('div', { class: 'fila-titulo' }, h('h2', null, 'Predicción'), h('span', { class: 'sub' }, '1 · X · 2')),
     h('div', { class: 'pred-barra', 'aria-hidden': 'true' },
@@ -1369,7 +1375,7 @@ async function vistaPartido(cont, token, ruta) {
     h('p', { class: 'pred-resumen' }, 'Resultado más probable: ',
       h('strong', null, marcadorProb || '—'),
       Number.isFinite(probMarcador) && probMarcador > 0 ? ' (' + pct(probMarcador, 1) + ')' : ''),
-    h('p', { class: 'sub' }, 'Es una estimación previa del modelo'
+    h('p', { class: 'sub' }, etiquetaPrevia
       + (pred && pred.modelo_version ? ' (' + String(pred.modelo_version) + ')' : '')
       + (pred && /^(\d{4}-\d\d-\d\d)/.test(String(pred.generado_en || '')) ? ' · generada el ' + fechaCorta(String(pred.generado_en).slice(0, 10)) : '')
       + ', no un resultado publicado.'),
