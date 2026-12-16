@@ -638,9 +638,13 @@ async function vistaInicio(cont, token, ruta) {
   const opcionesCat = contar(trasFed, (g) => [categoriaDe(g)]);
   const catVal = opcionesCat.some(([v]) => v === catPedida) ? catPedida : '';
   const trasCat = trasFed.filter((g) => !catVal || categoriaDe(g) === catVal);
-  const opcionesProv = contar(trasCat, (g) => provinciasDe(g));
+  const modPedida = params.get('mod') || '';
+  const opcionesMod = contar(trasCat, (g) => [modalidadDe(g)]);
+  const modVal = opcionesMod.some(([v]) => v === modPedida) ? modPedida : '';
+  const trasMod = trasCat.filter((g) => !modVal || modalidadDe(g) === modVal);
+  const opcionesProv = contar(trasMod, (g) => provinciasDe(g));
   const prov = opcionesProv.some(([v]) => v === provPedida) ? provPedida : '';
-  const gruposExplorador = trasCat.filter((g) => !prov || provinciasDe(g).includes(prov));
+  const gruposExplorador = trasMod.filter((g) => !prov || provinciasDe(g).includes(prov));
   const ordenCats = ['aficionados', 'juvenil', 'cadete', 'infantil', 'alevin', 'benjamin', 'prebenjamin', 'femenina', 'veteranos', 'otros'];
   const ordenarOps = (ops, etiqueta, orden) => ops.slice().sort((a, b) => {
     if (orden) {
@@ -650,7 +654,7 @@ async function vistaInicio(cont, token, ruta) {
     return String(etiqueta(a[0])).localeCompare(String(etiqueta(b[0])), 'es', { numeric: true });
   });
   const urlExplorador = (cambios) => {
-    const s = { temp, fed, cat: catVal, prov, ...cambios };
+    const s = { temp, fed, cat: catVal, mod: modVal, prov, ...cambios };
     return '/?' + qs(s).replace(/^\?/, '');
   };
   const bloqueOpciones = (titulo, ayuda, activo, opciones, etiqueta, etiquetaTodas, cambioUrl) => h('div', { class: 'explorador-paso' },
@@ -661,9 +665,12 @@ async function vistaInicio(cont, token, ruta) {
         { class: 'pastilla' + (activo === valor ? ' activa' : ''), 'aria-pressed': activo === valor ? 'true' : 'false' }, etiqueta(valor) + ' (' + n + ')'))));
   bloqueOpciones.n = 0;
   const bloqueFed = bloqueOpciones('Federación', '¿Dónde se juega?', fed, ordenarOps(opcionesFed, (v) => FED[v] || v),
-    (v) => FED[v] || v, 'Todas las federaciones', (cambios) => urlExplorador({ fed: cambios.fed || '', cat: '', prov: '', ...cambios }));
+    (v) => FED[v] || v, 'Todas las federaciones', (cambios) => urlExplorador({ fed: cambios.fed || '', cat: '', mod: '', prov: '', ...cambios }));
   const bloqueCat = bloqueOpciones('Categoría', '¿Qué fútbol buscas?', catVal, ordenarOps(opcionesCat, textoCategoria, ordenCats),
-    textoCategoria, 'Todas las categorías', (cambios) => urlExplorador({ ...cambios, prov: '' }));
+    textoCategoria, 'Todas las categorías', (cambios) => urlExplorador({ ...cambios, mod: '', prov: '' }));
+  const bloqueMod = opcionesMod.length > 1 ? bloqueOpciones('Modalidad', '¿Fútbol 11, sala, fútbol 8 o fútbol 7?', modVal,
+    ordenarOps(opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7']),
+    (v) => ETIQUETAS_MODALIDAD[v] || v, 'Todas las modalidades', (cambios) => urlExplorador({ ...cambios, prov: '' })) : null;
   const bloqueProv = opcionesProv.length
     ? bloqueOpciones('Provincia', 'Filtra por provincia cuando la competición la tenga.', prov, ordenarOps(opcionesProv, (v) => v),
       (v) => v, 'Todas las provincias', (cambios) => urlExplorador(cambios))
@@ -675,7 +682,7 @@ async function vistaInicio(cont, token, ruta) {
   const pieExplorador = h('div', { class: 'explorador-pie' },
     h('span', { class: 'sub' }, gruposExplorador.length + ' competiciones' + (fed ? ' en ' + (FED[fed] || fed) : '') + (catVal ? ' · ' + textoCategoria(catVal) : '') + (prov ? ' · ' + prov : '')),
     h('div', { class: 'pastillas' },
-      enlace('/competiciones' + qs({ temp, fed, cat: catVal, prov }), { class: 'boton' }, 'Ver ' + gruposExplorador.length + ' competiciones'),
+      enlace('/competiciones' + qs({ temp, fed, cat: catVal, mod: modVal, prov }), { class: 'boton' }, 'Ver ' + gruposExplorador.length + ' competiciones'),
       enlace('/buscar', { class: 'boton-secundario' }, 'Buscar equipo o jugador')));
   const resultadosExplorador = gruposExplorador.length
     ? h('div', { class: 'rejilla-tarjetas explorador-resultados' }, gruposExplorador.slice(0, 6).map(tarjetaCompeticion))
@@ -686,10 +693,10 @@ async function vistaInicio(cont, token, ruta) {
         h('p', { class: 'sub', style: 'margin-top:4px' }, 'Elige federación, categoría y provincia. Las opciones se adaptan a lo que existe en cada una.')),
       h('div', { class: 'pastillas explorador-controles' },
         h('label', { class: 'explorador-temporada' }, 'Temporada ',
-          h('select', { 'aria-label': 'Temporada', onchange: (ev) => navega('/' + qs({ temp: ev.target.value, fed, cat: catVal, prov })) },
+          h('select', { 'aria-label': 'Temporada', onchange: (ev) => navega('/' + qs({ temp: ev.target.value, fed, cat: catVal, mod: modVal, prov })) },
             temporadas.map((t) => h('option', { value: t, selected: t === temp }, t)))),
-        enlace('/competiciones' + qs({ temp, fed, cat: catVal, prov }), { class: 'boton' }, 'Ver competiciones'))),
-    bloqueFed, bloqueCat, bloqueProv, pieExplorador, resultadosExplorador);
+        enlace('/competiciones' + qs({ temp, fed, cat: catVal, mod: modVal, prov }), { class: 'boton' }, 'Ver competiciones'))),
+    bloqueFed, bloqueCat, bloqueMod, bloqueProv, pieExplorador, resultadosExplorador);
 
   const buscadorHero = (() => {
     const input = h('input', { type: 'search', class: 'buscador-hero-input', placeholder: 'Busca tu equipo, competición o jugador…', 'aria-label': 'Buscar en la plataforma' });
@@ -763,10 +770,11 @@ async function vistaCompeticiones(cont, token, ruta) {
   const divPedida = params.get('div') || '';
   const compPedida = params.get('comp') || '';
   const grupoPedido = params.get('grupo') || '';
+  const modPedida = params.get('mod') || '';
   const q = params.get('q') || '';
 
-  const trae = groupsUniq(cat, temp, fedPedida, catPedida, ambitoPedido, provPedida, divPedida, compPedida);
-  const { fed, categoria, ambito, provincia, division, competicion, trasComp } = trae;
+  const trae = groupsUniq(cat, temp, fedPedida, catPedida, ambitoPedido, provPedida, divPedida, compPedida, modPedida);
+  const { fed, categoria, ambito, provincia, division, competicion, modalidad, trasComp } = trae;
 
   const contarGrupos = (lista) => {
     const mapa = new Map();
@@ -841,7 +849,7 @@ async function vistaCompeticiones(cont, token, ruta) {
       opcionesComp, competicion: compVal, trasComp: trasCompVal,
     };
   }
-  function groupsUniq(catalogo, temporada, fedPed, catPed, ambPed, provPed, divPed, compPed) {
+  function groupsUniq(catalogo, temporada, fedPed, catPed, ambPed, provPed, divPed, compPed, modPed) {
     const gruposTemp = (catalogo.grupos || []).filter((g) => g.temporada === temporada);
     const opcionesFed = contar(gruposTemp, (g) => [g.federacion]);
     const fedVal = opcionesFed.some(([v]) => v === fedPed) ? fedPed : '';
@@ -849,9 +857,12 @@ async function vistaCompeticiones(cont, token, ruta) {
     const opcionesCat = contar(trasFed, (g) => [categoriaDe(g)]);
     const catVal = opcionesCat.some(([v]) => v === catPed) ? catPed : '';
     const trasCat = trasFed.filter((g) => !catVal || categoriaDe(g) === catVal);
-    const opcionesAmb = contar(trasCat, (g) => [ambitoDe(g)]);
+    const opcionesMod = contar(trasCat, (g) => [modalidadDe(g)]);
+    const modVal = opcionesMod.some(([v]) => v === modPed) ? modPed : '';
+    const trasMod = trasCat.filter((g) => !modVal || modalidadDe(g) === modVal);
+    const opcionesAmb = contar(trasMod, (g) => [ambitoDe(g)]);
     const ambVal = opcionesAmb.some(([v]) => v === ambPed) ? ambPed : '';
-    const trasAmb = trasCat.filter((g) => !ambVal || ambitoDe(g) === ambVal);
+    const trasAmb = trasMod.filter((g) => !ambVal || ambitoDe(g) === ambVal);
     const opcionesProv = contar(trasAmb, (g) => provinciasDe(g));
     const provVal = opcionesProv.some(([v]) => v === provPed) ? provPed : '';
     const trasProv = trasAmb.filter((g) => !provVal || provinciasDe(g).includes(provVal));
@@ -864,6 +875,7 @@ async function vistaCompeticiones(cont, token, ruta) {
     return {
       gruposTemp, opcionesFed, fed: fedVal, trasFed,
       opcionesCat, categoria: catVal, trasCat,
+      opcionesMod, modalidad: modVal, trasMod,
       opcionesAmb, ambito: ambVal, trasAmb,
       opcionesProv, provincia: provVal, trasProv,
       opcionesDiv, division: divVal, trasDiv,
@@ -871,11 +883,11 @@ async function vistaCompeticiones(cont, token, ruta) {
     };
   }
 
-  const estado = { temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, grupo, q };
+  const estado = { temp, fed, cat: categoria, mod: modalidad, ambito, prov: provincia, div: division, comp: competicion, grupo, q };
   const ir = (cambios) => {
     const s = { ...estado, ...cambios };
     navega('/competiciones' + qs({
-      temp: s.temp, fed: s.fed, cat: s.cat, ambito: s.ambito, prov: s.prov,
+      temp: s.temp, fed: s.fed, cat: s.cat, mod: s.mod, ambito: s.ambito, prov: s.prov,
       div: s.div, comp: s.comp, grupo: s.grupo, q: s.q,
     }));
   };
@@ -893,16 +905,19 @@ async function vistaCompeticiones(cont, token, ruta) {
 
   const selFed = selecciona('fed', fed,
     opcionesSelect(trae.opcionesFed, (v) => FED[v] || v), 'Todas las federaciones',
-    (v) => ir({ fed: v, cat: '', ambito: '', prov: '', div: '', comp: '', grupo: '' }));
+    (v) => ir({ fed: v, cat: '', mod: '', ambito: '', prov: '', div: '', comp: '', grupo: '' }));
   const selTemp = h('select', {
     name: 'temp', 'aria-label': 'Temporada',
-    onchange: (ev) => ir({ temp: ev.target.value, cat: '', ambito: '', prov: '', div: '', comp: '', grupo: '' }),
+    onchange: (ev) => ir({ temp: ev.target.value, cat: '', mod: '', ambito: '', prov: '', div: '', comp: '', grupo: '' }),
   }, temporadas.map((t) => h('option', { value: t, selected: t === temp }, t)));
   const selCat = selecciona('cat', categoria,
     opcionesSelect(trae.opcionesCat, (v) => textoCategoria(v), ordenCats),
     'Todas las categorías', (v) => ir({ cat: v, ambito: '', prov: '', div: '', comp: '', grupo: '' }));
+  const selMod = selecciona('mod', modalidad,
+    opcionesSelect(trae.opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7']),
+    'Todas las modalidades', (v) => ir({ mod: v, ambito: '', prov: '', div: '', comp: '', grupo: '' }));
   const selAmb = selecciona('ambito', ambito,
-    opcionesSelect(trae.opcionesAmb, (v) => etiquetaAmbito(v), ['nacional', 'regional', 'provincial', 'copa', 'otros']),
+    opcionesSelect(trae.opcionesAmb, (v) => etiquetaAmbito(v), ['nacional', 'regional', 'provincial', 'copa', 'ascenso', 'otros']),
     'Todos los ámbitos', (v) => ir({ ambito: v, prov: '', div: '', comp: '', grupo: '' }));
   const selProv = trae.opcionesProv.length ? selecciona('prov', provincia,
     opcionesSelect(trae.opcionesProv, (v) => v), 'Todas las provincias',
@@ -932,6 +947,7 @@ async function vistaCompeticiones(cont, token, ruta) {
   anadePaso('Federación', selFed);
   anadePaso('Temporada', selTemp);
   anadePaso('Categoría', selCat);
+  anadePaso('Modalidad', selMod);
   anadePaso('Ámbito', selAmb);
   anadePaso('Provincia', selProv);
   anadePaso('División', selDiv);
@@ -943,7 +959,7 @@ async function vistaCompeticiones(cont, token, ruta) {
   }, ...pasos,
   h('div', { class: 'filtros-paso filtros-buscar' }, h('div', { class: 'campo' }, h('label', null, 'Buscar'), inputQ), h('button', { type: 'submit', class: 'boton' }, 'Buscar')));
 
-  const filtrosActivos = [fed ? FED[fed] : '', categoria ? textoCategoria(categoria) : '', ambito ? etiquetaAmbito(ambito) : '',
+  const filtrosActivos = [fed ? FED[fed] : '', categoria ? textoCategoria(categoria) : '', modalidad ? (ETIQUETAS_MODALIDAD[modalidad] || modalidad) : '', ambito ? etiquetaAmbito(ambito) : '',
     provincia, division ? etiquetaDivision(division) : '', competicion, grupo, q].filter(Boolean);
   const PorPagina = 30;
   const total = resultados.length;
@@ -952,9 +968,9 @@ async function vistaCompeticiones(cont, token, ruta) {
   const pagina = Math.min(paginaPedida, paginas);
   const visibles = resultados.slice((pagina - 1) * PorPagina, pagina * PorPagina);
   const paginacion = h('div', { class: 'pastillas', style: 'justify-content:center;margin-top:6px' },
-    pagina > 1 ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, grupo, q, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Anterior') : null,
+    pagina > 1 ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, mod: modalidad, grupo, q, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Anterior') : null,
     h('span', { class: 'sub', style: 'align-self:center' }, 'Página ' + pagina + ' de ' + paginas),
-    pagina < paginas ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, grupo, q, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Siguiente ›') : null);
+    pagina < paginas ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, ambito, prov: provincia, div: division, comp: competicion, mod: modalidad, grupo, q, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Siguiente ›') : null);
   const accesosRapidos = h('div', { class: 'pastillas' },
     h('span', { class: 'etiqueta', style: 'align-self:center;margin-right:4px' }, 'Accesos rápidos'),
     enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'nacional' }), { class: 'pastilla' }, 'Ligas nacionales'),
