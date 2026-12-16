@@ -425,7 +425,7 @@ a.seguimiento-valor:hover { color: var(--accion); }
 /* Matriz de resultados probables */
 .matriz-caja { margin-top: 14px; border-top: 1px solid var(--borde); padding-top: 12px; }
 .matriz-caja summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--texto); margin-bottom: 6px; }
-.matriz { border-collapse: collapse; font-size: 11px; width: max-content; min-width: 100%; }
+.matriz { border-collapse: collapse; font-size: 11px; width: max-content; margin: 0; }
 .matriz caption { text-align: left; color: var(--texto-suave); font-size: 12px; padding-bottom: 6px; }
 .matriz th { color: var(--texto-suave); font-weight: 600; padding: 3px 5px; text-align: center; font-size: 11px; }
 .matriz-eje { background: var(--fondo-sutil); border-radius: 4px; }
