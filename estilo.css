@@ -213,7 +213,8 @@ a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; co
 .pred-mini-barra .pm-1 { background: var(--accion); }
 .pred-mini-barra .pm-x { background: var(--empate); }
 .pred-mini-barra .pm-2 { background: var(--fondo-fuerte); }
-.pred-mini-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--texto-medio); font-variant-numeric: tabular-nums; }
+.pred-mini-labels { display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; font-size: 12px; font-weight: 700; color: var(--texto-medio); font-variant-numeric: tabular-nums; }
+.pred-mini-labels > span { white-space: nowrap; }
 .pred-mini-labels b { font-size: 10px; font-weight: 800; color: var(--texto-suave); margin-right: 4px; }
 .pm-l1 { color: var(--accion); } .pm-l2 { color: var(--fondo-fuerte); }
 
@@ -552,3 +553,85 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .filtros-paso { min-width: 0; flex: none; }
 .filtros-buscar { grid-column: 1 / -1; }
 @media (max-width: 700px) { .filtros-jerarquicos { grid-template-columns: 1fr; } }
+
+/* Portada: temporada en el héroe y accesos visuales a federaciones */
+.hero-temporada {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; color: #A9CBD2;
+}
+.hero-temporada select {
+  height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: var(--radio-lg);
+  padding: 0 12px; background: rgba(255,255,255,.12); color: #fff; font-size: 15px; font-weight: 700;
+}
+.hero-temporada select option { color: #11181F; }
+.fed-accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fed-acceso {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: var(--texto); min-width: 0;
+}
+a.fed-acceso:hover { border-color: var(--accion); text-decoration: none; color: var(--texto); }
+.fed-acceso-texto { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.fed-acceso-texto strong { font-size: 17px; overflow-wrap: anywhere; }
+.escudo-federacion {
+  width: 56px; height: 56px; border-radius: 14px; background: #fff; border: 1px solid var(--borde);
+  padding: 4px; font-size: 16px; overflow: hidden;
+}
+.escudo-federacion img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* Competiciones: lateral en escritorio, panel desplegable en móvil */
+.comp-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.comp-lateral .filtros-jerarquicos { grid-template-columns: 1fr; position: sticky; top: 16px; }
+.comp-lateral .filtros-buscar { grid-column: auto; }
+.boton-filtros-movil { display: none; }
+.comp-resultados { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.grupo-comp-cab {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 13px 16px; border-bottom: 1px solid var(--borde);
+}
+.grupo-comp-cab h3 { overflow-wrap: anywhere; }
+.fila-comp {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-top: 1px solid var(--borde); color: var(--texto);
+}
+.grupo-comp .fila-comp:first-child { border-top: 0; }
+a.fila-comp:hover { background: var(--fondo-sutil); text-decoration: none; color: var(--texto); }
+.fila-comp-nombre { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.fila-comp-nombre strong { overflow-wrap: anywhere; }
+.fila-comp-cob { font-size: 12px; color: var(--texto-medio); white-space: nowrap; text-align: right; }
+.chips-filtros .pastilla.activa { font-weight: 700; }
+
+/* Etiquetas y nombres sin cortar */
+.pastilla { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.etiqueta { overflow-wrap: break-word; }
+.tarjeta-comp .edicion, .tarjeta-comp .contexto { overflow-wrap: anywhere; }
+.equipo-celda a { overflow-wrap: anywhere; }
+.resultado-titulo { min-width: 0; overflow-wrap: anywhere; }
+.equipo-contexto { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.equipo-contexto-item { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+
+@media (max-width: 980px) {
+  .comp-layout { grid-template-columns: 1fr; }
+  .boton-filtros-movil { display: inline-flex; align-self: flex-start; }
+  .comp-lateral .filtros-jerarquicos { display: none; position: static; }
+  .comp-lateral .filtros-jerarquicos.abierto { display: grid; }
+}
+@media (max-width: 700px) {
+  /* Cabecera móvil compacta: marca, buscador y una sola fila de navegación */
+  .cabecera-fila { padding: 8px 12px; gap: 8px; }
+  .marca { min-height: 38px; }
+  .marca-icono { width: 30px; height: 30px; font-size: 12px; }
+  .marca-nombre { font-size: 16px; }
+  .buscador-input { height: 38px; }
+  .boton-tema, .boton-entrar { min-height: 38px; height: 38px; }
+  .nav-principal a { min-height: 34px; padding: 0 9px; font-size: 13px; }
+  .nav-secundaria { display: none; }
+  .pagina { padding-top: 14px; }
+  .fed-accesos { grid-template-columns: 1fr; }
+  .hero-temporada select { flex: 1; }
+  /* En la competición, la clasificación debe verse cuanto antes */
+  .resumen-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .resumen-card { padding: 9px 11px; }
+  .resumen-card strong { font-size: 13px; overflow-wrap: anywhere; }
+  .comp-titulo-texto h1 { font-size: 20px; }
+  .fila-comp { flex-wrap: wrap; }
+  .fila-comp-cob { white-space: normal; }
+}
