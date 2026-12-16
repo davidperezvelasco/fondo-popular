@@ -53,6 +53,10 @@ jobs:
           (out / "config.json").write_text(
               json.dumps({"api": api + "/api/v1", "instantanea": "./instantanea"}),
               encoding="utf-8")
+          for extra in ("robots.txt", "sitemap.xml"):
+              ep = Path(extra)
+              if ep.is_file():
+                  shutil.copy2(ep, out / extra)
           inst = Path("instantanea")
           if inst.is_dir():
               shutil.copytree(inst, out / "instantanea")

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidperezvelasco.github.io/fondo-popular/sitemap.xml

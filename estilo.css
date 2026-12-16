@@ -208,7 +208,9 @@ a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; co
 .partido-mini-linea { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 14px; }
 .partido-mini-linea span:first-child { min-width: 0; }
 .marcador { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pred-mini { font-size: 12px; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.pred-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.pred-mini-item { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; background: var(--fondo-sutil); color: var(--texto-medio); font-size: 12px; font-weight: 700; }
+.pred-mini-item b { color: var(--texto-suave); font-size: 10px; font-weight: 800; }
 
 .rejilla-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .rejilla-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
@@ -267,7 +269,9 @@ a.tarjeta-comp:hover { border-color: var(--borde-fuerte); text-decoration: none;
 .tabla-scroll { overflow-x: auto; max-width: 100%; }
 .comp-columnas > *, .acta-columnas > *, .rejilla-2 > *, .rejilla-3 > *, .esta-semana > *, .lado-grid > * { min-width: 0; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tabla caption { text-align: left; padding: 0 0 8px; color: var(--texto-suave); font-size: 12px; }
+.tabla caption { text-align: left; padding: 10px 16px 8px; color: var(--texto-suave); font-size: 12px; }
+.cabecera-comp > .migas { padding: 14px 20px 0; }
+.cabecera-comp .comp-titulo { padding-top: 10px; }
 .tabla th {
   font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave);
   text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--borde); white-space: nowrap;
@@ -346,6 +350,12 @@ a.partido-jornada:hover { background: var(--fondo-sutil); text-decoration: none;
 .evento-badge.tarjeta-a { background: #D8A514; color: #1A2027; }
 .evento-badge.tarjeta-r { background: var(--rojo); }
 .evento-badge.cambio { background: var(--empate); }
+.evento-badge.gol { width: 25px; height: 25px; font-size: 13px; background: var(--fondo-fuerte); color: #fff; }
+.evento-badge.penalti { background: var(--accion); }
+.evento-badge.propia { background: var(--rojo); font-size: 8px; }
+.evento-badge.tarjeta-a, .evento-badge.tarjeta-r { width: 13px; height: 19px; border-radius: 3px; margin: 0 7px; }
+.evento-badge.entra { background: #2E7D4F; }
+.evento-badge.sale { background: #A34D2D; }
 .alineacion { padding: 10px 16px; border-top: 1px solid var(--borde); }
 .alineacion:first-child { border-top: 0; }
 .alineacion-titulo { font-size: 12px; font-weight: 700; color: var(--texto-suave); margin-bottom: 6px; }
@@ -427,7 +437,7 @@ a.seguimiento-valor:hover { color: var(--accion); }
 /* Matriz de resultados probables */
 .matriz-caja { margin-top: 14px; border-top: 1px solid var(--borde); padding-top: 12px; }
 .matriz-caja summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--texto); margin-bottom: 6px; }
-.matriz { border-collapse: collapse; font-size: 11px; width: max-content; margin: 0; }
+.matriz { border-collapse: collapse; font-size: 11px; width: max-content; margin: 0 auto; }
 .matriz caption { text-align: left; color: var(--texto-suave); font-size: 12px; padding-bottom: 6px; }
 .matriz th { color: var(--texto-suave); font-weight: 600; padding: 3px 5px; text-align: center; font-size: 11px; }
 .matriz-eje { background: var(--fondo-sutil); border-radius: 4px; }
@@ -483,3 +493,43 @@ a.seguimiento-valor:hover { color: var(--accion); }
   .filtros-paso { flex-basis: 100%; }
   .matriz-celda { width: 32px; height: 26px; font-size: 10px; }
 }
+
+/* Landing y explorador */
+.hero-landing {
+  background: linear-gradient(135deg, #10242D 0%, #16444E 58%, #0B7285 100%);
+  color: #fff; border: 0; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .85fr); padding: 32px;
+}
+.hero-landing .hero-izq { gap: 14px; }
+.hero-landing .etiqueta { color: #A9CBD2; }
+.hero-landing h1 { color: #fff; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.04; }
+.hero-acento { color: #8FDDE8; }
+.hero-landing .hero-desc { color: #D3E4E8; max-width: 58ch; }
+.hero-landing .buscador-hero-input { background: #fff; color: #11181F; border-color: transparent; }
+.hero-landing .buscador-hero-input::placeholder { color: #637381; }
+.hero-pastillas .pastilla { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); color: #fff; }
+.hero-pastillas .pastilla:hover { background: rgba(255,255,255,.2); color: #fff; border-color: #8FDDE8; }
+.hero-panel-landing { background: rgba(8,20,26,.38); border: 1px solid rgba(255,255,255,.12); }
+.hero-panel-landing h2 { color: #fff; }
+.hero-boton { align-self: flex-start; margin-top: 4px; }
+.explorador { display: flex; flex-direction: column; gap: 18px; }
+.explorador-paso { display: flex; flex-direction: column; gap: 8px; }
+.explorador-paso-cab { display: flex; align-items: flex-start; gap: 10px; }
+.explorador-paso-cab h3 { margin: 0; font-size: 15px; }
+.explorador-paso-cab .sub { margin-top: 2px; }
+.explorador-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--borde); padding-top: 14px; }
+.explorador-resultados { margin-top: 2px; }
+.paso-num { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: var(--accion-suave); color: var(--accion); font-size: 12px; font-weight: 800; flex: none; }
+
+@media (max-width: 980px) {
+  .hero-landing { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hero-landing { padding: 22px 18px; }
+  .hero-landing h1 { font-size: 31px; }
+  .hero-boton { width: 100%; }
+  .explorador-pie .pastillas, .explorador-pie .boton, .explorador-pie .boton-secundario { width: 100%; }
+}
+
+.boton-entrar { display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: var(--radio-lg); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,.25); white-space: nowrap; }
+.boton-entrar:hover { color: #fff; background: rgba(255,255,255,.1); text-decoration: none; }
+@media (max-width: 700px) { .boton-entrar { margin-left: auto; } .boton-tema { margin-left: 0; } }
