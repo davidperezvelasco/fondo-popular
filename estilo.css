@@ -477,7 +477,8 @@ a.seguimiento-valor:hover { color: var(--accion); }
 @media (max-width: 700px) {
   .pagina { padding: 16px 14px 42px; }
   .cabecera-fila { padding: 8px 14px; gap: 8px; }
-  .nav-principal { margin-left: 0; width: 100%; order: 3; overflow-x: auto; flex-wrap: nowrap; }
+  .nav-principal { margin-left: 0; width: 100%; order: 3; overflow-x: visible; flex-wrap: wrap; row-gap: 2px; }
+  .nav-principal a { padding: 0 8px; font-size: 12px; min-height: 32px; }
   .boton-tema { margin-left: auto; }
   .buscador { order: 4; max-width: none; margin-left: 0; flex-basis: 100%; }
   .nav-secundaria { padding: 0 14px 8px; }
@@ -490,11 +491,14 @@ a.seguimiento-valor:hover { color: var(--accion); }
   .marcador-equipo strong { font-size: 13px; }
   .marcador-numero { font-size: 30px; }
   .evento { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); padding: 8px 10px; }
-  .tabla { font-size: 13px; min-width: 560px; }
-  .tabla-scroll { margin: 0; padding: 0; }
+  .tabla { font-size: 12px; min-width: 500px; }
+  .tabla th, .tabla td { padding-left: 4px; padding-right: 4px; }
+  .tabla-scroll { margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; box-shadow: inset -16px 0 14px -16px rgba(0,0,0,.28); }
+  .tabla-scroll caption { font-size: 11px; padding: 8px 10px 6px; }
   .comp-titulo { padding: 14px 14px 10px; }
   .comp-progreso { padding: 0 14px 10px; }
-  .pestanas { padding: 0 6px; }
+  .pestanas { padding: 0 6px; flex-wrap: wrap; overflow-x: visible; row-gap: 0; }
+  .pestana { min-height: 38px; padding: 0 8px; font-size: 13px; }
   .buscador-hero { flex-direction: column; }
   .filtros-paso { flex-basis: 100%; }
   .matriz-celda { width: 32px; height: 26px; font-size: 10px; }
