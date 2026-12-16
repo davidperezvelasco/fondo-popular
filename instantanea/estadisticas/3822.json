@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3822,
+    "grupo": "Primera - Zamora",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 9,
+    "resumen": {
+      "partidos": 210,
+      "con_resultado": 90,
+      "goles": 503,
+      "local": 48,
+      "empate": 1,
+      "visitante": 41,
+      "con_cero": 30,
+      "actas": 90,
+      "actas_correctas": 90
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 60
+      },
+      {
+        "orden": 1,
+        "goles": 70
+      },
+      {
+        "orden": 2,
+        "goles": 81
+      },
+      {
+        "orden": 3,
+        "goles": 88
+      },
+      {
+        "orden": 4,
+        "goles": 83
+      },
+      {
+        "orden": 5,
+        "goles": 106
+      },
+      {
+        "orden": 6,
+        "goles": 15
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:31.755Z"
+}

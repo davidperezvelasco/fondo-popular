@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3774,
+    "grupo": "Primera - Valladolid",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 104,
+      "goles": 413,
+      "local": 58,
+      "empate": 17,
+      "visitante": 29,
+      "con_cero": 30,
+      "actas": 104,
+      "actas_correctas": 104
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 57
+      },
+      {
+        "orden": 1,
+        "goles": 52
+      },
+      {
+        "orden": 2,
+        "goles": 62
+      },
+      {
+        "orden": 3,
+        "goles": 65
+      },
+      {
+        "orden": 4,
+        "goles": 70
+      },
+      {
+        "orden": 5,
+        "goles": 81
+      },
+      {
+        "orden": 6,
+        "goles": 26
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:28.871Z"
+}

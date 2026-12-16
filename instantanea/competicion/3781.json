@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3781,
+    "grupo": "Única - Único",
+    "edicion": "2ª División Regional de Infantiles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "jornada_actual": 14,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Salamanca C.F. UDS",
+        "jugados": 14,
+        "ganados": 13,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 61,
+        "goles_contra": 12,
+        "puntos": 39
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Calasanz de Soria",
+        "jugados": 14,
+        "ganados": 13,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 42,
+        "goles_contra": 11,
+        "puntos": 39
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. San Agustín Valladolid",
+        "jugados": 14,
+        "ganados": 10,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 45,
+        "goles_contra": 8,
+        "puntos": 32
+      },
+      {
+        "posicion": 4,
+        "equipo": "Puente Castro F.C.",
+        "jugados": 14,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 40,
+        "goles_contra": 18,
+        "puntos": 30
+      },
+      {
+        "posicion": 5,
+        "equipo": "Real Valladolid C.F. S.A.D. \"B\"",
+        "jugados": 14,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 36,
+        "goles_contra": 19,
+        "puntos": 26
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Arces",
+        "jugados": 14,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 32,
+        "goles_contra": 19,
+        "puntos": 26
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. Amor de Dios de Zamora",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 20,
+        "puntos": 23
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Linko",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 28,
+        "puntos": 21
+      },
+      {
+        "posicion": 9,
+        "equipo": "Unionistas de Salamanca C.F. \"B\"",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 22,
+        "goles_contra": 36,
+        "puntos": 19
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Internacional Vista Alegre",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 23,
+        "goles_contra": 22,
+        "puntos": 17
+      },
+      {
+        "posicion": 11,
+        "equipo": "Zamora C.F. S.A.D.",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 21,
+        "goles_contra": 22,
+        "puntos": 16
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Laguna",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 14,
+        "goles_contra": 23,
+        "puntos": 11
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Don Bosco",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 11,
+        "goles_favor": 17,
+        "goles_contra": 61,
+        "puntos": 9
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D.F. Peña Dentomédic",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 20,
+        "goles_contra": 33,
+        "puntos": 7
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D.F. Helmántico",
+        "jugados": 14,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 12,
+        "goles_favor": 14,
+        "goles_contra": 53,
+        "puntos": 4
+      },
+      {
+        "posicion": 16,
+        "equipo": "S.D. Ponferradina S.A.D. \"B\"",
+        "jugados": 14,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 13,
+        "goles_favor": 11,
+        "goles_contra": 73,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:31.055Z"
+}

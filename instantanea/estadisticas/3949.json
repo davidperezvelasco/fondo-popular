@@ -1,0 +1,52 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3949,
+    "grupo": "Primera - León",
+    "edicion": "1ª División Provincial de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 450,
+      "local": 36,
+      "empate": 10,
+      "visitante": 31,
+      "con_cero": 34,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 75
+      },
+      {
+        "orden": 1,
+        "goles": 77
+      },
+      {
+        "orden": 2,
+        "goles": 84
+      },
+      {
+        "orden": 3,
+        "goles": 93
+      },
+      {
+        "orden": 4,
+        "goles": 83
+      },
+      {
+        "orden": 5,
+        "goles": 38
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:33.351Z"
+}

@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3773,
+    "grupo": "Primera - Salamanca",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 104,
+      "goles": 460,
+      "local": 43,
+      "empate": 16,
+      "visitante": 45,
+      "con_cero": 28,
+      "actas": 104,
+      "actas_correctas": 104
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 55
+      },
+      {
+        "orden": 1,
+        "goles": 58
+      },
+      {
+        "orden": 2,
+        "goles": 74
+      },
+      {
+        "orden": 3,
+        "goles": 85
+      },
+      {
+        "orden": 4,
+        "goles": 63
+      },
+      {
+        "orden": 5,
+        "goles": 84
+      },
+      {
+        "orden": 6,
+        "goles": 41
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:28.384Z"
+}

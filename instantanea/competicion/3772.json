@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3772,
+    "grupo": "Primera - León",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Fabero",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 1,
+        "goles_favor": 26,
+        "goles_contra": 10,
+        "puntos": 30
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Naraya de Halterofilia",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 32,
+        "goles_contra": 22,
+        "puntos": 29
+      },
+      {
+        "posicion": 3,
+        "equipo": "C. y D. Leonesa S.A.D. \"C\"",
+        "jugados": 13,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 33,
+        "goles_contra": 21,
+        "puntos": 27
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D.F. Eria",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 29,
+        "goles_contra": 14,
+        "puntos": 25
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Toralense",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 24,
+        "goles_contra": 20,
+        "puntos": 23
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Laciana",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 28,
+        "goles_contra": 24,
+        "puntos": 20
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. Arenas de Vega de Espinareda",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 30,
+        "goles_contra": 22,
+        "puntos": 19
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Coyanza",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 24,
+        "goles_contra": 25,
+        "puntos": 19
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. La Virgen del Camino \"B\"",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 5,
+        "goles_favor": 24,
+        "goles_contra": 23,
+        "puntos": 18
+      },
+      {
+        "posicion": 10,
+        "equipo": "Atlético Trobajo H",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 25,
+        "goles_contra": 25,
+        "puntos": 14
+      },
+      {
+        "posicion": 11,
+        "equipo": "Atlético Puente Castro",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 5,
+        "perdidos": 5,
+        "goles_favor": 21,
+        "goles_contra": 27,
+        "puntos": 14
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Onzonilla",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 14,
+        "goles_contra": 21,
+        "puntos": 13
+      },
+      {
+        "posicion": 13,
+        "equipo": "Santa Ana F.S.",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 16,
+        "goles_contra": 25,
+        "puntos": 13
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Ejido",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 7,
+        "goles_favor": 16,
+        "goles_contra": 27,
+        "puntos": 12
+      },
+      {
+        "posicion": 15,
+        "equipo": "Atlético Pinilla",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 17,
+        "goles_contra": 35,
+        "puntos": 9
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. Toreno",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 11,
+        "goles_favor": 15,
+        "goles_contra": 33,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:27.998Z"
+}

@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 2941,
+    "grupo": "Primera - B",
+    "edicion": "1ª División Regional de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "La Bañeza F.C.",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 23,
+        "goles_contra": 8,
+        "puntos": 31
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D.F. Mojados",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 21,
+        "goles_contra": 11,
+        "puntos": 28
+      },
+      {
+        "posicion": 3,
+        "equipo": "Ciudad Rodrigo C.F.",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 17,
+        "goles_contra": 11,
+        "puntos": 24
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. Sariegos del Bernesga",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 35,
+        "goles_contra": 13,
+        "puntos": 23
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Noname",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 5,
+        "perdidos": 2,
+        "goles_favor": 19,
+        "goles_contra": 10,
+        "puntos": 23
+      },
+      {
+        "posicion": 6,
+        "equipo": "Victoria C.F.",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 14,
+        "goles_contra": 11,
+        "puntos": 21
+      },
+      {
+        "posicion": 7,
+        "equipo": "Zamora C.F. S.A.D. \"B\"",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 15,
+        "goles_contra": 10,
+        "puntos": 19
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Ribert",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 21,
+        "goles_contra": 26,
+        "puntos": 19
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Villa de Simancas",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 5,
+        "perdidos": 4,
+        "goles_favor": 18,
+        "goles_contra": 20,
+        "puntos": 17
+      },
+      {
+        "posicion": 10,
+        "equipo": "La Cistérniga C.F.",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 4,
+        "perdidos": 5,
+        "goles_favor": 12,
+        "goles_contra": 12,
+        "puntos": 16
+      },
+      {
+        "posicion": 11,
+        "equipo": "S.D. Ponferradina S.A.D. \"B\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 18,
+        "goles_contra": 24,
+        "puntos": 15
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Villaralbo \"B\"",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 7,
+        "goles_favor": 13,
+        "goles_contra": 22,
+        "puntos": 12
+      },
+      {
+        "posicion": 13,
+        "equipo": "Betis C.F.",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 5,
+        "perdidos": 6,
+        "goles_favor": 10,
+        "goles_contra": 17,
+        "puntos": 11
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Béjar Industrial NEOPYME",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 12,
+        "goles_contra": 26,
+        "puntos": 11
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D.F. Cubillos",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 19,
+        "goles_contra": 31,
+        "puntos": 9
+      },
+      {
+        "posicion": 16,
+        "equipo": "Veguellina C.F.",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 11,
+        "goles_contra": 26,
+        "puntos": 9
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:26.182Z"
+}

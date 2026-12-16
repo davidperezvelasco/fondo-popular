@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3777,
+    "grupo": "Primera - B",
+    "edicion": "1ª División Regional de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 112,
+      "goles": 466,
+      "local": 49,
+      "empate": 24,
+      "visitante": 39,
+      "con_cero": 38,
+      "actas": 112,
+      "actas_correctas": 112
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 62
+      },
+      {
+        "orden": 1,
+        "goles": 68
+      },
+      {
+        "orden": 2,
+        "goles": 65
+      },
+      {
+        "orden": 3,
+        "goles": 77
+      },
+      {
+        "orden": 4,
+        "goles": 67
+      },
+      {
+        "orden": 5,
+        "goles": 105
+      },
+      {
+        "orden": 6,
+        "goles": 22
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:29.909Z"
+}

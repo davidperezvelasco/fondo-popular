@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3775,
+    "grupo": "Primera - Segovia",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 10,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Unami C.P.",
+        "jugados": 13,
+        "ganados": 11,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 44,
+        "goles_contra": 13,
+        "puntos": 34
+      },
+      {
+        "posicion": 2,
+        "equipo": "Gimnástica Segoviana S.A.D. \"B\"",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 42,
+        "goles_contra": 19,
+        "puntos": 29
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. El Espinar-San Rafael",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 57,
+        "goles_contra": 26,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. Cantimpalos",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 37,
+        "goles_contra": 24,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "Turégano C.F. \"B\"",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 38,
+        "goles_contra": 20,
+        "puntos": 27
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Carbonero El Mayor",
+        "jugados": 13,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 33,
+        "goles_contra": 16,
+        "puntos": 26
+      },
+      {
+        "posicion": 7,
+        "equipo": "Real Sitio C.F.",
+        "jugados": 13,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 43,
+        "goles_contra": 27,
+        "puntos": 26
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Monteresma-La Atalaya",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 34,
+        "goles_contra": 28,
+        "puntos": 21
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Sierra de la Mujer Muerta",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 36,
+        "goles_contra": 33,
+        "puntos": 17
+      },
+      {
+        "posicion": 10,
+        "equipo": "Gimnástica Ayllonesa",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 33,
+        "goles_contra": 47,
+        "puntos": 15
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D.P. Sepúlveda",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 28,
+        "goles_contra": 37,
+        "puntos": 13
+      },
+      {
+        "posicion": 12,
+        "equipo": "U.D. Villacastín Racing",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 23,
+        "goles_contra": 41,
+        "puntos": 11
+      },
+      {
+        "posicion": 13,
+        "equipo": "Cabezuela C.F.",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 27,
+        "goles_contra": 45,
+        "puntos": 7
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Claret",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 17,
+        "goles_contra": 39,
+        "puntos": 7
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. Cuéllar Balompié",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 12,
+        "goles_contra": 42,
+        "puntos": 7
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.F. Vallelado",
+        "jugados": 13,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 11,
+        "goles_favor": 16,
+        "goles_contra": 63,
+        "puntos": 2
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:28.949Z"
+}

@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3776,
+    "grupo": "Primera - A",
+    "edicion": "1ª División Regional de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "jornada_actual": 14,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Calasanz de Soria",
+        "jugados": 14,
+        "ganados": 10,
+        "empatados": 4,
+        "perdidos": 0,
+        "goles_favor": 55,
+        "goles_contra": 19,
+        "puntos": 34
+      },
+      {
+        "posicion": 2,
+        "equipo": "Burgos C.F. S.A.D. \"B\"",
+        "jugados": 14,
+        "ganados": 10,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 56,
+        "goles_contra": 17,
+        "puntos": 32
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Claret",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 2,
+        "goles_favor": 24,
+        "goles_contra": 18,
+        "puntos": 26
+      },
+      {
+        "posicion": 4,
+        "equipo": "Gimnástica Segoviana S.A.D. \"B\"",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 33,
+        "goles_contra": 21,
+        "puntos": 23
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. San Telmo",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 29,
+        "goles_contra": 23,
+        "puntos": 23
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Colegios Diocesanos \"B\"",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 30,
+        "puntos": 21
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. San José",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 5,
+        "goles_favor": 24,
+        "goles_contra": 27,
+        "puntos": 19
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Palencia Cristo Atlético",
+        "jugados": 14,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 34,
+        "goles_contra": 33,
+        "puntos": 18
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Numancia de Soria S.A.D. \"B\"",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 30,
+        "goles_contra": 30,
+        "puntos": 18
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Internacional Vista Alegre \"B\"",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 25,
+        "goles_contra": 25,
+        "puntos": 18
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. Mirandés Promesas Charca",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 21,
+        "goles_contra": 28,
+        "puntos": 18
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Zona Norte",
+        "jugados": 14,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 7,
+        "goles_favor": 21,
+        "goles_contra": 29,
+        "puntos": 15
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Grupo Antolín",
+        "jugados": 14,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 22,
+        "goles_contra": 33,
+        "puntos": 14
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Almazán",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 7,
+        "goles_favor": 23,
+        "goles_contra": 29,
+        "puntos": 13
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. Bosco de Arévalo",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 20,
+        "goles_contra": 41,
+        "puntos": 12
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.F. Venta de Baños",
+        "jugados": 14,
+        "ganados": 0,
+        "empatados": 5,
+        "perdidos": 9,
+        "goles_favor": 8,
+        "goles_contra": 52,
+        "puntos": 5
+      }
+    ]
+  },
+  "datosEn": "2026-12-16T21:22:29.479Z"
+}
