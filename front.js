@@ -461,14 +461,48 @@ async function pide(url) {
   }
   return objeto;
 }
+let MODO_INSTANTANEA = null;
+function recursoInstantanea(recurso) {
+  let m = /^\/publico\/competicion\/([1-9][0-9]{0,14})$/.exec(recurso);
+  if (m) return 'competicion/' + m[1] + '.json';
+  m = /^\/publico\/jornada\/([1-9][0-9]{0,14})\/([1-9][0-9]{0,2})$/.exec(recurso);
+  if (m) return 'jornada/' + m[1] + '/' + m[2] + '.json';
+  m = /^(?:\/publico\/estadisticas|\/estadisticas\/competicion)\/([1-9][0-9]{0,14})$/.exec(recurso);
+  if (m) return 'estadisticas/' + m[1] + '.json';
+  m = /^\/publico\/calendario\/(\d{4}-\d\d-\d\d)(?:\/[1-9][0-9]{0,2})?$/.exec(recurso);
+  if (m) return 'calendario/' + m[1] + '.json';
+  m = /^(?:\/publico\/acta|\/acta)\/([1-9][0-9]{0,14})$/.exec(recurso);
+  if (m) return 'acta/' + m[1] + '.json';
+  return null;
+}
+async function leeInstantanea(recurso) {
+  const rel = recursoInstantanea(recurso);
+  if (!rel || !CONFIG || !CONFIG.instantanea) return null;
+  try {
+    const base = String(CONFIG.instantanea).replace(/\/+$/, '');
+    const r = await fetch(base + '/' + rel, { credentials: 'omit' });
+    if (!r.ok) return null;
+    const objeto = await r.json();
+    MODO_INSTANTANEA = objeto.datosEn || true;
+    return objeto && objeto.datos !== undefined ? objeto.datos : objeto;
+  } catch { return null; }
+}
 async function apiGet(recurso, ttl = TTL_DEFECTO) {
   await obtenerConfig();
   const clave = 'a:' + recurso;
   const ahora = Date.now();
   const guardado = memoria.get(clave);
   if (guardado && ahora - guardado.t < ttl) return guardado.v;
-  const objeto = await pide(API + recurso);
-  const datos = objeto && objeto.datos !== undefined ? objeto.datos : objeto;
+  let datos;
+  try {
+    const objeto = await pide(API + recurso);
+    datos = objeto && objeto.datos !== undefined ? objeto.datos : objeto;
+  } catch (e) {
+    if (e && e.status && e.status < 500) throw e;
+    const copia = await leeInstantanea(recurso);
+    if (copia === null) throw e;
+    datos = copia;
+  }
   memoria.set(clave, { t: ahora, v: datos });
   return datos;
 }
@@ -2478,12 +2512,18 @@ async function render() {
   if (!app) return;
   const ruta = parseHash();
   const token = ++tokenRender;
+  MODO_INSTANTANEA = null;
   const main = h('main', { id: 'contenido', class: 'pagina' });
   const activo = ruta.tipo === 'competicion' ? 'competiciones' : ruta.tipo;
   app.replaceChildren(crearCabecera(activo, ruta.tipo === 'buscar' ? (ruta.params.get('q') || '') : ''), main, crearPie());
   window.scrollTo(0, 0);
   try {
     await despacha(ruta, main, token);
+    if (token === tokenRender && MODO_INSTANTANEA) {
+      const sello = typeof MODO_INSTANTANEA === 'string' ? ' · datos de ' + MODO_INSTANTANEA : '';
+      main.prepend(h('div', { class: 'aviso', role: 'status', style: 'margin-bottom:12px' },
+        'El servidor no responde ahora mismo: se muestra la copia estática de respaldo' + sello + '.'));
+    }
   } catch (e) {
     if (token !== tokenRender) return;
     vacia(main);
@@ -2517,5 +2557,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, prediccionMini, agruparCompeticiones, destacadosPorTemporada, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, TIPOS_BUSQUEDA };
+  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, prediccionMini, agruparCompeticiones, destacadosPorTemporada, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA };
 }
