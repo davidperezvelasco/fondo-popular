@@ -214,12 +214,12 @@ a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; co
 .pred-mini-barra .pm-x { background: var(--empate); }
 .pred-mini-barra .pm-2 { background: var(--fondo-fuerte); }
 .pred-mini-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--texto-medio); font-variant-numeric: tabular-nums; }
-.pred-mini-labels b { font-size: 10px; font-weight: 800; color: var(--texto-suave); margin-right: 2px; }
+.pred-mini-labels b { font-size: 10px; font-weight: 800; color: var(--texto-suave); margin-right: 4px; }
 .pm-l1 { color: var(--accion); } .pm-l2 { color: var(--fondo-fuerte); }
 
 .rejilla-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .rejilla-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.rejilla-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.rejilla-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 14px; }
 
 .tarjeta-comp { padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; color: var(--texto); }
 a.tarjeta-comp:hover { border-color: var(--borde-fuerte); text-decoration: none; }
@@ -275,7 +275,7 @@ a.tarjeta-comp:hover { border-color: var(--borde-fuerte); text-decoration: none;
 .comp-columnas > *, .acta-columnas > *, .rejilla-2 > *, .rejilla-3 > *, .esta-semana > *, .lado-grid > * { min-width: 0; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabla caption { text-align: left; padding: 10px 16px 8px; color: var(--texto-suave); font-size: 12px; }
-.cabecera-comp > .migas { padding: 14px 20px 0; }
+.cabecera-comp > .migas, .tarjeta > .migas { padding: 14px 20px 0; }
 .cabecera-comp .comp-titulo { padding-top: 10px; }
 .tabla th {
   font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave);
@@ -542,3 +542,8 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .explorador-temporada { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .05em; }
 .explorador-temporada select { height: 40px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm); padding: 0 10px; background: var(--fondo-elevado); color: var(--texto); font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
 @media (max-width: 700px) { .explorador-controles { width: 100%; } .explorador-temporada { width: 100%; justify-content: space-between; } .explorador-temporada select { flex: 1; } }
+
+.pred-mini-barra .pm-2 { background: #7A4EAB; }
+.pm-l2 { color: #7A4EAB; }
+.pred-seg-2 { background: #7A4EAB; }
+.filtros-paso { min-width: 165px; flex-basis: 165px; }
