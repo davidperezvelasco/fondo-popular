@@ -20,7 +20,6 @@ const CATEGORIAS = {
   femenina: 'Femenino',
   veteranos: 'Veteranos',
 };
-const COLORES = ['#0B7285', '#1C5D99', '#2E7D4F', '#7A4EAB', '#A34D2D', '#3B6E8F', '#6B4F1D', '#2F6F6A'];
 
 /* ---------- utilidades puras ---------- */
 
@@ -262,10 +261,10 @@ function iniciales(nombre) {
   if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
   return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 }
-function colorDe(nombre) {
+function claseColorDe(nombre) {
   let h = 0;
   for (const c of String(nombre || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return COLORES[h % COLORES.length];
+  return 'escudo-color-' + (h % 8);
 }
 function etiquetaCalidad(calidad) {
   const mapa = {
@@ -376,7 +375,7 @@ function escudo(nombre, clase = '', info = null) {
   const caja = h('span', { class: 'escudo ' + clase, 'aria-hidden': 'true' });
   const conLetras = () => {
     caja.className = 'escudo ' + clase;
-    caja.style.background = colorDe(nombre);
+    caja.classList.add(claseColorDe(nombre));
     caja.textContent = iniciales(nombre);
   };
   if (info && info.tiene_escudo && info.club_id) {
@@ -737,7 +736,7 @@ function escudoFederacion(codigo, nombre) {
   const caja = h('span', { class: 'escudo escudo-federacion', 'aria-hidden': 'true' });
   const conLetras = () => {
     caja.className = 'escudo escudo-federacion';
-    caja.style.background = colorDe(nombre || codigo);
+    caja.classList.add(claseColorDe(nombre || codigo));
     caja.textContent = iniciales(nombre || codigo || '');
   };
   if (codigo) {
