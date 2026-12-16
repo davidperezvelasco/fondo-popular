@@ -214,8 +214,8 @@ a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; co
 .pred-mini-barra .pm-x { background: var(--empate); }
 .pred-mini-barra .pm-2 { background: var(--fondo-fuerte); }
 .pred-mini-labels { display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; font-size: 13px; font-weight: 700; color: var(--texto-medio); font-variant-numeric: tabular-nums; }
-.pred-mini-labels > span { white-space: nowrap; }
-.pred-mini-labels b { font-size: 10px; font-weight: 800; color: var(--texto-suave); margin-right: 4px; }
+.pred-mini-labels > span { white-space: nowrap; display: inline-flex; align-items: baseline; gap: 3px; }
+.pred-mini-labels b { font-size: 10px; font-weight: 800; color: var(--texto-suave); }
 .pm-l1 { color: var(--accion); } .pm-l2 { color: var(--fondo-fuerte); }
 
 .rejilla-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -359,7 +359,7 @@ a.partido-jornada:hover { background: var(--fondo-sutil); text-decoration: none;
 .evento-badge.gol { width: 25px; height: 25px; font-size: 13px; background: var(--fondo-fuerte); color: #fff; }
 .evento-badge.penalti { background: var(--accion); }
 .evento-badge.propia { background: var(--rojo); font-size: 8px; }
-.evento-badge.tarjeta-a, .evento-badge.tarjeta-r { width: 13px; height: 19px; border-radius: 3px; margin: 0 7px; }
+.evento-badge.tarjeta-a, .evento-badge.tarjeta-r { width: 20px; height: 20px; border-radius: 4px; margin: 0 4px; font-size: 10px; }
 .evento-badge.entra { background: #2E7D4F; }
 .evento-badge.sale { background: #A34D2D; }
 .alineacion { padding: 10px 16px; border-top: 1px solid var(--borde); }
