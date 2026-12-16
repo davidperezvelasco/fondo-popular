@@ -90,7 +90,7 @@ function modalidadDe(g) {
   if (t.includes('futbol sala') || t.includes(' f s ')) return 'sala';
   if (t.includes('futbol 8')) return 'futbol8';
   if (t.includes('futbol 7')) return 'futbol7';
-  return 'futbol11';
+  return 'desconocida';
 }
 const ETIQUETAS_AMBITO = { nacional: 'Nacional', regional: 'Regional', provincial: 'Provincial', copa: 'Copa', ascenso: 'Ascenso', otros: 'Otras', local: 'Local' };
 const ETIQUETAS_DIVISION = {
@@ -99,7 +99,7 @@ const ETIQUETAS_DIVISION = {
   'liga-nacional': 'Liga Nacional', primera: 'Primera División', segunda: 'Segunda División',
   tercera: 'Tercera División', cuarta: 'Cuarta División', autonomica: 'Autonómica', otras: 'Otras',
 };
-const ETIQUETAS_MODALIDAD = { sala: 'Fútbol Sala', futbol8: 'Fútbol 8', futbol7: 'Fútbol 7', futbol11: 'Fútbol 11' };
+const ETIQUETAS_MODALIDAD = { sala: 'Fútbol Sala', futbol8: 'Fútbol 8', futbol7: 'Fútbol 7', futbol11: 'Fútbol 11', desconocida: 'Sin modalidad' };
 function etiquetaDivision(v) { return ETIQUETAS_DIVISION[v] || (v ? v[0].toUpperCase() + v.slice(1) : 'Sin división'); }
 function etiquetaAmbito(v) { return ETIQUETAS_AMBITO[v] || (v ? v[0].toUpperCase() + v.slice(1) : 'Sin ámbito'); }
 function resultadoForma(resultado) {
@@ -780,7 +780,7 @@ async function vistaInicio(cont, token, ruta) {
   const bloqueCat = bloqueOpciones('cat', 'Categoría', '¿Qué fútbol buscas?', catVal, ordenarOps(opcionesCat, textoCategoria, ordenCats),
     textoCategoria, 'Todas las categorías', (cambios) => urlExplorador({ ...cambios, mod: '', prov: '' }));
   const bloqueMod = opcionesMod.length > 1 ? bloqueOpciones('mod', 'Modalidad', '¿Fútbol 11, sala, fútbol 8 o fútbol 7?', modVal,
-    ordenarOps(opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7']),
+    ordenarOps(opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7', 'desconocida']),
     (v) => ETIQUETAS_MODALIDAD[v] || v, 'Todas las modalidades', (cambios) => urlExplorador({ ...cambios, prov: '' })) : null;
   const bloqueProv = opcionesProv.length
     ? bloqueOpciones('prov', 'Provincia', 'Filtra por provincia cuando la competición la tenga.', prov, ordenarOps(opcionesProv, (v) => v),
@@ -1062,7 +1062,7 @@ async function vistaCompeticiones(cont, token, ruta) {
     opcionesSelect(trae.opcionesCat, (v) => textoCategoria(v), ordenCats),
     'Todas las categorías', (v) => ir({ cat: v, ambito: '', prov: '', div: '', comp: '', grupo: '' }));
   const selMod = selecciona('mod', modalidad,
-    opcionesSelect(trae.opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7']),
+    opcionesSelect(trae.opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7', 'desconocida']),
     'Todas las modalidades', (v) => ir({ mod: v, ambito: '', prov: '', div: '', comp: '', grupo: '' }));
   const selAmb = selecciona('ambito', ambito,
     opcionesSelect(trae.opcionesAmb, (v) => etiquetaAmbito(v), ['nacional', 'regional', 'provincial', 'copa', 'ascenso', 'otros']),
