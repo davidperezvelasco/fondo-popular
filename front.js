@@ -542,11 +542,25 @@ function migas(...items) {
 }
 function prediccionMini(pred) {
   if (!pred) return null;
-  return h('div', { class: 'pred-mini', 'aria-label': 'Pronóstico 1 X 2' },
-    h('span', { class: 'pred-mini-item' }, h('b', null, '1'), pct(pred.p1)),
-    h('span', { class: 'pred-mini-item' }, h('b', null, 'X'), pct(pred.px)),
-    h('span', { class: 'pred-mini-item' }, h('b', null, '2'), pct(pred.p2)));
+  const p1 = Math.max(0, Math.min(100, Number(pred.p1) || 0));
+  const px = Math.max(0, Math.min(100, Number(pred.px) || 0));
+  const p2 = Math.max(0, Math.min(100, Number(pred.p2) || 0));
+  const sum = p1 + px + p2;
+  const w1 = sum > 0 ? (p1 / sum * 100) : 33.33;
+  const wx = sum > 0 ? (px / sum * 100) : 33.33;
+  const w2 = sum > 0 ? (p2 / sum * 100) : 33.34;
+  const txt = 'Pronóstico 1 X 2: local ' + pct(pred.p1) + ', empate ' + pct(pred.px) + ', visitante ' + pct(pred.p2);
+  return h('div', { class: 'pred-mini', 'aria-label': txt, title: txt },
+    h('div', { class: 'pred-mini-barra', 'aria-hidden': 'true' },
+      h('span', { class: 'pm-1', style: 'width:' + w1.toFixed(2) + '%' }),
+      h('span', { class: 'pm-x', style: 'width:' + wx.toFixed(2) + '%' }),
+      h('span', { class: 'pm-2', style: 'width:' + w2.toFixed(2) + '%' })),
+    h('div', { class: 'pred-mini-labels', 'aria-hidden': 'true' },
+      h('span', { class: 'pm-l1' }, h('b', null, '1'), pct(pred.p1)),
+      h('span', { class: 'pm-lx' }, h('b', null, 'X'), pct(pred.px)),
+      h('span', { class: 'pm-l2' }, h('b', null, '2'), pct(pred.p2))));
 }
+
 function tarjetaResumenPartido(m, pred) {
   const conRes = m.goles_local !== null && m.goles_visitante !== null && m.goles_local !== undefined && m.goles_visitante !== undefined;
   const meta = [fechaCorta(m.fecha), m.jornada ? 'Jornada ' + m.jornada : null, m.federacion_nombre || FED[m.federacion]].filter(Boolean).join(' · ');
@@ -603,7 +617,8 @@ async function vistaInicio(cont, token, ruta) {
 
   const params = (ruta && ruta.params) || new URLSearchParams();
   const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : ['2026-27'];
-  const temp = temporadas.includes('2026-27') ? '2026-27' : temporadas[0];
+  const tempPedida = params.get('temp') || '';
+  const temp = temporadas.includes(tempPedida) ? tempPedida : (temporadas.includes('2026-27') ? '2026-27' : temporadas[0]);
   const gruposTemp = (cat.grupos || []).filter((g) => g.temporada === temp);
   const contar = (lista, fn) => {
     const mapa = new Map();
@@ -668,7 +683,11 @@ async function vistaInicio(cont, token, ruta) {
     h('div', { class: 'fila-titulo' },
       h('div', null, h('h2', { id: 'tit-explorador' }, 'Encuentra tu competición'),
         h('p', { class: 'sub', style: 'margin-top:4px' }, 'Elige federación, categoría y provincia. Las opciones se adaptan a lo que existe en cada una.')),
-      h('div', { class: 'pastillas' }, enlace('/competiciones' + qs({ temp, fed, cat: catVal, prov }), { class: 'boton' }, 'Ver competiciones'))),
+      h('div', { class: 'pastillas explorador-controles' },
+        h('label', { class: 'explorador-temporada' }, 'Temporada ',
+          h('select', { 'aria-label': 'Temporada', onchange: (ev) => navega('/?' + qs({ temp: ev.target.value, fed, cat: catVal, prov })) },
+            temporadas.map((t) => h('option', { value: t, selected: t === temp }, t)))),
+        enlace('/competiciones' + qs({ temp, fed, cat: catVal, prov }), { class: 'boton' }, 'Ver competiciones'))),
     bloqueFed, bloqueCat, bloqueProv, pieExplorador, resultadosExplorador);
 
   const buscadorHero = (() => {
@@ -676,26 +695,31 @@ async function vistaInicio(cont, token, ruta) {
     return h('form', { class: 'buscador-hero', role: 'search', onsubmit: (ev) => { ev.preventDefault(); const q = input.value.trim(); if (q.length >= 2) navega('/buscar' + qs({ q })); } },
       input, h('button', { type: 'submit', class: 'boton' }, 'Buscar'));
   })();
-  const resumen = cat.resumen || {};
+  const todosGrupos = Array.isArray(cat.grupos) ? cat.grupos : [];
+  const totalPartidos = todosGrupos.reduce((n, g) => n + Number(g.partidos_conocidos || 0), 0);
+  const totalCompeticiones = todosGrupos.length;
+  const totalFederaciones = Array.isArray(cat.federaciones) && cat.federaciones.length ? cat.federaciones.length : 2;
+  const rangoTemporadas = temporadas.length > 1 ? temporadas[temporadas.length - 1] + ' \u2013 ' + temporadas[0] : (temporadas[0] || '\u2014');
   const hero = h('section', { class: 'hero hero-landing' },
     h('div', { class: 'hero-izq' },
-      h('span', { class: 'etiqueta' }, 'Fútbol federado · Castilla y León y Extremadura'),
-      h('h1', null, 'Todo tu fútbol, ', h('span', { class: 'hero-acento' }, 'temporada a temporada')),
-      h('p', { class: 'hero-desc' }, 'Resultados, clasificaciones, jornadas, actas y pronósticos de Tercera Federación al fútbol base. Busca tu equipo o competición y síguelo en un segundo.'),
+      h('span', { class: 'etiqueta' }, 'F\u00fatbol federado \u00b7 Castilla y Le\u00f3n y Extremadura'),
+      h('h1', null, 'Todo tu f\u00fatbol, ', h('span', { class: 'hero-acento' }, 'temporada a temporada')),
+      h('p', { class: 'hero-desc' }, 'Resultados, clasificaciones, jornadas, actas y pron\u00f3sticos de Tercera Federaci\u00f3n al f\u00fatbol base. Busca tu equipo o competici\u00f3n y s\u00edguelo en un segundo.'),
       buscadorHero,
       h('div', { class: 'pastillas hero-pastillas' },
-        enlace('/competiciones' + qs({ temp, div: 'tercera-federacion' }), { class: 'pastilla' }, 'Tercera Federación'),
+        enlace('/competiciones' + qs({ temp, div: 'tercera-federacion' }), { class: 'pastilla' }, 'Tercera Federaci\u00f3n'),
         enlace('/competiciones' + qs({ temp, ambito: 'regional' }), { class: 'pastilla' }, 'Regionales'),
         enlace('/competiciones' + qs({ temp, ambito: 'provincial' }), { class: 'pastilla' }, 'Provinciales'),
         enlace('/competiciones' + qs({ temp, cat: 'aficionados' }), { class: 'pastilla' }, 'Aficionados'))),
     h('aside', { class: 'hero-panel hero-panel-landing' },
-      h('span', { class: 'etiqueta' }, 'La temporada en datos'),
-      h('h2', null, 'Competiciones, jornadas y actas en un solo lugar'),
+      h('span', { class: 'etiqueta' }, 'Archivo completo'),
+      h('h2', null, 'Todas las temporadas, competiciones y categor\u00edas'),
       h('div', { class: 'hero-datos' },
-        h('div', { class: 'hero-dato' }, h('strong', null, resumen.competiciones ?? gruposTemp.length), h('span', null, 'competiciones')),
-        h('div', { class: 'hero-dato' }, h('strong', null, (resumen.partidos ?? 0).toLocaleString ? (resumen.partidos ?? 0).toLocaleString('es-ES') : (resumen.partidos ?? 0)), h('span', null, 'partidos')),
-        h('div', { class: 'hero-dato' }, h('strong', null, (resumen.con_resultado ?? 0).toLocaleString ? (resumen.con_resultado ?? 0).toLocaleString('es-ES') : (resumen.con_resultado ?? 0)), h('span', null, 'con resultado')),
-        h('div', { class: 'hero-dato' }, h('strong', null, resumen.pct_resultado != null ? String(resumen.pct_resultado).replace('.', ',') + ' %' : '—'), h('span', null, 'actualizado'))),
+        h('div', { class: 'hero-dato' }, h('strong', null, temporadas.length), h('span', null, 'temporadas')),
+        h('div', { class: 'hero-dato' }, h('strong', null, totalCompeticiones.toLocaleString('es-ES')), h('span', null, 'competiciones')),
+        h('div', { class: 'hero-dato' }, h('strong', null, totalFederaciones), h('span', null, 'federaciones')),
+        h('div', { class: 'hero-dato' }, h('strong', null, totalPartidos.toLocaleString('es-ES')), h('span', null, 'partidos publicados'))),
+      h('p', { class: 'sub', style: 'color:#BFD6DC;margin-top:2px' }, 'Temporadas disponibles: ' + rangoTemporadas),
       enlace('/competiciones', { class: 'boton hero-boton' }, 'Explorar competiciones')));
 
   let seguimiento = null;
@@ -1002,7 +1026,7 @@ async function vistaCompeticion(cont, token, ruta) {
   const formas = new Map();
   if (tab === 'clasificacion') {
     const numeros = [];
-    for (let n = Math.max(1, jSel - forma + 1); n <= jSel; n += 1) numeros.push(n);
+    for (let n = Math.max(1, jSel - 11); n <= jSel; n += 1) numeros.push(n);
     const resultados = await Promise.all(numeros.map((n) =>
       apiGet('/publico/jornada/' + id + '/' + n).then((d) => ({ n, d })).catch(() => null)));
     if (token !== tokenRender) return;
