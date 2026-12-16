@@ -579,7 +579,7 @@ function crearCabecera(activo, qInicial = '') {
     type: 'button', class: 'boton-tema', 'aria-label': 'Cambiar tema claro u oscuro', title: 'Cambiar tema',
     onclick: cambiaTema,
   }, '◐');
-  const botonLogin = h('a', { class: 'boton-entrar', href: 'https://servidor.tail4263a0.ts.net/entrar', target: '_blank', rel: 'noopener' }, 'Entrar');
+  const botonLogin = h('a', { class: 'boton-entrar', href: 'https://servidor.tail4263a0.ts.net:8444/entrar', target: '_blank', rel: 'noopener', title: 'Acceso privado (red Tailscale)' }, 'Entrar');
   return h('header', { class: 'cabecera' },
     h('div', { class: 'cabecera-fila' }, marca(), nav, form, botonLogin, botonTema),
     crearSubnav(activo));
