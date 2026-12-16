@@ -1267,7 +1267,7 @@ async function vistaCompeticion(cont, token, ruta) {
   const tab = ruta.tab;
   const forma = 5;
   const [cat, cabecera, comp, preds, aux] = await Promise.all([
-    cargaCatalogo(),
+    cargaCatalogo().catch(() => ({ grupos: [] })),
     apiGet('/competiciones/' + id).catch(() => null),
     apiGet('/publico/competicion/' + id),
     cargaPredicciones().catch(() => new Map()),
@@ -1882,6 +1882,9 @@ async function vistaCalendario(cont, token, ruta) {
   const fed = params.get('fed') || '';
   const texto = params.get('texto') || '';
   const pagina = Math.max(1, Number(params.get('pagina') || 1) || 1);
+  const cat = await cargaCatalogo().catch(() => ({ temporadas: [] }));
+  const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : ['2026-27'];
+  const temp = temporadas.includes(params.get('temp') || '') ? params.get('temp') : '2026-27';
   const preds = await cargaPredicciones().catch(() => new Map());
   await obtenerConfig();
   const dias = [];
@@ -1897,22 +1900,37 @@ async function vistaCalendario(cont, token, ruta) {
   }
   let partidos = [];
   let pag = {};
-  let hayMasDia = false;
+  const diasParciales = [];
   let error = null;
+  const cargaDia = async (d) => {
+    const lista = [];
+    for (let p = 1; p <= 50; p += 1) {
+      let sobre;
+      try {
+        sobre = await pide(API + '/calendario' + qs({
+          federacion: fed, temporada: temp, desde: d, hasta: d, texto, pagina: p, porPagina: 100,
+        }));
+      } catch (e) {
+        if (p === 1 && e && (!e.status || e.status >= 500)) {
+          const copia = await leeInstantanea('/publico/calendario/' + d);
+          if (copia) { lista.push(...(copia.partidos || [])); break; }
+        }
+        diasParciales.push(d);
+        break;
+      }
+      lista.push(...(Array.isArray(sobre.datos) ? sobre.datos : []));
+      if (!(sobre.paginacion && sobre.paginacion.hayMas)) break;
+      if (p === 50) diasParciales.push(d);
+    }
+    return lista;
+  };
   try {
     if (dias.length) {
-      const sobres = await Promise.all(dias.map((d) => pide(API + '/calendario' + qs({
-        federacion: fed, temporada: '2026-27', desde: d, hasta: d, texto, pagina: 1, porPagina: 100,
-      })).catch(() => null)));
-      if (sobres.some((s) => !s)) error = new Error('calendario');
-      for (const s of sobres.filter(Boolean)) {
-        partidos.push(...(Array.isArray(s.datos) ? s.datos : []));
-        if (s.paginacion && s.paginacion.hayMas) hayMasDia = true;
-      }
+      for (const d of dias) partidos.push(...(await cargaDia(d)));
       const vistos = new Set();
       partidos = partidos.filter((m) => { if (vistos.has(m.partido_id)) return false; vistos.add(m.partido_id); return true; });
     } else {
-      const sobre = await pide(API + '/calendario' + qs({ federacion: fed, temporada: '2026-27', desde, hasta, texto, pagina, porPagina: 100 }));
+      const sobre = await pide(API + '/calendario' + qs({ federacion: fed, temporada: temp, desde, hasta, texto, pagina, porPagina: 100 }));
       partidos = Array.isArray(sobre.datos) ? sobre.datos : [];
       pag = sobre.paginacion || {};
     }
@@ -1922,23 +1940,26 @@ async function vistaCalendario(cont, token, ruta) {
   const selectFed = h('select', { name: 'fed' },
     h('option', { value: '' }, 'Todas las federaciones'),
     Object.entries(FED).map(([v, t]) => h('option', { value: v, selected: v === fed }, t)));
+  const selectTemp = h('select', { name: 'temp' },
+    temporadas.map((t) => h('option', { value: t, selected: t === temp }, t)));
   const form = h('form', {
     class: 'tarjeta tarjeta-pad filtros',
     onsubmit: (ev) => {
       ev.preventDefault();
       navega('/calendario' + qs({
-        desde: form.elements.desde.value, hasta: form.elements.hasta.value, fed: selectFed.value, texto: form.elements.texto.value.trim(), pagina: 1,
+        temp: selectTemp.value, desde: form.elements.desde.value, hasta: form.elements.hasta.value, fed: selectFed.value, texto: form.elements.texto.value.trim(), pagina: 1,
       }));
     },
   },
   h('div', { class: 'campo' }, h('label', null, 'Desde'), h('input', { type: 'date', name: 'desde', value: desde })),
   h('div', { class: 'campo' }, h('label', null, 'Hasta'), h('input', { type: 'date', name: 'hasta', value: hasta })),
-  h('div', { class: 'campo' }, h('label', null, 'Federación'), selectFed),
-  h('div', { class: 'campo campo-ancho' }, h('label', null, 'Texto'), h('input', { type: 'search', name: 'texto', value: texto, placeholder: 'Equipo o competición' })),
+  h('div', { class: 'campo' }, h('label', null, 'Temporada'), selectTemp),
+  h('div', { class: 'campo' }, h('label', null, 'Federaci��n'), selectFed),
+  h('div', { class: 'campo campo-ancho' }, h('label', null, 'Texto'), h('input', { type: 'search', name: 'texto', value: texto, placeholder: 'Equipo o competici��n' })),
   h('div', { class: 'campo' }, h('button', { type: 'submit', class: 'boton' }, 'Ver calendario')));
   const cabecera = h('div', null,
     h('h1', null, 'Calendario'),
-    h('p', { class: 'sub', style: 'margin-top:4px' }, 'Partidos de la temporada 2026-27 entre ' + fechaCorta(desde) + ' y ' + fechaCorta(hasta)));
+    h('p', { class: 'sub', style: 'margin-top:4px' }, 'Partidos de la temporada ' + temp + ' entre ' + fechaCorta(desde) + ' y ' + fechaCorta(hasta)));
   if (error) {
     cont.appendChild(h('div', { class: 'pila' }, migas(enlace('/', null, 'Inicio'), h('span', null, 'Calendario')), cabecera, form, aviso('No se pudo cargar el calendario en este momento.', 'error')));
     return;
@@ -1961,7 +1982,8 @@ async function vistaCalendario(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Calendario')),
     cabecera, form,
-    h('p', { class: 'sub' }, partidos.length + ' partidos mostrados' + (texto ? ' que coinciden con «' + texto + '»' : '')),
+    h('p', { class: 'sub' }, partidos.length + ' partidos mostrados' + (texto ? ' que coinciden con «' + texto + '»' : '')
+      + (diasParciales.length ? ' · algunos días no se pudieron cargar completos: ' + diasParciales.join(', ') : '')),
     lista, (!dias.length && (pagina > 1 || pag.hayMas)) ? paginacion : null));
 }
 
