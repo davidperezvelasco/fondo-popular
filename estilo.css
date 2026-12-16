@@ -547,3 +547,8 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .pm-l2 { color: #7A4EAB; }
 .pred-seg-2 { background: #7A4EAB; }
 .filtros-paso { min-width: 165px; flex-basis: 165px; }
+
+.filtros-jerarquicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.filtros-paso { min-width: 0; flex: none; }
+.filtros-buscar { grid-column: 1 / -1; }
+@media (max-width: 700px) { .filtros-jerarquicos { grid-template-columns: 1fr; } }

@@ -657,28 +657,28 @@ async function vistaInicio(cont, token, ruta) {
     const s = { temp, fed, cat: catVal, mod: modVal, prov, ...cambios };
     return '/?' + qs(s).replace(/^\?/, '');
   };
-  const bloqueOpciones = (titulo, ayuda, activo, opciones, etiqueta, etiquetaTodas, cambioUrl) => h('div', { class: 'explorador-paso' },
+  const bloqueOpciones = (campo, titulo, ayuda, activo, opciones, etiqueta, etiquetaTodas, cambioUrl) => h('div', { class: 'explorador-paso' },
     h('div', { class: 'explorador-paso-cab' }, h('span', { class: 'paso-num' }, String(bloqueOpciones.n = (bloqueOpciones.n || 0) + 1)), h('div', null, h('h3', null, titulo), ayuda ? h('p', { class: 'sub' }, ayuda) : null)),
     h('div', { class: 'pastillas' },
-      enlace(cambioUrl({ [titulo === 'Federación' ? 'fed' : titulo === 'Categoría' ? 'cat' : 'prov']: '' }), { class: 'pastilla' + (!activo ? ' activa' : '') }, etiquetaTodas),
-      opciones.map(([valor, n]) => enlace(cambioUrl({ [titulo === 'Federación' ? 'fed' : titulo === 'Categoría' ? 'cat' : 'prov']: valor }),
+      enlace(cambioUrl({ [campo]: '' }), { class: 'pastilla' + (!activo ? ' activa' : '') }, etiquetaTodas),
+      opciones.map(([valor, n]) => enlace(cambioUrl({ [campo]: valor }),
         { class: 'pastilla' + (activo === valor ? ' activa' : ''), 'aria-pressed': activo === valor ? 'true' : 'false' }, etiqueta(valor) + ' (' + n + ')'))));
   bloqueOpciones.n = 0;
-  const bloqueFed = bloqueOpciones('Federación', '¿Dónde se juega?', fed, ordenarOps(opcionesFed, (v) => FED[v] || v),
+  const bloqueFed = bloqueOpciones('fed', 'Federación', '¿Dónde se juega?', fed, ordenarOps(opcionesFed, (v) => FED[v] || v),
     (v) => FED[v] || v, 'Todas las federaciones', (cambios) => urlExplorador({ fed: cambios.fed || '', cat: '', mod: '', prov: '', ...cambios }));
-  const bloqueCat = bloqueOpciones('Categoría', '¿Qué fútbol buscas?', catVal, ordenarOps(opcionesCat, textoCategoria, ordenCats),
+  const bloqueCat = bloqueOpciones('cat', 'Categoría', '¿Qué fútbol buscas?', catVal, ordenarOps(opcionesCat, textoCategoria, ordenCats),
     textoCategoria, 'Todas las categorías', (cambios) => urlExplorador({ ...cambios, mod: '', prov: '' }));
-  const bloqueMod = opcionesMod.length > 1 ? bloqueOpciones('Modalidad', '¿Fútbol 11, sala, fútbol 8 o fútbol 7?', modVal,
+  const bloqueMod = opcionesMod.length > 1 ? bloqueOpciones('mod', 'Modalidad', '¿Fútbol 11, sala, fútbol 8 o fútbol 7?', modVal,
     ordenarOps(opcionesMod, (v) => ETIQUETAS_MODALIDAD[v] || v, ['futbol11', 'sala', 'futbol8', 'futbol7']),
     (v) => ETIQUETAS_MODALIDAD[v] || v, 'Todas las modalidades', (cambios) => urlExplorador({ ...cambios, prov: '' })) : null;
   const bloqueProv = opcionesProv.length
-    ? bloqueOpciones('Provincia', 'Filtra por provincia cuando la competición la tenga.', prov, ordenarOps(opcionesProv, (v) => v),
+    ? bloqueOpciones('prov', 'Provincia', 'Filtra por provincia cuando la competición la tenga.', prov, ordenarOps(opcionesProv, (v) => v),
       (v) => v, 'Todas las provincias', (cambios) => urlExplorador(cambios))
     : h('div', { class: 'explorador-paso' },
       h('div', { class: 'explorador-paso-cab' },
         h('span', { class: 'paso-num' }, String(bloqueOpciones.n + 1)),
         h('div', null, h('h3', null, 'Provincia'),
-          h('p', { class: 'sub' }, 'Con esta selección no hay una provincia concreta: la competición es autonómica, nacional o de otro tipo.'))));
+          h('p', { class: 'sub' }, 'No hay provincia asignada en los datos para esta selección.'))));
   const pieExplorador = h('div', { class: 'explorador-pie' },
     h('span', { class: 'sub' }, gruposExplorador.length + ' competiciones' + (fed ? ' en ' + (FED[fed] || fed) : '') + (catVal ? ' · ' + textoCategoria(catVal) : '') + (prov ? ' · ' + prov : '')),
     h('div', { class: 'pastillas' },
