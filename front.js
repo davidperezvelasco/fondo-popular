@@ -1320,9 +1320,9 @@ async function vistaCompeticion(cont, token, ruta) {
     const conteo = new Map();
     const loteResultados = new Map();
     const cargaForma = async (n) => {
-      for (let intento = 0; intento < 2; intento += 1) {
+      for (let intento = 0; intento < 4; intento += 1) {
         try { return await apiGet('/publico/jornada/' + id + '/' + n); }
-        catch (e) { if (intento === 0) await new Promise((r) => setTimeout(r, 250)); else return null; }
+        catch (e) { if (intento < 3) await new Promise((r) => setTimeout(r, 350 * (intento + 1))); else return null; }
       }
       return null;
     };
@@ -1438,9 +1438,11 @@ async function vistaCompeticion(cont, token, ruta) {
       (jornadaDatos && (jornadaDatos.partidos || []).length ? jornadaDatos.partidos.map(filaPartido) :
         h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'))));
 
+  const hoyComp = diaMadrid();
+  const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp;
   const ultimoRes = (jornadaDatos && jornadaDatos.partidos || []).filter((p) => p.goles_local !== null && p.goles_local !== undefined).slice(-1)[0];
-  const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => p.goles_local === null || p.goles_local === undefined)
-    || (jornadaSiguiente && (jornadaSiguiente.partidos || [])[0]) || null;
+  const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
+    || (jornadaSiguiente && (jornadaSiguiente.partidos || []).find(esFuturoComp)) || null;
   const resumen = h('div', { class: 'resumen-cards' },
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
@@ -1664,6 +1666,7 @@ async function vistaPartido(cont, token, ruta) {
   if (token !== tokenRender) return;
   vacia(cont);
   if (!acta && !pred) {
+    ponTitulo('Partido no disponible — Fondo Popular');
     cont.appendChild(h('div', { class: 'pila' },
       migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Partido')),
       aviso(error ? 'No se pudo cargar el partido.' : 'Este partido todavía no tiene acta ni pronóstico publicado.', error ? 'error' : 'info'),
@@ -1694,12 +1697,12 @@ async function vistaPartido(cont, token, ruta) {
   const panel = h('section', { class: 'marcador-panel' },
     h('div', { class: 'marcador-meta' }, h('span', null, meta)),
     h('div', { class: 'marcador-fila' },
-      base.local_id ? enlace('/equipo/' + base.local_id, { class: 'marcador-equipo' }, escudo(base.local, 'escudo-grande-xl', escudoL), h('strong', null, base.local), h('span', null, FED[base.federacion] || ''))
+      base.local_id ? enlace('/equipo/' + base.local_id, { class: 'marcador-equipo' }, escudo(base.local, 'escudo-grande-xl', escudoL), h('strong', null, base.local), h('span', null, etiquetaTerritorioPartido(base)))
         : h('div', { class: 'marcador-equipo' }, escudo(base.local, 'escudo-grande-xl', escudoL), h('strong', null, base.local)),
       h('div', { class: 'marcador-centro' },
         h('span', { class: 'marcador-numero' }, conRes ? base.goles_local + ' - ' + base.goles_visitante : 'vs'),
-        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : (base.estado === 'unknown' ? 'Estado pendiente de confirmar' : 'Próximo partido'))),
-      base.visitante_id ? enlace('/equipo/' + base.visitante_id, { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante), h('span', null, FED[base.federacion] || ''))
+        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : (base.estado === 'unknown' ? 'Estado pendiente de confirmar' : 'Pr��ximo partido'))),
+      base.visitante_id ? enlace('/equipo/' + base.visitante_id, { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante), h('span', null, etiquetaTerritorioPartido(base)))
         : h('div', { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante))),
     h('div', { class: 'marcador-enlace' }, enlace(enlaceComp, null, 'Ver la jornada y la competición')));
 
@@ -2326,6 +2329,8 @@ async function vistaJugador(cont, token, ruta) {
     (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0)
     || String(b.fecha || '').localeCompare(String(a.fecha || ''))
     || Number(b.match_id) - Number(a.match_id));
+  const jugoPartido = (a) => a.condicion === 'starter' || a.condicion === 'substitute' || Number(a.minutos_exactos) > 0;
+  const partidosJugados = apariciones.filter(jugoPartido).length;
   const temporadas = new Map();
   for (const a of apariciones) {
     const clave = a.temporada;
@@ -2379,12 +2384,13 @@ async function vistaJugador(cont, token, ruta) {
         tramosMap.set(clave, {
           equipo: a.equipo, equipoId: a.team_entry_id, club: a.club, clubId: a.club_id,
           edicion: a.edicion, grupo: a.grupo, grupoId: a.grupo_id,
-          partidos: new Set(), titulares: 0, goles: 0, amarillas: 0, rojas: 0,
+          partidos: new Set(), jugados: new Set(), titulares: 0, goles: 0, amarillas: 0, rojas: 0,
           minutos: null, minutosFiables: null,
         });
       }
       const tr = tramosMap.get(clave);
       tr.partidos.add(a.match_id);
+      if (jugoPartido(a)) tr.jugados.add(a.match_id);
       if (a.condicion === 'starter') tr.titulares += 1;
       tr.goles += Number(a.goles) || 0;
       tr.amarillas += Number(a.amarillas) || 0;
@@ -2400,13 +2406,13 @@ async function vistaJugador(cont, token, ruta) {
         escudo(tr.equipo, '', { club_id: tr.clubId, tiene_escudo: true }),
         enlace('/equipo/' + tr.equipoId, null, tr.equipo))),
       h('td', { class: 'eq' }, enlace('/competicion/' + tr.grupoId, null, tr.edicion + ' · ' + tr.grupo)),
-      h('td', null, tr.partidos.size),
+      h('td', null, tr.jugados.size),
       h('td', null, tr.titulares),
       h('td', null, tr.minutos !== null && tr.minutosFiables !== false ? tr.minutos + "'" : '—'),
       h('td', { class: 'pts' }, tr.goles),
       h('td', null, tr.amarillas + ' / ' + tr.rojas)));
     const totales = tramos.reduce((acc, tr) => {
-      acc.partidos += tr.partidos.size; acc.goles += tr.goles; acc.amarillas += tr.amarillas; acc.rojas += tr.rojas;
+      acc.partidos += tr.jugados.size; acc.goles += tr.goles; acc.amarillas += tr.amarillas; acc.rojas += tr.rojas;
       return acc;
     }, { partidos: 0, goles: 0, amarillas: 0, rojas: 0 });
     const detallePartidos = t.apariciones.slice().sort((a, b) => String(a.fecha || '').localeCompare(String(b.fecha || ''))).map((a) =>
@@ -2430,7 +2436,7 @@ async function vistaJugador(cont, token, ruta) {
             h('th', { scope: 'col' }, 'Minutos'), h('th', { scope: 'col' }, 'Goles'), h('th', { scope: 'col' }, 'A / R'))),
           h('tbody', null, filas))),
       h('details', { class: 'temporada-partidos' },
-        h('summary', null, 'Partidos de la temporada (' + t.apariciones.length + ')'),
+        h('summary', null, 'Convocatorias de la temporada (' + t.apariciones.length + ')'),
         h('div', { class: 'tabla-scroll' },
           h('table', { class: 'tabla' },
             h('thead', null, h('tr', null,
@@ -2454,14 +2460,15 @@ async function vistaJugador(cont, token, ruta) {
             [
               listaTemporadas.length ? listaTemporadas.length + ' temporadas como jugador' : null,
               equiposDistintos ? equiposDistintos + ' equipos' : null,
-              apariciones.length ? apariciones.length + ' partidos jugados' : null,
+              partidosJugados ? partidosJugados + ' partidos jugados' : null,
+              apariciones.length > partidosJugados ? (apariciones.length - partidosJugados) + ' convocatorias sin jugar' : null,
               staffEntrenador.length ? staffEntrenador.length + ' etapas como entrenador' : null,
               staffDelegado.length ? staffDelegado.length + ' etapas como delegado' : null,
             ].filter(Boolean).join(' · '))))),
   ];
   if (apariciones.length) {
     bloques.push(h('div', { class: 'dato-rejilla' },
-      [['Temporadas', listaTemporadas.length], ['Equipos', equiposDistintos], ['Partidos', apariciones.length],
+      [['Temporadas', listaTemporadas.length], ['Equipos', equiposDistintos], ['Partidos jugados', partidosJugados], ['Convocatorias', apariciones.length],
         ['Goles', totalGoles], ['Amarillas', totalAmarillas], ['Rojas', totalRojas]]
         .map(([k, v]) => h('div', { class: 'dato' }, h('strong', null, v), h('span', null, k)))));
   }
