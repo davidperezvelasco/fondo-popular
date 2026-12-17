@@ -66,7 +66,7 @@ function ambitoDe(g) {
   const t = normaliza([g.edicion || '', g.grupo || ''].join(' '));
   if (t.includes('copa')) return 'copa';
   if (t.includes('tercera federacion') || t.includes('tercera division') || t.includes('segunda federacion')
-      || t.includes('primera federacion') || t.includes('liga nacional') || /division (de )?honor/.test(t)
+      || t.includes('primera federacion') || t.includes('liga nacional') || t.includes('division de honor') || t.includes('division honor')
       || t.includes('nacional')) return 'nacional';
   if (t.includes('regional') || t.includes('autonom')) return 'regional';
   if (t.includes('provincial')) return 'provincial';
@@ -78,7 +78,7 @@ function divisionDe(g) {
   if (t.includes('tercera federacion')) return 'tercera-federacion';
   if (t.includes('segunda federacion')) return 'segunda-federacion';
   if (t.includes('primera federacion')) return 'primera-federacion';
-  if (/division (de )?honor/.test(t)) return 'division-honor';
+  if (t.includes('division de honor') || t.includes('division honor')) return 'division-honor';
   if (t.includes('liga nacional')) return 'liga-nacional';
   const m = /\b(primera|segunda|tercera|cuarta)\b/.exec(t);
   return m ? m[1] : 'otras';
@@ -698,7 +698,7 @@ function prediccionMini(pred) {
 
 function etiquetaTerritorioPartido(m) {
   const titulo = normaliza([m.edicion || '', m.ambito || ''].join(' '));
-  const esNacional = /nacional|primera federacion|segunda federacion|tercera federacion|division (de )?honor/.test(titulo);
+  const esNacional = /nacional|primera federacion|segunda federacion|tercera federacion|division honor|division de honor/.test(titulo);
   if (esNacional) return nombreBonito(m.edicion || 'Ámbito nacional');
   return m.federacion_nombre || FED[m.federacion] || '';
 }
@@ -1656,11 +1656,13 @@ async function vistaPartido(cont, token, ruta) {
   const id = ruta.id;
   let acta = null;
   let pred = null;
+  let basico = null;
   let error = null;
   try {
-    [acta, pred] = await Promise.all([
+    [acta, pred, basico] = await Promise.all([
       apiGet('/acta/' + id).catch((e) => { if (e && e.status === 404) return null; throw e; }),
       cargaPrediccion(id).catch(() => null),
+      apiGet('/publico/partido/' + id).catch(() => null),
     ]);
   } catch (e) { error = e; }
   if (token !== tokenRender) return;
@@ -1822,6 +1824,7 @@ async function vistaPartido(cont, token, ruta) {
 
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
+    soloMarcador ? aviso('Marcador publicado; todavía no hay acta ni pronóstico para este partido.', 'info') : null,
     panel,
     avisoAdmin,
     tarjetaPred,
