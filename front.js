@@ -2103,6 +2103,21 @@ async function vistaEquipo(cont, token, ruta) {
   }
   const e = d.equipo;
   ponTitulo(e.nombre_en_fuente + ' — Fondo Popular');
+  let filaActual = null;
+  if (e.grupo_id) {
+    const compActual = await apiGet('/publico/competicion/' + e.grupo_id, 120_000).catch(() => null);
+    if (token !== tokenRender) return;
+    filaActual = (Array.isArray(compActual && compActual.tabla) ? compActual.tabla : [])
+      .find((f) => normaliza(f.equipo) === normaliza(e.nombre_en_fuente)) || null;
+    if (filaActual) {
+      Object.assign(e, {
+        posicion: filaActual.posicion, puntos: filaActual.puntos, jugados: filaActual.jugados,
+        ganados: filaActual.ganados, empatados: filaActual.empatados, perdidos: filaActual.perdidos,
+        goles_favor_reconstruidos: filaActual.goles_favor, goles_contra_reconstruidos: filaActual.goles_contra,
+        _cuadroComp: true,
+      });
+    }
+  }
   const escudoEquipo = d.escudo || { club_id: e.club_id, tiene_escudo: false };
   const guardado = estaGuardado('equipos', e.equipo_id);
   const boton = h('button', {
@@ -2131,8 +2146,8 @@ async function vistaEquipo(cont, token, ruta) {
   const gBase = jugadosBase.filter((p) => Number(p.goles_propios) > Number(p.goles_rival)).length;
   const eBase = jugadosBase.filter((p) => Number(p.goles_propios) === Number(p.goles_rival)).length;
   const pBase = jugadosBase.length - gBase - eBase;
-  const usaOficial = (e.posicion ?? e.puntos ?? e.jugados) != null;
-  const usaReconstruida = !usaOficial && (e.reconstruida_posicion ?? e.reconstruida_puntos ?? e.reconstruida_jugados) != null;
+  const usaOficial = e._cuadroComp || (e.posicion ?? e.puntos ?? e.jugados) != null;
+  const usaReconstruida = !e._cuadroComp && !usaOficial && (e.reconstruida_posicion ?? e.reconstruida_puntos ?? e.reconstruida_jugados) != null;
   const datos = h('div', { class: 'dato-rejilla' },
     [['Puesto', usaOficial ? e.posicion : (e.reconstruida_posicion ?? e.posicion)],
       ['Puntos', usaOficial ? e.puntos : (e.reconstruida_puntos ?? e.puntos)],
@@ -2152,7 +2167,13 @@ async function vistaEquipo(cont, token, ruta) {
     return ja ? fb.localeCompare(fa) : fa.localeCompare(fb);
   });
   const plantilla = Array.isArray(d.plantilla) ? d.plantilla : [];
-  const filasHist = Array.isArray(historial) ? historial.slice().sort((a, b) => (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0)) : [];
+  const filasHist = (Array.isArray(historial) ? historial : []).map((f) => {
+    if (!filaActual || Number(f.equipo_id) !== Number(id) || f.temporada !== e.temporada) return f;
+    return { ...f, posicion_linea: filaActual.posicion, posicion_oficial: filaActual.posicion,
+      jugados: filaActual.jugados, ganados: filaActual.ganados, empatados: filaActual.empatados,
+      perdidos: filaActual.perdidos, goles_favor: filaActual.goles_favor, goles_contra: filaActual.goles_contra,
+      puntos: filaActual.puntos };
+  }).sort((a, b) => (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0));
   const bloqueHistorial = filasHist.length ? h('section', { class: 'tarjeta' },
     h('div', { class: 'tarjeta-cabecera' }, h('h2', null, 'Historial de temporadas')),
     h('div', { class: 'tabla-scroll' }, h('table', { class: 'tabla' },
@@ -2184,11 +2205,13 @@ async function vistaEquipo(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
     h('section', { class: 'tarjeta tarjeta-pad' }, h('h2', null, 'Temporada'),
-      usaOficial
+      e._cuadroComp
+        ? h('p', { class: 'sub', style: 'margin-top:4px' }, 'Puesto, puntos y jugados de la clasificación publicada en la competición.')
+        : (usaOficial
         ? h('p', { class: 'sub', style: 'margin-top:4px' }, 'Puesto, puntos y jugados de la clasificación oficial publicada; si hay empate, manda la oficial.')
         : (usaReconstruida
           ? h('p', { class: 'sub', style: 'margin-top:4px' }, 'Puesto, puntos y jugados reconstruidos desde los resultados publicados; no sustituyen a la clasificación oficial.')
-          : null),
+          : null)),
       h('div', { style: 'margin-top:10px' }, datos),
       (ultimos5.length || proximoEquipo) ? h('div', { class: 'equipo-contexto' },
         ultimos5.length ? h('span', { class: 'equipo-contexto-item' },
