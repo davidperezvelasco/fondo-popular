@@ -1667,7 +1667,7 @@ async function vistaPartido(cont, token, ruta) {
   } catch (e) { error = e; }
   if (token !== tokenRender) return;
   vacia(cont);
-  if (!acta && !pred) {
+  if (!acta && !pred && !basico) {
     ponTitulo('Partido no disponible — Fondo Popular');
     cont.appendChild(h('div', { class: 'pila' },
       migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Partido')),
@@ -1675,7 +1675,8 @@ async function vistaPartido(cont, token, ruta) {
       enlace('/competiciones', { class: 'boton-secundario', style: 'align-self:flex-start' }, 'Volver a competiciones')));
     return;
   }
-  const base = acta || pred;
+  const base = { ...(pred || {}), ...(basico || {}), ...(acta || {}) };
+  const soloMarcador = Boolean(basico && !acta && !pred);
   ponTitulo((base.local || 'Partido') + ' - ' + (base.visitante || '') + ' — Fondo Popular');
   const conRes = base.goles_local !== null && base.goles_local !== undefined && base.goles_visitante !== null && base.goles_visitante !== undefined;
   const [p1, px, p2] = normalizaTerna(pred ? pred.p_local : acta && acta.pred_local,
@@ -2355,7 +2356,7 @@ async function vistaJugador(cont, token, ruta) {
     (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0)
     || String(b.fecha || '').localeCompare(String(a.fecha || ''))
     || Number(b.match_id) - Number(a.match_id));
-  const jugoPartido = (a) => a.condicion === 'starter' || a.condicion === 'substitute' || Number(a.minutos_exactos) > 0;
+  const jugoPartido = (a) => a.condicion === 'starter' || Number(a.minutos_exactos) > 0;
   const partidosJugados = apariciones.filter(jugoPartido).length;
   const temporadas = new Map();
   for (const a of apariciones) {
