@@ -462,6 +462,13 @@ async function pide(url) {
 }
 let MODO_INSTANTANEA = null;
 function recursoInstantanea(recurso) {
+  const fijos = {
+    '/publico/catalogo': 'catalogo.json',
+    '/publico/destacados': 'destacados.json',
+    '/publico/predicciones': 'predicciones.json',
+    '/publico/simulacion': 'simulacion.json',
+  };
+  if (fijos[recurso]) return fijos[recurso];
   let m = /^\/publico\/competicion\/([1-9][0-9]{0,14})$/.exec(recurso);
   if (m) return 'competicion/' + m[1] + '.json';
   m = /^\/publico\/jornada\/([1-9][0-9]{0,14})\/([1-9][0-9]{0,2})$/.exec(recurso);
@@ -1704,7 +1711,7 @@ async function vistaPartido(cont, token, ruta) {
         : h('div', { class: 'marcador-equipo' }, escudo(base.local, 'escudo-grande-xl', escudoL), h('strong', null, base.local)),
       h('div', { class: 'marcador-centro' },
         h('span', { class: 'marcador-numero' }, conRes ? base.goles_local + ' - ' + base.goles_visitante : 'vs'),
-        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : (base.estado === 'unknown' ? 'Estado pendiente de confirmar' : 'Pr��ximo partido'))),
+        h('span', { class: 'marcador-estado' }, conRes ? 'Final' : (base.estado === 'unknown' ? 'Estado pendiente de confirmar' : 'Próximo partido'))),
       base.visitante_id ? enlace('/equipo/' + base.visitante_id, { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante), h('span', null, etiquetaTerritorioPartido(base)))
         : h('div', { class: 'marcador-equipo' }, escudo(base.visitante, 'escudo-grande-xl', escudoV), h('strong', null, base.visitante))),
     h('div', { class: 'marcador-enlace' }, enlace(enlaceComp, null, 'Ver la jornada y la competición')));
@@ -1960,8 +1967,8 @@ async function vistaCalendario(cont, token, ruta) {
   h('div', { class: 'campo' }, h('label', null, 'Desde'), h('input', { type: 'date', name: 'desde', value: desde })),
   h('div', { class: 'campo' }, h('label', null, 'Hasta'), h('input', { type: 'date', name: 'hasta', value: hasta })),
   h('div', { class: 'campo' }, h('label', null, 'Temporada'), selectTemp),
-  h('div', { class: 'campo' }, h('label', null, 'Federaci��n'), selectFed),
-  h('div', { class: 'campo campo-ancho' }, h('label', null, 'Texto'), h('input', { type: 'search', name: 'texto', value: texto, placeholder: 'Equipo o competici��n' })),
+  h('div', { class: 'campo' }, h('label', null, 'Federación'), selectFed),
+  h('div', { class: 'campo campo-ancho' }, h('label', null, 'Texto'), h('input', { type: 'search', name: 'texto', value: texto, placeholder: 'Equipo o competición' })),
   h('div', { class: 'campo' }, h('button', { type: 'submit', class: 'boton' }, 'Ver calendario')));
   const cabecera = h('div', null,
     h('h1', null, 'Calendario'),
