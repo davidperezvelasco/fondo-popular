@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3946,
+    "grupo": "Primera - Valladolid",
+    "edicion": "1ª División Provincial de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 328,
+      "local": 25,
+      "empate": 18,
+      "visitante": 34,
+      "con_cero": 15,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 38
+      },
+      {
+        "orden": 1,
+        "goles": 41
+      },
+      {
+        "orden": 2,
+        "goles": 53
+      },
+      {
+        "orden": 3,
+        "goles": 70
+      },
+      {
+        "orden": 4,
+        "goles": 52
+      },
+      {
+        "orden": 5,
+        "goles": 60
+      },
+      {
+        "orden": 6,
+        "goles": 14
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:22.680Z"
+}

@@ -1,0 +1,48 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3959,
+    "grupo": "Primera - Burgos",
+    "edicion": "1ª División Provincial de Alevines",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 644,
+      "local": 34,
+      "empate": 6,
+      "visitante": 37,
+      "con_cero": 20,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 143
+      },
+      {
+        "orden": 1,
+        "goles": 147
+      },
+      {
+        "orden": 2,
+        "goles": 141
+      },
+      {
+        "orden": 3,
+        "goles": 191
+      },
+      {
+        "orden": 4,
+        "goles": 22
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:24.136Z"
+}

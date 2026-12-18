@@ -1,0 +1,48 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3955,
+    "grupo": "Primera - Salamanca",
+    "edicion": "1ª División Provincial de Infantiles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 417,
+      "local": 42,
+      "empate": 7,
+      "visitante": 28,
+      "con_cero": 32,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 72
+      },
+      {
+        "orden": 1,
+        "goles": 94
+      },
+      {
+        "orden": 2,
+        "goles": 80
+      },
+      {
+        "orden": 3,
+        "goles": 95
+      },
+      {
+        "orden": 4,
+        "goles": 76
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:23.676Z"
+}

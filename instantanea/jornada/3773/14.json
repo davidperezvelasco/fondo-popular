@@ -18,6 +18,22 @@
         "edicion": "1ª División Provincial de Aficionados",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "partido_id": 7436747,
+        "jornada": 14,
+        "fecha": "2026-12-17",
+        "hora": "21:30",
+        "local": "C.D. Cristo Rey Barrio Vidal",
+        "visitante": "U.D. Santa Marta de Tormes \"B\"",
+        "goles_local": null,
+        "goles_visitante": null,
+        "calidad_acta": null
+      },
+      {
+        "grupo_id": 3773,
+        "grupo": "Primera - Salamanca",
+        "edicion": "1ª División Provincial de Aficionados",
+        "federacion": "castilla-leon",
+        "temporada": "2026-27",
         "partido_id": 7436745,
         "jornada": 14,
         "fecha": "2026-12-19",
@@ -114,22 +130,6 @@
         "edicion": "1ª División Provincial de Aficionados",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
-        "partido_id": 7436747,
-        "jornada": 14,
-        "fecha": "2026-12-20",
-        "hora": "09:45",
-        "local": "C.D. Cristo Rey Barrio Vidal",
-        "visitante": "U.D. Santa Marta de Tormes \"B\"",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
-      },
-      {
-        "grupo_id": 3773,
-        "grupo": "Primera - Salamanca",
-        "edicion": "1ª División Provincial de Aficionados",
-        "federacion": "castilla-leon",
-        "temporada": "2026-27",
         "partido_id": 7436748,
         "jornada": 14,
         "fecha": "2026-12-20",
@@ -142,5 +142,5 @@
       }
     ]
   },
-  "datosEn": "2026-12-16T21:22:28.422Z"
+  "datosEn": "2026-12-18T11:28:20.321Z"
 }

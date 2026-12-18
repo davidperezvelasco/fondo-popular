@@ -1,0 +1,48 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3960,
+    "grupo": "Primera - León",
+    "edicion": "1ª División Provincial de Alevines",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 649,
+      "local": 38,
+      "empate": 6,
+      "visitante": 33,
+      "con_cero": 20,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 138
+      },
+      {
+        "orden": 1,
+        "goles": 159
+      },
+      {
+        "orden": 2,
+        "goles": 173
+      },
+      {
+        "orden": 3,
+        "goles": 161
+      },
+      {
+        "orden": 4,
+        "goles": 18
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:24.270Z"
+}

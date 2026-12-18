@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3963,
+    "grupo": "Primera - Valladolid",
+    "edicion": "1ª División Provincial de Alevines",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Real Valladolid C.F. S.A.D.",
+        "jugados": 11,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 95,
+        "goles_contra": 8,
+        "puntos": 33
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Parquesol",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 90,
+        "goles_contra": 13,
+        "puntos": 27
+      },
+      {
+        "posicion": 3,
+        "equipo": "Atlético Parquesol C.F.",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 57,
+        "goles_contra": 24,
+        "puntos": 25
+      },
+      {
+        "posicion": 4,
+        "equipo": "Betis C.F.",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 52,
+        "goles_contra": 26,
+        "puntos": 25
+      },
+      {
+        "posicion": 5,
+        "equipo": "Victoria C.F.",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 5,
+        "goles_favor": 60,
+        "goles_contra": 40,
+        "puntos": 18
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Arces",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 47,
+        "goles_contra": 43,
+        "puntos": 16
+      },
+      {
+        "posicion": 7,
+        "equipo": "Ronda Oeste C.F.",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 37,
+        "goles_contra": 41,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Unión Arroyo",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 39,
+        "goles_contra": 38,
+        "puntos": 13
+      },
+      {
+        "posicion": 9,
+        "equipo": "U.D. Sur",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 39,
+        "goles_contra": 38,
+        "puntos": 13
+      },
+      {
+        "posicion": 10,
+        "equipo": "Atlético de Laguna",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 29,
+        "goles_contra": 48,
+        "puntos": 13
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. Don Bosco",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 32,
+        "goles_contra": 54,
+        "puntos": 13
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Laguna",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 42,
+        "goles_contra": 78,
+        "puntos": 12
+      },
+      {
+        "posicion": 13,
+        "equipo": "Gimnástica Medinense",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 13,
+        "goles_contra": 75,
+        "puntos": 3
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Laguna Promesas",
+        "jugados": 11,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 11,
+        "goles_favor": 10,
+        "goles_contra": 116,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:24.501Z"
+}

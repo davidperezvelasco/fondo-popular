@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3959,
+    "grupo": "Primera - Burgos",
+    "edicion": "1ª División Provincial de Alevines",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Burgos C.F. S.A.D.",
+        "jugados": 11,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 107,
+        "goles_contra": 8,
+        "puntos": 33
+      },
+      {
+        "posicion": 2,
+        "equipo": "Capiscol C.F.",
+        "jugados": 11,
+        "ganados": 10,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 66,
+        "goles_contra": 15,
+        "puntos": 30
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Internacional Vista Alegre",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 54,
+        "goles_contra": 24,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. San Pedro Buprocon",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 55,
+        "goles_contra": 28,
+        "puntos": 24
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Casco Viejo",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 75,
+        "goles_contra": 30,
+        "puntos": 21
+      },
+      {
+        "posicion": 6,
+        "equipo": "Vadillos C.F.",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 53,
+        "goles_contra": 22,
+        "puntos": 20
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. Aranda Riber",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 56,
+        "goles_contra": 43,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Grupo Antolín",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 34,
+        "goles_contra": 46,
+        "puntos": 14
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Juventud del Círculo Católico",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 45,
+        "goles_contra": 38,
+        "puntos": 13
+      },
+      {
+        "posicion": 10,
+        "equipo": "Deportiva C.F.",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 22,
+        "goles_contra": 48,
+        "puntos": 9
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. Arcos de la Llana",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 34,
+        "goles_contra": 85,
+        "puntos": 8
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Mirandés Promesas Charca",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 20,
+        "goles_contra": 75,
+        "puntos": 5
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Groggys's Gamonal",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 15,
+        "goles_contra": 76,
+        "puntos": 3
+      },
+      {
+        "posicion": 14,
+        "equipo": "Burgos U.D.",
+        "jugados": 11,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 8,
+        "goles_contra": 106,
+        "puntos": 1
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:24.094Z"
+}

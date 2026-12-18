@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 2939,
+    "grupo": "Primera - Salamanca",
+    "edicion": "1ª División Provincial de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 355,
+      "local": 45,
+      "empate": 12,
+      "visitante": 20,
+      "con_cero": 23,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 36
+      },
+      {
+        "orden": 1,
+        "goles": 46
+      },
+      {
+        "orden": 2,
+        "goles": 64
+      },
+      {
+        "orden": 3,
+        "goles": 53
+      },
+      {
+        "orden": 4,
+        "goles": 62
+      },
+      {
+        "orden": 5,
+        "goles": 75
+      },
+      {
+        "orden": 6,
+        "goles": 19
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:18.797Z"
+}
