@@ -651,3 +651,60 @@ a.fila-comp:hover { background: var(--fondo-sutil); text-decoration: none; color
 html[data-tema="oscuro"] .pred-mini-barra .pm-2 { background: #B79CE6; }
 html[data-tema="oscuro"] .pm-l2 { color: #D0BEFA; }
 html[data-tema="oscuro"] .pred-seg-2 { background: #B79CE6; }
+
+/* Utilidades sin estilos inline (CSP style-src 'self'; style-src-attr 'none') */
+.u-gap-10 { gap: 10px; }
+.u-gap-12 { gap: 12px; }
+.u-mt-3 { margin-top: 3px; }
+.u-mt-4 { margin-top: 4px; }
+.u-mt-5 { margin-top: 5px; }
+.u-mt-5-b { margin-top: 5px; font-weight: 700; }
+.u-mt-6 { margin-top: 6px; }
+.u-mt-8 { margin-top: 8px; }
+.u-mt-10 { margin-top: 10px; }
+.u-mt-12 { margin-top: 12px; }
+.u-mb-12 { margin-bottom: 12px; }
+.u-my-4-8 { margin: 4px 0 8px; }
+.u-ml-auto { margin-left: auto; }
+.u-self-center { align-self: center; }
+.u-self-center-mr4 { align-self: center; margin-right: 4px; }
+.u-self-start { align-self: flex-start; }
+.u-center-mt6 { justify-content: center; margin-top: 6px; }
+.u-center-mt8 { justify-content: center; margin-top: 8px; }
+.u-pad-cab { padding: 13px 16px; }
+.u-pad-vacio { padding: 0 16px 14px; }
+.u-nota-pad { margin: 0; padding: 0 16px 10px; }
+.u-h2-sm { font-size: 16px; }
+.u-sub-hero { color: #BFD6DC; margin-top: 2px; }
+.u-jor-txt { font-weight: 700; color: var(--texto-medio); }
+.u-flex-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.u-flex-wrap-lg { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.u-flex-grow { flex: 1; min-width: 220px; }
+.u-flex-col { display: flex; flex-direction: column; flex: 1; }
+.u-inline { display: inline; }
+.u-block { display: block; }
+.u-block-wrap { display: block; overflow-wrap: anywhere; }
+.u-sel-jornada { height: 40px; border: 1px solid var(--borde-fuerte); border-radius: 8px; padding: 0 10px; background: var(--fondo-elevado); color: var(--texto); }
+
+/* Escala discreta de anchos (0-100 %) para barras 1-X-2 */
+.u-w-0 { width: 0%; } .u-w-1 { width: 1%; } .u-w-2 { width: 2%; } .u-w-3 { width: 3%; } .u-w-4 { width: 4%; } .u-w-5 { width: 5%; } .u-w-6 { width: 6%; } .u-w-7 { width: 7%; } .u-w-8 { width: 8%; } .u-w-9 { width: 9%; }
+.u-w-10 { width: 10%; } .u-w-11 { width: 11%; } .u-w-12 { width: 12%; } .u-w-13 { width: 13%; } .u-w-14 { width: 14%; } .u-w-15 { width: 15%; } .u-w-16 { width: 16%; } .u-w-17 { width: 17%; } .u-w-18 { width: 18%; } .u-w-19 { width: 19%; }
+.u-w-20 { width: 20%; } .u-w-21 { width: 21%; } .u-w-22 { width: 22%; } .u-w-23 { width: 23%; } .u-w-24 { width: 24%; } .u-w-25 { width: 25%; } .u-w-26 { width: 26%; } .u-w-27 { width: 27%; } .u-w-28 { width: 28%; } .u-w-29 { width: 29%; }
+.u-w-30 { width: 30%; } .u-w-31 { width: 31%; } .u-w-32 { width: 32%; } .u-w-33 { width: 33%; } .u-w-34 { width: 34%; } .u-w-35 { width: 35%; } .u-w-36 { width: 36%; } .u-w-37 { width: 37%; } .u-w-38 { width: 38%; } .u-w-39 { width: 39%; }
+.u-w-40 { width: 40%; } .u-w-41 { width: 41%; } .u-w-42 { width: 42%; } .u-w-43 { width: 43%; } .u-w-44 { width: 44%; } .u-w-45 { width: 45%; } .u-w-46 { width: 46%; } .u-w-47 { width: 47%; } .u-w-48 { width: 48%; } .u-w-49 { width: 49%; }
+.u-w-50 { width: 50%; } .u-w-51 { width: 51%; } .u-w-52 { width: 52%; } .u-w-53 { width: 53%; } .u-w-54 { width: 54%; } .u-w-55 { width: 55%; } .u-w-56 { width: 56%; } .u-w-57 { width: 57%; } .u-w-58 { width: 58%; } .u-w-59 { width: 59%; }
+.u-w-60 { width: 60%; } .u-w-61 { width: 61%; } .u-w-62 { width: 62%; } .u-w-63 { width: 63%; } .u-w-64 { width: 64%; } .u-w-65 { width: 65%; } .u-w-66 { width: 66%; } .u-w-67 { width: 67%; } .u-w-68 { width: 68%; } .u-w-69 { width: 69%; }
+.u-w-70 { width: 70%; } .u-w-71 { width: 71%; } .u-w-72 { width: 72%; } .u-w-73 { width: 73%; } .u-w-74 { width: 74%; } .u-w-75 { width: 75%; } .u-w-76 { width: 76%; } .u-w-77 { width: 77%; } .u-w-78 { width: 78%; } .u-w-79 { width: 79%; }
+.u-w-80 { width: 80%; } .u-w-81 { width: 81%; } .u-w-82 { width: 82%; } .u-w-83 { width: 83%; } .u-w-84 { width: 84%; } .u-w-85 { width: 85%; } .u-w-86 { width: 86%; } .u-w-87 { width: 87%; } .u-w-88 { width: 88%; } .u-w-89 { width: 89%; }
+.u-w-90 { width: 90%; } .u-w-91 { width: 91%; } .u-w-92 { width: 92%; } .u-w-93 { width: 93%; } .u-w-94 { width: 94%; } .u-w-95 { width: 95%; } .u-w-96 { width: 96%; } .u-w-97 { width: 97%; } .u-w-98 { width: 98%; } .u-w-99 { width: 99%; } .u-w-100 { width: 100%; }
+
+/* Alturas discretas para gráfica de goles por tramo (3..95 px) */
+.u-bh-0 { height: 3px; } .u-bh-1 { height: 8px; } .u-bh-2 { height: 12px; } .u-bh-3 { height: 17px; } .u-bh-4 { height: 21px; } .u-bh-5 { height: 26px; } .u-bh-6 { height: 31px; }
+.u-bh-7 { height: 35px; } .u-bh-8 { height: 40px; } .u-bh-9 { height: 44px; } .u-bh-10 { height: 49px; } .u-bh-11 { height: 54px; } .u-bh-12 { height: 58px; } .u-bh-13 { height: 63px; }
+.u-bh-14 { height: 67px; } .u-bh-15 { height: 72px; } .u-bh-16 { height: 77px; } .u-bh-17 { height: 81px; } .u-bh-18 { height: 86px; } .u-bh-19 { height: 90px; } .u-bh-20 { height: 95px; }
+
+/* Escala de intensidad para la matriz de resultados probables */
+.matriz-c-0 { background: rgba(11,114,133,0.02); } .matriz-c-1 { background: rgba(11,114,133,0.07); } .matriz-c-2 { background: rgba(11,114,133,0.12); } .matriz-c-3 { background: rgba(11,114,133,0.17); }
+.matriz-c-4 { background: rgba(11,114,133,0.23); } .matriz-c-5 { background: rgba(11,114,133,0.28); } .matriz-c-6 { background: rgba(11,114,133,0.33); } .matriz-c-7 { background: rgba(11,114,133,0.38); }
+.matriz-c-8 { background: rgba(11,114,133,0.44); } .matriz-c-9 { background: rgba(11,114,133,0.49); } .matriz-c-10 { background: rgba(11,114,133,0.54); } .matriz-c-11 { background: rgba(11,114,133,0.59); }
+.matriz-c-12 { background: rgba(11,114,133,0.65); } .matriz-c-13 { background: rgba(11,114,133,0.70); } .matriz-c-14 { background: rgba(11,114,133,0.75); } .matriz-c-15 { background: rgba(11,114,133,0.80); }
