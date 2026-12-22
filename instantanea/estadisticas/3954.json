@@ -1,0 +1,48 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3954,
+    "grupo": "Primera - León",
+    "edicion": "1ª División Provincial de Infantiles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 370,
+      "local": 45,
+      "empate": 5,
+      "visitante": 27,
+      "con_cero": 29,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 70
+      },
+      {
+        "orden": 1,
+        "goles": 84
+      },
+      {
+        "orden": 2,
+        "goles": 67
+      },
+      {
+        "orden": 3,
+        "goles": 76
+      },
+      {
+        "orden": 4,
+        "goles": 73
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:23.581Z"
+}

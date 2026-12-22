@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3769,
+    "grupo": "Primera - III",
+    "edicion": "Liga Nacional Juvenil",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 120,
+      "goles": 443,
+      "local": 67,
+      "empate": 17,
+      "visitante": 36,
+      "con_cero": 44,
+      "actas": 120,
+      "actas_correctas": 120
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 43
+      },
+      {
+        "orden": 1,
+        "goles": 65
+      },
+      {
+        "orden": 2,
+        "goles": 59
+      },
+      {
+        "orden": 3,
+        "goles": 89
+      },
+      {
+        "orden": 4,
+        "goles": 80
+      },
+      {
+        "orden": 5,
+        "goles": 81
+      },
+      {
+        "orden": 6,
+        "goles": 26
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:44:59.073Z"
+}

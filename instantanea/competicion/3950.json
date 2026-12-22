@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3950,
+    "grupo": "Primera - Salamanca",
+    "edicion": "1ª División Provincial de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Navega",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 0,
+        "goles_favor": 33,
+        "goles_contra": 10,
+        "puntos": 27
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D.F. Helmántico",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 46,
+        "goles_contra": 21,
+        "puntos": 25
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Villares de la Reina",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 44,
+        "goles_contra": 25,
+        "puntos": 25
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. Munibar Pizarrales",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 45,
+        "goles_contra": 13,
+        "puntos": 22
+      },
+      {
+        "posicion": 5,
+        "equipo": "Unionistas de Salamanca C.F. \"C\"",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 22,
+        "goles_contra": 10,
+        "puntos": 22
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Peñaranda de Bracamonte",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 30,
+        "goles_contra": 19,
+        "puntos": 22
+      },
+      {
+        "posicion": 7,
+        "equipo": "Real Salamanca Monterrey C.F.",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 15,
+        "goles_contra": 13,
+        "puntos": 20
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Ribert",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 22,
+        "goles_contra": 23,
+        "puntos": 17
+      },
+      {
+        "posicion": 9,
+        "equipo": "Cabrerizos C.F.",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 16,
+        "goles_contra": 22,
+        "puntos": 11
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Carbajosa de la Sagrada",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 18,
+        "goles_contra": 32,
+        "puntos": 9
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. Villamayor",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 11,
+        "goles_contra": 33,
+        "puntos": 6
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Hergar Helmántica \"B\"",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 17,
+        "goles_contra": 31,
+        "puntos": 5
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Béjar Industrial",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 12,
+        "goles_contra": 45,
+        "puntos": 5
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Cristo Rey Barrio Vidal",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 13,
+        "goles_contra": 47,
+        "puntos": 5
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:23.047Z"
+}

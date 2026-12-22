@@ -1,0 +1,184 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3831,
+    "grupo": "Primera - Segovia",
+    "edicion": "1ª División Provincial de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Recreativo San Rafael",
+        "jugados": 12,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 49,
+        "goles_contra": 26,
+        "puntos": 33
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Quintanar-Palacio",
+        "jugados": 12,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 51,
+        "goles_contra": 16,
+        "puntos": 31
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Cantalejo",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 56,
+        "goles_contra": 34,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "Sporting Riazano",
+        "jugados": 12,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 52,
+        "goles_contra": 31,
+        "puntos": 25
+      },
+      {
+        "posicion": 5,
+        "equipo": "Real Sitio C.F.",
+        "jugados": 12,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 57,
+        "goles_contra": 27,
+        "puntos": 24
+      },
+      {
+        "posicion": 6,
+        "equipo": "Gimnástica Segoviana S.A.D. \"C\"",
+        "jugados": 12,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 45,
+        "goles_contra": 20,
+        "puntos": 24
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. El Espinar-San Rafael",
+        "jugados": 12,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 61,
+        "goles_contra": 34,
+        "puntos": 22
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Monteresma-La Atalaya",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 34,
+        "goles_contra": 25,
+        "puntos": 20
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Claret \"B\"",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 46,
+        "goles_contra": 32,
+        "puntos": 19
+      },
+      {
+        "posicion": 10,
+        "equipo": "La Lastrilla C.D.",
+        "jugados": 12,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 19,
+        "goles_contra": 34,
+        "puntos": 11
+      },
+      {
+        "posicion": 11,
+        "equipo": "Unami C.P.",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 26,
+        "goles_contra": 39,
+        "puntos": 8
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Carbonero El Mayor",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 20,
+        "goles_contra": 51,
+        "puntos": 6
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Coca",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 26,
+        "goles_contra": 66,
+        "puntos": 6
+      },
+      {
+        "posicion": 14,
+        "equipo": "Gimnástica Segoviana S.A.D. \"D\"",
+        "jugados": 12,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 15,
+        "goles_contra": 65,
+        "puntos": 4
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. Quintanar-Palacio \"B\"",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 11,
+        "goles_favor": 22,
+        "goles_contra": 79,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:22.085Z"
+}

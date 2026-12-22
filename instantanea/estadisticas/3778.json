@@ -1,0 +1,52 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3778,
+    "grupo": "Única - Único",
+    "edicion": "1ª División Regional de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 120,
+      "goles": 478,
+      "local": 53,
+      "empate": 17,
+      "visitante": 50,
+      "con_cero": 49,
+      "actas": 120,
+      "actas_correctas": 120
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 76
+      },
+      {
+        "orden": 1,
+        "goles": 77
+      },
+      {
+        "orden": 2,
+        "goles": 70
+      },
+      {
+        "orden": 3,
+        "goles": 90
+      },
+      {
+        "orden": 4,
+        "goles": 92
+      },
+      {
+        "orden": 5,
+        "goles": 73
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:00.863Z"
+}

@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3948,
+    "grupo": "Primera - Burgos",
+    "edicion": "1ª División Provincial de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 12,
+    "jornada_actual": 12,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Internacional Vista Alegre",
+        "jugados": 12,
+        "ganados": 12,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 99,
+        "goles_contra": 5,
+        "puntos": 36
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Casco Viejo",
+        "jugados": 12,
+        "ganados": 10,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 55,
+        "goles_contra": 9,
+        "puntos": 30
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Juventud del Círculo Católico",
+        "jugados": 12,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 39,
+        "goles_contra": 10,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "Vadillos C.F.",
+        "jugados": 12,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 38,
+        "goles_contra": 14,
+        "puntos": 27
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Mirandés Promesas Charca",
+        "jugados": 12,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 50,
+        "goles_contra": 16,
+        "puntos": 22
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.F. Briviesca Morato Group",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 36,
+        "goles_contra": 27,
+        "puntos": 19
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. San Pedro Buprocon",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 25,
+        "goles_contra": 40,
+        "puntos": 19
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Arcos de la Llana",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 31,
+        "goles_contra": 39,
+        "puntos": 18
+      },
+      {
+        "posicion": 9,
+        "equipo": "Villarcayo Nela C.F.",
+        "jugados": 12,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 29,
+        "goles_contra": 44,
+        "puntos": 13
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Grupo Antolín",
+        "jugados": 12,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 22,
+        "goles_contra": 58,
+        "puntos": 13
+      },
+      {
+        "posicion": 11,
+        "equipo": "Deportiva C.F.",
+        "jugados": 12,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 22,
+        "goles_contra": 43,
+        "puntos": 10
+      },
+      {
+        "posicion": 12,
+        "equipo": "Burgos U.D.",
+        "jugados": 12,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 19,
+        "goles_contra": 43,
+        "puntos": 10
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Condado de Castilla",
+        "jugados": 12,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 11,
+        "goles_favor": 17,
+        "goles_contra": 48,
+        "puntos": 3
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. Alfoz de Quintanadueñas",
+        "jugados": 12,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 7,
+        "goles_contra": 93,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:07.407Z"
+}

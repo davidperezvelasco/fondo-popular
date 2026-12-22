@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3780,
+    "grupo": "Única - Único",
+    "edicion": "1ª División Regional de Infantiles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "jornada_actual": 15,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Real Valladolid C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 15,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 82,
+        "goles_contra": 5,
+        "puntos": 45
+      },
+      {
+        "posicion": 2,
+        "equipo": "Unionistas de Salamanca C.F.",
+        "jugados": 15,
+        "ganados": 10,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 67,
+        "goles_contra": 14,
+        "puntos": 33
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Parquesol",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 29,
+        "goles_contra": 16,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "S.D. Ponferradina S.A.D.",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 34,
+        "goles_contra": 19,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Juventud del Círculo Católico",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 41,
+        "goles_contra": 35,
+        "puntos": 27
+      },
+      {
+        "posicion": 6,
+        "equipo": "Burgos C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 6,
+        "perdidos": 2,
+        "goles_favor": 23,
+        "goles_contra": 21,
+        "puntos": 27
+      },
+      {
+        "posicion": 7,
+        "equipo": "U.D. Santa Marta de Tormes",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 28,
+        "goles_contra": 22,
+        "puntos": 25
+      },
+      {
+        "posicion": 8,
+        "equipo": "Betis C.F.",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 5,
+        "goles_favor": 23,
+        "goles_contra": 17,
+        "puntos": 24
+      },
+      {
+        "posicion": 9,
+        "equipo": "C. y D. Leonesa S.A.D.",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 28,
+        "goles_contra": 37,
+        "puntos": 19
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Colegios Diocesanos",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 7,
+        "goles_favor": 21,
+        "goles_contra": 38,
+        "puntos": 18
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D.I. de la Amistad",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 18,
+        "goles_contra": 29,
+        "puntos": 15
+      },
+      {
+        "posicion": 12,
+        "equipo": "U.D. Sur",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 19,
+        "goles_contra": 35,
+        "puntos": 14
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Numancia de Soria S.A.D.",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 8,
+        "goles_favor": 19,
+        "goles_contra": 30,
+        "puntos": 13
+      },
+      {
+        "posicion": 14,
+        "equipo": "Atlético Pinilla",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 10,
+        "goles_favor": 16,
+        "goles_contra": 46,
+        "puntos": 11
+      },
+      {
+        "posicion": 15,
+        "equipo": "Gimnástica Segoviana S.A.D.",
+        "jugados": 15,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 11,
+        "goles_favor": 14,
+        "goles_contra": 48,
+        "puntos": 8
+      },
+      {
+        "posicion": 16,
+        "equipo": "Real Ávila C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 14,
+        "goles_favor": 14,
+        "goles_contra": 64,
+        "puntos": 1
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:01.362Z"
+}

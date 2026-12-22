@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3777,
+    "grupo": "Primera - B",
+    "edicion": "1ª División Regional de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "jornada_actual": 15,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Unionistas de Salamanca C.F. \"B\"",
+        "jugados": 15,
+        "ganados": 13,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 58,
+        "goles_contra": 16,
+        "puntos": 40
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Villa de Simancas",
+        "jugados": 15,
+        "ganados": 11,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 43,
+        "goles_contra": 19,
+        "puntos": 35
+      },
+      {
+        "posicion": 3,
+        "equipo": "Zamora C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 6,
+        "perdidos": 1,
+        "goles_favor": 29,
+        "goles_contra": 11,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D.F. Peña Vidal Leondiésel",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 42,
+        "goles_contra": 26,
+        "puntos": 27
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Hergar Helmántica",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 32,
+        "goles_contra": 25,
+        "puntos": 27
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. San Agustín Valladolid",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 37,
+        "goles_contra": 22,
+        "puntos": 25
+      },
+      {
+        "posicion": 7,
+        "equipo": "U.D. Sur \"B\"",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 4,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 30,
+        "puntos": 22
+      },
+      {
+        "posicion": 8,
+        "equipo": "Atlético Pinilla",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 35,
+        "goles_contra": 30,
+        "puntos": 21
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Navega",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 26,
+        "goles_contra": 25,
+        "puntos": 19
+      },
+      {
+        "posicion": 10,
+        "equipo": "Atlético Bembibre",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 4,
+        "perdidos": 7,
+        "goles_favor": 21,
+        "goles_contra": 23,
+        "puntos": 16
+      },
+      {
+        "posicion": 11,
+        "equipo": "Betis C.F.",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 7,
+        "perdidos": 5,
+        "goles_favor": 23,
+        "goles_contra": 27,
+        "puntos": 16
+      },
+      {
+        "posicion": 12,
+        "equipo": "Victoria C.F.",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 26,
+        "goles_contra": 37,
+        "puntos": 14
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Parquesol \"B\"",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 8,
+        "goles_favor": 25,
+        "goles_contra": 37,
+        "puntos": 13
+      },
+      {
+        "posicion": 14,
+        "equipo": "Salamanca C.F. UDS \"B\"",
+        "jugados": 15,
+        "ganados": 2,
+        "empatados": 4,
+        "perdidos": 9,
+        "goles_favor": 31,
+        "goles_contra": 47,
+        "puntos": 10
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. Munibar Pizarrales",
+        "jugados": 15,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 10,
+        "goles_favor": 26,
+        "goles_contra": 35,
+        "puntos": 9
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. Benavente",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 17,
+        "goles_contra": 91,
+        "puntos": 9
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:00.388Z"
+}

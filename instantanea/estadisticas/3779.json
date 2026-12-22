@@ -1,0 +1,52 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3779,
+    "grupo": "Única - Único",
+    "edicion": "2ª División Regional de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 119,
+      "goles": 480,
+      "local": 52,
+      "empate": 25,
+      "visitante": 42,
+      "con_cero": 46,
+      "actas": 119,
+      "actas_correctas": 119
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 68
+      },
+      {
+        "orden": 1,
+        "goles": 87
+      },
+      {
+        "orden": 2,
+        "goles": 87
+      },
+      {
+        "orden": 3,
+        "goles": 87
+      },
+      {
+        "orden": 4,
+        "goles": 94
+      },
+      {
+        "orden": 5,
+        "goles": 57
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:01.346Z"
+}

@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3941,
+    "grupo": "Primera - Avila",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 9,
+    "jornada_actual": 12,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Bosco de Arévalo",
+        "jugados": 12,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 49,
+        "goles_contra": 15,
+        "puntos": 31
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Popular Rayo Abulense",
+        "jugados": 12,
+        "ganados": 9,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 41,
+        "goles_contra": 10,
+        "puntos": 29
+      },
+      {
+        "posicion": 3,
+        "equipo": "Deportivo Arenas C.F.",
+        "jugados": 12,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 45,
+        "goles_contra": 19,
+        "puntos": 23
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. Sotillo",
+        "jugados": 12,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 25,
+        "goles_contra": 16,
+        "puntos": 23
+      },
+      {
+        "posicion": 5,
+        "equipo": "F.C. El Hoyo de Pinares",
+        "jugados": 12,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 30,
+        "puntos": 21
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Las Navas",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 32,
+        "goles_contra": 17,
+        "puntos": 19
+      },
+      {
+        "posicion": 7,
+        "equipo": "Atlético Candeleda",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 21,
+        "goles_contra": 20,
+        "puntos": 18
+      },
+      {
+        "posicion": 8,
+        "equipo": "C. y D. Cebrereña \"B\"",
+        "jugados": 12,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 26,
+        "goles_contra": 22,
+        "puntos": 16
+      },
+      {
+        "posicion": 9,
+        "equipo": "U.D. Serranillos",
+        "jugados": 12,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 17,
+        "goles_contra": 28,
+        "puntos": 15
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Navatalgordo",
+        "jugados": 12,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 22,
+        "goles_contra": 29,
+        "puntos": 14
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.F. El Tiemblo",
+        "jugados": 12,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 21,
+        "goles_contra": 38,
+        "puntos": 12
+      },
+      {
+        "posicion": 12,
+        "equipo": "U.D. Ramacastañas",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 7,
+        "goles_contra": 44,
+        "puntos": 7
+      },
+      {
+        "posicion": 13,
+        "equipo": "Casavieja C.F.",
+        "jugados": 10,
+        "ganados": 1,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 16,
+        "goles_contra": 34,
+        "puntos": 6
+      },
+      {
+        "posicion": 14,
+        "equipo": "Atlético Barraco C.F.",
+        "jugados": 12,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 17,
+        "goles_contra": 47,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:02.393Z"
+}

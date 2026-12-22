@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3778,
+    "grupo": "Única - Único",
+    "edicion": "1ª División Regional de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "jornada_actual": 15,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Real Valladolid C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 14,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 57,
+        "goles_contra": 10,
+        "puntos": 43
+      },
+      {
+        "posicion": 2,
+        "equipo": "C. y D. Leonesa S.A.D.",
+        "jugados": 15,
+        "ganados": 11,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 49,
+        "goles_contra": 21,
+        "puntos": 35
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Parquesol",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 30,
+        "goles_contra": 16,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "Unionistas de Salamanca C.F.",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 32,
+        "goles_contra": 22,
+        "puntos": 30
+      },
+      {
+        "posicion": 5,
+        "equipo": "Puente Castro F.C.",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 37,
+        "goles_contra": 28,
+        "puntos": 27
+      },
+      {
+        "posicion": 6,
+        "equipo": "U.D. Sur",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 31,
+        "goles_contra": 18,
+        "puntos": 26
+      },
+      {
+        "posicion": 7,
+        "equipo": "Gimnástica Segoviana S.A.D.",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 24,
+        "goles_contra": 15,
+        "puntos": 26
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Numancia de Soria S.A.D.",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 31,
+        "goles_contra": 25,
+        "puntos": 26
+      },
+      {
+        "posicion": 9,
+        "equipo": "U.D. Santa Marta de Tormes",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 35,
+        "goles_contra": 33,
+        "puntos": 20
+      },
+      {
+        "posicion": 10,
+        "equipo": "Burgos C.F. S.A.D.",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 5,
+        "perdidos": 5,
+        "goles_favor": 28,
+        "goles_contra": 27,
+        "puntos": 20
+      },
+      {
+        "posicion": 11,
+        "equipo": "Victoria C.F.",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 40,
+        "goles_contra": 28,
+        "puntos": 19
+      },
+      {
+        "posicion": 12,
+        "equipo": "Salamanca C.F. UDS",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 22,
+        "goles_contra": 31,
+        "puntos": 17
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. San Agustín Valladolid",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 11,
+        "goles_favor": 30,
+        "goles_contra": 42,
+        "puntos": 10
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D.F. Peña Autocares Franco",
+        "jugados": 15,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 12,
+        "goles_favor": 10,
+        "goles_contra": 44,
+        "puntos": 5
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. Colegios Diocesanos",
+        "jugados": 15,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 12,
+        "goles_favor": 14,
+        "goles_contra": 66,
+        "puntos": 5
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. Calasanz de Soria",
+        "jugados": 15,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 13,
+        "goles_favor": 8,
+        "goles_contra": 52,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:00.626Z"
+}

@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3941,
+    "grupo": "Primera - Avila",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 9,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 82,
+      "goles": 369,
+      "local": 41,
+      "empate": 12,
+      "visitante": 29,
+      "con_cero": 31,
+      "actas": 82,
+      "actas_correctas": 82
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 50
+      },
+      {
+        "orden": 1,
+        "goles": 52
+      },
+      {
+        "orden": 2,
+        "goles": 42
+      },
+      {
+        "orden": 3,
+        "goles": 59
+      },
+      {
+        "orden": 4,
+        "goles": 59
+      },
+      {
+        "orden": 5,
+        "goles": 89
+      },
+      {
+        "orden": 6,
+        "goles": 18
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:02.555Z"
+}

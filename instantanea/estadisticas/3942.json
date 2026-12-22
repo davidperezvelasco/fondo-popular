@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3942,
+    "grupo": "Primera - Soria",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 83,
+      "goles": 308,
+      "local": 36,
+      "empate": 19,
+      "visitante": 28,
+      "con_cero": 31,
+      "actas": 83,
+      "actas_correctas": 83
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 42
+      },
+      {
+        "orden": 1,
+        "goles": 61
+      },
+      {
+        "orden": 2,
+        "goles": 41
+      },
+      {
+        "orden": 3,
+        "goles": 47
+      },
+      {
+        "orden": 4,
+        "goles": 46
+      },
+      {
+        "orden": 5,
+        "goles": 57
+      },
+      {
+        "orden": 6,
+        "goles": 14
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:06.745Z"
+}

@@ -1,0 +1,52 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3780,
+    "grupo": "Única - Único",
+    "edicion": "1ª División Regional de Infantiles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 15,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 120,
+      "goles": 476,
+      "local": 52,
+      "empate": 22,
+      "visitante": 46,
+      "con_cero": 52,
+      "actas": 120,
+      "actas_correctas": 120
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 78
+      },
+      {
+        "orden": 1,
+        "goles": 99
+      },
+      {
+        "orden": 2,
+        "goles": 108
+      },
+      {
+        "orden": 3,
+        "goles": 102
+      },
+      {
+        "orden": 4,
+        "goles": 86
+      },
+      {
+        "orden": 5,
+        "goles": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:01.699Z"
+}

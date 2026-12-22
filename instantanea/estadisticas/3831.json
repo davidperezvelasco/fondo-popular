@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3831,
+    "grupo": "Primera - Segovia",
+    "edicion": "1ª División Provincial de Juveniles",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 210,
+      "con_resultado": 91,
+      "goles": 579,
+      "local": 45,
+      "empate": 6,
+      "visitante": 40,
+      "con_cero": 15,
+      "actas": 91,
+      "actas_correctas": 91
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 84
+      },
+      {
+        "orden": 1,
+        "goles": 68
+      },
+      {
+        "orden": 2,
+        "goles": 91
+      },
+      {
+        "orden": 3,
+        "goles": 105
+      },
+      {
+        "orden": 4,
+        "goles": 83
+      },
+      {
+        "orden": 5,
+        "goles": 119
+      },
+      {
+        "orden": 6,
+        "goles": 29
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:22.149Z"
+}

@@ -1,0 +1,173 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3960,
+    "grupo": "Primera - León",
+    "edicion": "1ª División Provincial de Alevines",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C. y D. Leonesa S.A.D.",
+        "jugados": 11,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 78,
+        "goles_contra": 6,
+        "puntos": 33
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Flores del Sil",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 91,
+        "goles_contra": 15,
+        "puntos": 28
+      },
+      {
+        "posicion": 3,
+        "equipo": "Olímpico de León",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 63,
+        "goles_contra": 28,
+        "puntos": 27
+      },
+      {
+        "posicion": 4,
+        "equipo": "S.D. Ponferradina S.A.D.",
+        "jugados": 11,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 84,
+        "goles_contra": 15,
+        "puntos": 26
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. La Virgen del Camino",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 46,
+        "goles_contra": 30,
+        "puntos": 19
+      },
+      {
+        "posicion": 6,
+        "equipo": "Puente Castro F.C.",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 41,
+        "goles_contra": 32,
+        "puntos": 17
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. Cuatrovientos",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 35,
+        "goles_contra": 36,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D.F. Peña",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 36,
+        "goles_contra": 40,
+        "puntos": 16
+      },
+      {
+        "posicion": 9,
+        "equipo": "Atlético Pinilla",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 49,
+        "goles_contra": 46,
+        "puntos": 14
+      },
+      {
+        "posicion": 10,
+        "equipo": "Soccer Ponferradina",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 36,
+        "goles_contra": 60,
+        "puntos": 10
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. San Lorenzo",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 37,
+        "goles_contra": 66,
+        "puntos": 9
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Astorga",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 18,
+        "goles_contra": 52,
+        "puntos": 7
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. La Bañeza",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 20,
+        "goles_contra": 91,
+        "puntos": 3
+      },
+      {
+        "posicion": 14,
+        "equipo": "Veguellina C.F.",
+        "jugados": 11,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 11,
+        "goles_favor": 15,
+        "goles_contra": 132,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:24.199Z"
+}

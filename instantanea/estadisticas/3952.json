@@ -1,0 +1,52 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3952,
+    "grupo": "Primera - Valladolid",
+    "edicion": "1ª División Provincial de Cadetes",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 77,
+      "goles": 376,
+      "local": 34,
+      "empate": 10,
+      "visitante": 33,
+      "con_cero": 19,
+      "actas": 77,
+      "actas_correctas": 77
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 64
+      },
+      {
+        "orden": 1,
+        "goles": 67
+      },
+      {
+        "orden": 2,
+        "goles": 71
+      },
+      {
+        "orden": 3,
+        "goles": 60
+      },
+      {
+        "orden": 4,
+        "goles": 71
+      },
+      {
+        "orden": 5,
+        "goles": 43
+      }
+    ]
+  },
+  "datosEn": "2026-12-18T11:28:23.366Z"
+}

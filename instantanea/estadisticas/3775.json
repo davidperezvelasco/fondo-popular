@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3775,
+    "grupo": "Primera - Segovia",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 112,
+      "goles": 581,
+      "local": 55,
+      "empate": 12,
+      "visitante": 45,
+      "con_cero": 36,
+      "actas": 112,
+      "actas_correctas": 111
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 70
+      },
+      {
+        "orden": 1,
+        "goles": 97
+      },
+      {
+        "orden": 2,
+        "goles": 92
+      },
+      {
+        "orden": 3,
+        "goles": 91
+      },
+      {
+        "orden": 4,
+        "goles": 103
+      },
+      {
+        "orden": 5,
+        "goles": 95
+      },
+      {
+        "orden": 6,
+        "goles": 26
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:45:00.208Z"
+}

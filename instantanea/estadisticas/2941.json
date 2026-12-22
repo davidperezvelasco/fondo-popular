@@ -1,0 +1,56 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 2941,
+    "grupo": "Primera - B",
+    "edicion": "1ª División Regional de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 112,
+      "goles": 301,
+      "local": 58,
+      "empate": 25,
+      "visitante": 29,
+      "con_cero": 59,
+      "actas": 112,
+      "actas_correctas": 112
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 35
+      },
+      {
+        "orden": 1,
+        "goles": 37
+      },
+      {
+        "orden": 2,
+        "goles": 38
+      },
+      {
+        "orden": 3,
+        "goles": 61
+      },
+      {
+        "orden": 4,
+        "goles": 56
+      },
+      {
+        "orden": 5,
+        "goles": 58
+      },
+      {
+        "orden": 6,
+        "goles": 16
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:44:58.699Z"
+}

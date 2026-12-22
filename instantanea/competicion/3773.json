@@ -1,0 +1,195 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3773,
+    "grupo": "Primera - Salamanca",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "complete_through_matchday": 14,
+    "jornada_actual": 14,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "Real Salamanca Monterrey C.F.",
+        "jugados": 14,
+        "ganados": 12,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 49,
+        "goles_contra": 13,
+        "puntos": 37
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. Peñaranda de Bracamonte",
+        "jugados": 14,
+        "ganados": 10,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 33,
+        "goles_contra": 17,
+        "puntos": 32
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. Villamayor",
+        "jugados": 14,
+        "ganados": 8,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 42,
+        "goles_contra": 21,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D.F. Helmántico",
+        "jugados": 14,
+        "ganados": 8,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 36,
+        "goles_contra": 18,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Hergar Helmántica",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 3,
+        "goles_favor": 43,
+        "goles_contra": 22,
+        "puntos": 25
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Villares de la Reina",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 3,
+        "goles_favor": 40,
+        "goles_contra": 26,
+        "puntos": 25
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. Latino Kukuli",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 33,
+        "goles_contra": 22,
+        "puntos": 24
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Munibar Pizarrales",
+        "jugados": 14,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 25,
+        "goles_contra": 30,
+        "puntos": 24
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Jai Alai-Bolívar",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 33,
+        "goles_contra": 34,
+        "puntos": 22
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Navega",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 5,
+        "goles_favor": 26,
+        "goles_contra": 29,
+        "puntos": 19
+      },
+      {
+        "posicion": 11,
+        "equipo": "Select Generation Academy",
+        "jugados": 14,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 22,
+        "goles_contra": 41,
+        "puntos": 13
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. Carbajosa de la Sagrada",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 28,
+        "goles_contra": 42,
+        "puntos": 11
+      },
+      {
+        "posicion": 13,
+        "equipo": "Deportivo Salamanca C.F.",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 24,
+        "goles_contra": 39,
+        "puntos": 11
+      },
+      {
+        "posicion": 14,
+        "equipo": "U.D. Santa Marta de Tormes \"B\"",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 30,
+        "goles_contra": 27,
+        "puntos": 10
+      },
+      {
+        "posicion": 15,
+        "equipo": "Sporting Carbajosa",
+        "jugados": 14,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 23,
+        "goles_contra": 54,
+        "puntos": 10
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. Cristo Rey Barrio Vidal",
+        "jugados": 14,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 14,
+        "goles_favor": 9,
+        "goles_contra": 61,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-22T20:44:59.444Z"
+}
