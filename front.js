@@ -2309,17 +2309,13 @@ async function vistaClub(cont, token, ruta) {
   const todosGruposClub = [...new Set(equiposClub.map((f) => f.grupo_id).filter(Boolean))];
   const gruposClub = todosGruposClub.length <= 25 ? todosGruposClub
     : [...new Set(equiposClub.filter((f) => f.temporada === tempRecienteClub).map((f) => f.grupo_id).filter(Boolean))];
-  for (let i = 0; i < gruposClub.length; i += 8) {
-    const lote = await Promise.all(gruposClub.slice(i, i + 8).map(async (gid) => [
-      gid, await apiGet('/publico/competicion/' + gid, 180_000).catch(() => null),
-    ]));
+  for (const gid of gruposClub) {
+    const comp = await apiGet('/publico/competicion/' + gid, 180_000).catch(() => null);
     if (token !== tokenRender) return;
-    for (const [gid, comp] of lote) {
-      if (!comp || !Array.isArray(comp.tabla)) continue;
-      const mapa = new Map();
-      for (const fila of comp.tabla) mapa.set(normaliza(fila.equipo), fila);
-      tablasClub.set(gid, mapa);
-    }
+    if (!comp || !Array.isArray(comp.tabla)) continue;
+    const mapa = new Map();
+    for (const fila of comp.tabla) mapa.set(normaliza(fila.equipo), fila);
+    tablasClub.set(gid, mapa);
   }
   const cabecera = h('section', { class: 'tarjeta' },
     migas(enlace('/', null, 'Inicio'), enlace('/competiciones' + qs({ fed: club.federacion }), null, club.federacion_nombre || FED[club.federacion] || ''), h('span', { 'aria-current': 'page' }, nombreClub)),
