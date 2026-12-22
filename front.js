@@ -2306,7 +2306,9 @@ async function vistaClub(cont, token, ruta) {
   const tempRecienteClub = equiposClub.length ? equiposClub[0].temporada : null;
   const nRecienteClub = tempRecienteClub ? equiposClub.filter((f) => f.temporada === tempRecienteClub).length : 0;
   const tablasClub = new Map();
-  const gruposClub = [...new Set(equiposClub.map((f) => f.grupo_id).filter(Boolean))];
+  const todosGruposClub = [...new Set(equiposClub.map((f) => f.grupo_id).filter(Boolean))];
+  const gruposClub = todosGruposClub.length <= 25 ? todosGruposClub
+    : [...new Set(equiposClub.filter((f) => f.temporada === tempRecienteClub).map((f) => f.grupo_id).filter(Boolean))];
   for (let i = 0; i < gruposClub.length; i += 8) {
     const lote = await Promise.all(gruposClub.slice(i, i + 8).map(async (gid) => [
       gid, await apiGet('/publico/competicion/' + gid, 180_000).catch(() => null),
