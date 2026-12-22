@@ -560,7 +560,7 @@ a.fila-comp:hover { background: var(--fondo-sutil); text-decoration: none; color
 .pastilla { white-space: normal; overflow-wrap: anywhere; text-align: left; }
 .etiqueta { overflow-wrap: break-word; }
 .tarjeta-comp .edicion, .tarjeta-comp .contexto { overflow-wrap: anywhere; }
-.equipo-celda a { overflow-wrap: anywhere; }
+.equipo-celda a { overflow-wrap: break-word; min-width: 9ch; }
 .resultado-titulo { min-width: 0; overflow-wrap: anywhere; }
 .equipo-contexto { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--borde); }
 .equipo-contexto-item { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }

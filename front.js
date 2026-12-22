@@ -1826,13 +1826,15 @@ async function vistaPartido(cont, token, ruta) {
   const eventos = acta && Array.isArray(acta.eventos) ? acta.eventos : [];
   let avisoAdmin = null;
   let desgloseIncompleto = false;
+  let sinDetalleDeGoles = false;
   if (acta && conRes) {
     const golesEvL = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'local').length;
     const golesEvV = eventos.filter((e) => String(e.tipo || '').toLowerCase() === 'gol' && (e.lado_beneficiado || e.lado) === 'visitante').length;
     if (golesEvL !== Number(base.goles_local) || golesEvV !== Number(base.goles_visitante)) {
       desgloseIncompleto = true;
+      sinDetalleDeGoles = golesEvL + golesEvV === 0;
       avisoAdmin = h('div', { class: 'aviso aviso-info' },
-        'El marcador publicado (' + base.goles_local + '-' + base.goles_visitante + ') no cuadra con los goles registrados en el acta (' + golesEvL + '-' + golesEvV + '). El desglose de goles no est' + String.fromCharCode(225) + ' completo.');
+        sinDetalleDeGoles ? 'El acta publicada todavía no detalla los goles.' : 'El marcador publicado (' + base.goles_local + '-' + base.goles_visitante + ') no cuadra con los goles registrados en el acta (' + golesEvL + '-' + golesEvV + '). El desglose de goles no est' + String.fromCharCode(225) + ' completo.');
     }
   }
   const minutoTxt = (ev) => (ev.minuto === null || ev.minuto === undefined ? '—' : String(ev.minuto) + (ev.minuto_extra ? '+' + ev.minuto_extra : '') + "'");
@@ -1903,7 +1905,7 @@ async function vistaPartido(cont, token, ruta) {
     acta ? h('section', { class: 'tarjeta tarjeta-pad' },
       h('h2', null, 'Acta'),
       h('p', { class: 'u-mt-5-b' }, etiquetaCalidad(acta.calidad_acta)),
-      h('p', { class: 'sub u-mt-3' }, desgloseIncompleto ? 'El marcador no cuadra con los goles del acta.' : (alineaciones.length ? 'Con alineaciones y eventos.' : 'Sin alineaciones publicadas.'))) : null);
+      h('p', { class: 'sub u-mt-3' }, sinDetalleDeGoles ? 'Sin detalle de goles publicado.' : desgloseIncompleto ? 'El marcador no cuadra con los goles del acta.' : (alineaciones.length ? 'Con alineaciones y eventos.' : 'Sin alineaciones publicadas.'))) : null);
 
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
