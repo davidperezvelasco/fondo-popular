@@ -1,0 +1,48 @@
+# Comprueba desde fuera que la web y la API responden. Si algo falla tres veces seguidas, abre un aviso
+# (issue) en este repositorio y GitHub manda el correo; cuando vuelve, lo cierra.
+name: Vigila la web
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  issues: write
+concurrency:
+  group: vigila
+jobs:
+  comprueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ORIGEN: https://davidperezvelasco.github.io
+      API: ${{ vars.API_ORIGIN }}
+    steps:
+      - name: Pide las páginas
+        id: web
+        run: |
+          fallos=""
+          mira() { # nombre, url, texto que debe venir
+            for i in 1 2 3; do
+              if curl -fsS -m 25 -H "Origin: $ORIGEN" "$2" 2>/dev/null | grep -q -- "$3"; then echo "bien: $1"; return; fi
+              sleep 20
+            done
+            echo "FALLA: $1"; fallos="$fallos- $1"$'\n'
+          }
+          mira "GitHub Pages" "$ORIGEN/fondo-popular/" "Fondo Popular"
+          mira "Web del servidor" "$API/" "Fondo Popular"
+          mira "Catálogo de competiciones" "$API/api/v1/publico/catalogo" '"temporadas"'
+          mira "Buscador" "$API/api/buscar?q=zamora&limite=5" '"resultados"'
+          { echo 'fallos<<FIN'; printf '%s' "$fallos"; echo FIN; } >> "$GITHUB_OUTPUT"
+      - name: Abre o cierra el aviso
+        env:
+          FALLOS: ${{ steps.web.outputs.fallos }}
+        run: |
+          abierto=$(gh issue list --state open --search 'in:title "La web no responde"' --json number --jq '.[0].number // empty')
+          if [ -n "$FALLOS" ] && [ -z "$abierto" ]; then
+            gh issue create --title "La web no responde" --body "$(printf 'Comprobado desde fuera, tres intentos:\n\n%s' "$FALLOS")"
+          elif [ -z "$FALLOS" ] && [ -n "$abierto" ]; then
+            gh issue close "$abierto" --comment "Vuelve a responder."
+          fi
+          [ -z "$FALLOS" ]
