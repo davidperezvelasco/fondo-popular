@@ -2305,6 +2305,20 @@ async function vistaClub(cont, token, ruta) {
   ponTitulo(nombreClub + ' — Fondo Popular');
   const tempRecienteClub = equiposClub.length ? equiposClub[0].temporada : null;
   const nRecienteClub = tempRecienteClub ? equiposClub.filter((f) => f.temporada === tempRecienteClub).length : 0;
+  const tablasClub = new Map();
+  const gruposClub = [...new Set(equiposClub.map((f) => f.grupo_id).filter(Boolean))];
+  for (let i = 0; i < gruposClub.length; i += 8) {
+    const lote = await Promise.all(gruposClub.slice(i, i + 8).map(async (gid) => [
+      gid, await apiGet('/publico/competicion/' + gid, 180_000).catch(() => null),
+    ]));
+    if (token !== tokenRender) return;
+    for (const [gid, comp] of lote) {
+      if (!comp || !Array.isArray(comp.tabla)) continue;
+      const mapa = new Map();
+      for (const fila of comp.tabla) mapa.set(normaliza(fila.equipo), fila);
+      tablasClub.set(gid, mapa);
+    }
+  }
   const cabecera = h('section', { class: 'tarjeta' },
     migas(enlace('/', null, 'Inicio'), enlace('/competiciones' + qs({ fed: club.federacion }), null, club.federacion_nombre || FED[club.federacion] || ''), h('span', { 'aria-current': 'page' }, nombreClub)),
     h('div', { class: 'equipo-cabecera' },
@@ -2325,18 +2339,29 @@ async function vistaClub(cont, token, ruta) {
         h('th', { scope: 'col' }, 'Puesto'),
         h('th', { scope: 'col' }, 'PJ'), h('th', { scope: 'col' }, 'G-E-P'),
         h('th', { scope: 'col' }, 'Goles'), h('th', { scope: 'col' }, 'Pts'))),
-      h('tbody', null, equiposClub.map((f) => h('tr', null,
-        h('td', { class: 'eq' }, f.temporada ?? '—'),
-        h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' },
-          escudo(f.nombre_en_fuente || nombreClub, '', { club_id: id, tiene_escudo: escudoClub.tiene_escudo }),
-          f.equipo_id ? enlace('/equipo/' + f.equipo_id, null, f.nombre_en_fuente || nombreClub) : h('span', null, f.nombre_en_fuente || nombreClub))),
-        h('td', { class: 'eq' }, f.grupo_id ? enlace('/competicion/' + f.grupo_id, null, f.edicion || 'Competición') : (f.edicion || '—')),
-        h('td', { class: 'eq' }, f.grupo ?? '—'),
-        h('td', null, f.posicion ?? '—'),
-        h('td', null, f.jugados ?? '—'),
-        h('td', null, [f.ganados ?? '—', f.empatados ?? '—', f.perdidos ?? '—'].join('-')),
-        h('td', null, (f.goles_favor_reconstruidos ?? '—') + ':' + (f.goles_contra_reconstruidos ?? '—')),
-        h('td', { class: 'pts', title: f.clasificacion_origen ? 'Origen de la clasificación: ' + String(f.clasificacion_origen) : null }, f.puntos ?? '—')))))))
+      h('tbody', null, equiposClub.map((f) => {
+        const actual = (tablasClub.get(f.grupo_id) || new Map()).get(normaliza(f.nombre_en_fuente)) || null;
+        const pos = actual ? actual.posicion : f.posicion;
+        const pj = actual ? actual.jugados : f.jugados;
+        const g = actual ? actual.ganados : f.ganados;
+        const e = actual ? actual.empatados : f.empatados;
+        const p = actual ? actual.perdidos : f.perdidos;
+        const gf = actual ? actual.goles_favor : f.goles_favor_reconstruidos;
+        const gc = actual ? actual.goles_contra : f.goles_contra_reconstruidos;
+        const pts = actual ? actual.puntos : f.puntos;
+        return h('tr', null,
+          h('td', { class: 'eq' }, f.temporada ?? '—'),
+          h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' },
+            escudo(f.nombre_en_fuente || nombreClub, '', { club_id: id, tiene_escudo: escudoClub.tiene_escudo }),
+            f.equipo_id ? enlace('/equipo/' + f.equipo_id, null, f.nombre_en_fuente || nombreClub) : h('span', null, f.nombre_en_fuente || nombreClub))),
+          h('td', { class: 'eq' }, f.grupo_id ? enlace('/competicion/' + f.grupo_id, null, f.edicion || 'Competición') : (f.edicion || '—')),
+          h('td', { class: 'eq' }, f.grupo ?? '—'),
+          h('td', null, pos ?? '—'),
+          h('td', null, pj ?? '—'),
+          h('td', null, [g ?? '—', e ?? '—', p ?? '—'].join('-')),
+          h('td', null, (gf ?? '—') + ':' + (gc ?? '—')),
+          h('td', { class: 'pts', title: f.clasificacion_origen ? 'Origen de la clasificación: ' + String(f.clasificacion_origen) : null }, pts ?? '—'));
+      })))))
     : h('section', { class: 'tarjeta tarjeta-pad' }, h('h2', null, 'Equipos por temporada'),
         h('p', { class: 'muted u-mt-6' }, 'Este club no tiene equipos publicados.'));
   cont.appendChild(h('div', { class: 'pila' }, cabecera, tabla));
