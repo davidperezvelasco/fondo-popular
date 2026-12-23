@@ -2407,6 +2407,7 @@ async function vistaBuscar(cont, token, ruta) {
     filtro ? enlace(url({ filtro: '' }), { class: 'boton-fantasma' }, 'Quitar') : null,
     h('span', { class: 'sub' }, 'Útil si hay varios con el mismo nombre.'));
   const resultados = [];
+  let compsPrimero = false;
   let bloqueComps = null;
   if (q.length < 2) {
     resultados.push(aviso('Escribe al menos dos letras para buscar.', 'info'));
@@ -2434,6 +2435,8 @@ async function vistaBuscar(cont, token, ruta) {
       const grupos = ((cat && cat.grupos) || []).filter((g) => coincideGrupo(g, q))
         .sort((a, b) => String(b.temporada || '').localeCompare(String(a.temporada || '')));
       const vistos = grupos.slice(0, comps);
+      /* Si sólo hay competiciones, van delante: «no se ha encontrado nada» no puede ser lo primero. */
+      compsPrimero = !apiError && !filasApi.length && grupos.length > 0;
       bloqueComps = h('section', null,
         h('h2', null, 'Competiciones y grupos'),
         h('p', { class: 'sub u-my-4-8' }, !cat ? 'El catálogo de competiciones no está disponible ahora mismo.'
@@ -2462,7 +2465,7 @@ async function vistaBuscar(cont, token, ruta) {
           : h('p', { class: 'sub u-my-4-8', 'data-anuncia': '' }, mostrando),
         apiError ? null : pestanasTipo,
         apiError ? null : formFiltro,
-        apiError ? null : h('div', { class: 'tarjeta u-mt-10' }, listaResultados(filasApi, filas)),
+        apiError ? null : h('div', { class: 'tarjeta u-mt-10' }, listaResultados(filasApi, filas, compsPrimero)),
         puedeMas ? enlace(url({ limite: limite ? 50 : 24 }), { class: 'boton-secundario u-mt-10 ver-mas' }, 'Ver más resultados') : null,
         !apiError && estado.hayMas && !puedeMas ? h('p', { class: 'sub u-mt-8' }, 'Hay más coincidencias que no se pueden mostrar aquí: añade apellidos o más palabras para afinar.') : null));
     }
@@ -2471,11 +2474,11 @@ async function vistaBuscar(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Buscar')),
     h('h1', null, 'Buscar'),
-    form, ...resultados, bloqueComps));
+    form, ...(compsPrimero ? [bloqueComps, ...resultados] : [...resultados, bloqueComps])));
 }
-function listaResultados(filasApi, filas) {
+function listaResultados(filasApi, filas, hayComps = false) {
   const vacio = (texto) => h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, texto));
-  if (!filasApi.length) return vacio('No se ha encontrado nada con ese nombre.');
+  if (!filasApi.length) return vacio(hayComps ? 'Ningún equipo, club, jugador o campo se llama así.' : 'No se ha encontrado nada con ese nombre.');
   if (!filas.length) return vacio('Nada con ese tipo y contexto entre los resultados mostrados.');
   const etiquetaTipo = { club: 'Club', jugador: 'Jugador', equipo: 'Equipo', competicion: 'Competición', arbitro: 'Árbitro', campo: 'Campo' };
   const clave = (r) => [r.tipo, r.titulo, r.subtitulo, r.temporada, r.equipo].filter(Boolean).join('|');
