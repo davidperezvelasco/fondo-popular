@@ -9,6 +9,7 @@
     "edicion": "Tercera Federación",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 15,
     "resumen": {
       "partidos": 306,
@@ -24,23 +25,23 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 51
+        "goles": 55
       },
       {
         "orden": 1,
-        "goles": 57
+        "goles": 54
       },
       {
         "orden": 2,
-        "goles": 52
+        "goles": 61
       },
       {
         "orden": 3,
-        "goles": 65
+        "goles": 59
       },
       {
         "orden": 4,
-        "goles": 66
+        "goles": 69
       },
       {
         "orden": 5,
@@ -48,9 +49,9 @@
       },
       {
         "orden": 6,
-        "goles": 20
+        "goles": 13
       }
     ]
   },
-  "datosEn": "2026-12-22T20:44:58.361Z"
+  "datosEn": "2026-12-23T09:52:52.287Z"
 }

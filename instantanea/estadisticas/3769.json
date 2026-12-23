@@ -9,6 +9,7 @@
     "edicion": "Liga Nacional Juvenil",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 15,
     "resumen": {
       "partidos": 240,
@@ -24,23 +25,23 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 43
+        "goles": 49
       },
       {
         "orden": 1,
-        "goles": 65
+        "goles": 62
       },
       {
         "orden": 2,
-        "goles": 59
+        "goles": 69
       },
       {
         "orden": 3,
-        "goles": 89
+        "goles": 79
       },
       {
         "orden": 4,
-        "goles": 80
+        "goles": 85
       },
       {
         "orden": 5,
@@ -48,9 +49,9 @@
       },
       {
         "orden": 6,
-        "goles": 26
+        "goles": 18
       }
     ]
   },
-  "datosEn": "2026-12-22T20:44:59.073Z"
+  "datosEn": "2026-12-23T09:52:53.093Z"
 }

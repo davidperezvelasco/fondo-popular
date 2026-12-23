@@ -319,7 +319,7 @@ a.partido-jornada:hover { background: var(--fondo-sutil); text-decoration: none;
 .marcador-equipo { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; color: #fff; }
 .marcador-equipo:hover { color: #fff; text-decoration: none; }
 .marcador-equipo strong { font-size: 16px; }
-.marcador-equipo span { font-size: 12px; color: #AFC0CD; }
+.marcador-equipo > span:not(.escudo) { font-size: 12px; color: #AFC0CD; }
 .marcador-centro { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .marcador-numero { font-size: clamp(32px, 5vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
 .marcador-estado { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.12); }
@@ -433,7 +433,6 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .matriz th { color: var(--texto-suave); font-weight: 600; padding: 3px 5px; text-align: center; font-size: 11px; }
 .matriz-eje { background: var(--fondo-sutil); border-radius: 4px; }
 .matriz-celda { width: 42px; height: 28px; text-align: center; color: var(--texto); font-variant-numeric: tabular-nums; border: 1px solid var(--fondo-elevado); }
-.matriz-fuerte { color: #fff; }
 .matriz-marca { outline: 2px solid var(--texto); outline-offset: -2px; font-weight: 800; }
 .pred-resumen { margin-top: 6px; font-size: 14px; color: var(--texto-medio); }
 .temporada-partidos { border-top: 1px solid var(--borde); }
@@ -647,10 +646,10 @@ html[data-tema="oscuro"] .pred-seg-2 { background: #B79CE6; }
 .u-bh-14 { height: 67px; } .u-bh-15 { height: 72px; } .u-bh-16 { height: 77px; } .u-bh-17 { height: 81px; } .u-bh-18 { height: 86px; } .u-bh-19 { height: 90px; } .u-bh-20 { height: 95px; }
 
 /* Escala de intensidad para la matriz de resultados probables */
-.matriz-c-0 { background: rgba(11,114,133,0.02); } .matriz-c-1 { background: rgba(11,114,133,0.07); } .matriz-c-2 { background: rgba(11,114,133,0.12); } .matriz-c-3 { background: rgba(11,114,133,0.17); }
-.matriz-c-4 { background: rgba(11,114,133,0.23); } .matriz-c-5 { background: rgba(11,114,133,0.28); } .matriz-c-6 { background: rgba(11,114,133,0.33); } .matriz-c-7 { background: rgba(11,114,133,0.38); }
-.matriz-c-8 { background: rgba(11,114,133,0.44); } .matriz-c-9 { background: rgba(11,114,133,0.49); } .matriz-c-10 { background: rgba(11,114,133,0.54); } .matriz-c-11 { background: rgba(11,114,133,0.59); }
-.matriz-c-12 { background: rgba(11,114,133,0.65); } .matriz-c-13 { background: rgba(11,114,133,0.70); } .matriz-c-14 { background: rgba(11,114,133,0.75); } .matriz-c-15 { background: rgba(11,114,133,0.80); }
+.matriz-c-0 { background: rgba(11,114,133,0.02); } .matriz-c-1 { background: rgba(11,114,133,0.05); } .matriz-c-2 { background: rgba(11,114,133,0.09); } .matriz-c-3 { background: rgba(11,114,133,0.12); }
+.matriz-c-4 { background: rgba(11,114,133,0.16); } .matriz-c-5 { background: rgba(11,114,133,0.19); } .matriz-c-6 { background: rgba(11,114,133,0.23); } .matriz-c-7 { background: rgba(11,114,133,0.26); }
+.matriz-c-8 { background: rgba(11,114,133,0.29); } .matriz-c-9 { background: rgba(11,114,133,0.32); } .matriz-c-10 { background: rgba(11,114,133,0.36); } .matriz-c-11 { background: rgba(11,114,133,0.39); }
+.matriz-c-12 { background: rgba(11,114,133,0.42); } .matriz-c-13 { background: rgba(11,114,133,0.45); } .matriz-c-14 { background: rgba(11,114,133,0.49); } .matriz-c-15 { background: rgba(11,114,133,0.52); }
 
 /* Controles de formulario sueltos (buscador): mismo aspecto en claro y oscuro */
 .pagina input:not([type="checkbox"]), .pagina select {
@@ -691,3 +690,11 @@ html[data-tema="oscuro"] .saltar, html[data-tema="oscuro"] .evento-badge.tarjeta
 .pasos-portada h3 { font-size: 15px; }
 @media (max-width: 700px) { .pasos-portada { grid-template-columns: 1fr; gap: 10px; } }
 .paso-num { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: var(--accion-suave); color: var(--accion); font-size: 12px; font-weight: 800; flex: none; }
+
+/* Avisos cortos: marcador en revisión y datos incompletos. */
+.etiqueta-aviso { align-self: flex-start; display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--aviso-suave); color: var(--texto); border: 1px solid var(--aviso); font-size: 12px; font-weight: 700; }
+.nota-marcador { display: block; }
+.cab-grupo-prox { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 16px; }
+.cab-grupo-prox h2 { font-size: 14px; margin: 0; }
+.titulo-dia { font-size: 15px; margin: 0; }
+.form-acotar input { flex: 1 1 180px; min-width: 0; height: 40px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm); padding: 0 10px; background: var(--fondo-elevado); color: var(--texto); }

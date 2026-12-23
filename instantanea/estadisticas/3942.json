@@ -9,6 +9,7 @@
     "edicion": "1ª División Provincial de Aficionados",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 11,
     "resumen": {
       "partidos": 182,
@@ -24,19 +25,19 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 42
+        "goles": 45
       },
       {
         "orden": 1,
-        "goles": 61
+        "goles": 59
       },
       {
         "orden": 2,
-        "goles": 41
+        "goles": 42
       },
       {
         "orden": 3,
-        "goles": 47
+        "goles": 49
       },
       {
         "orden": 4,
@@ -44,13 +45,13 @@
       },
       {
         "orden": 5,
-        "goles": 57
+        "goles": 59
       },
       {
         "orden": 6,
-        "goles": 14
+        "goles": 8
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:06.745Z"
+  "datosEn": "2026-12-23T09:52:56.610Z"
 }

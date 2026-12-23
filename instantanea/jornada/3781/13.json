@@ -9,6 +9,7 @@
     "edicion": "2ª División Regional de Infantiles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 11,
     "jornada": 13,
     "partidos": [
@@ -18,6 +19,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443971,
         "jornada": 13,
         "fecha": "2026-12-04",
@@ -34,6 +36,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443972,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -50,6 +53,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443973,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -66,6 +70,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443975,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -82,6 +87,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443976,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -98,6 +104,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443977,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -114,6 +121,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443978,
         "jornada": 13,
         "fecha": "2026-12-05",
@@ -130,6 +138,7 @@
         "edicion": "2ª División Regional de Infantiles",
         "federacion": "castilla-leon",
         "temporada": "2026-27",
+        "visibility_state": "verificada_hasta_jornada",
         "partido_id": 7443974,
         "jornada": 13,
         "fecha": "2026-12-06",
@@ -142,5 +151,5 @@
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:02.217Z"
+  "datosEn": "2026-12-23T09:52:54.500Z"
 }

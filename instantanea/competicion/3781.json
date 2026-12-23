@@ -9,6 +9,7 @@
     "edicion": "2ª División Regional de Infantiles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 11,
     "jornada_actual": 15,
     "origen": "Reconstruida — provisional (copia)",
@@ -191,5 +192,5 @@
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:01.747Z"
+  "datosEn": "2026-12-23T09:52:54.311Z"
 }

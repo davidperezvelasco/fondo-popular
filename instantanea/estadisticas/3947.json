@@ -9,6 +9,7 @@
     "edicion": "2ª División Provincial de Juveniles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 12,
     "resumen": {
       "partidos": 182,
@@ -24,15 +25,15 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 58
+        "goles": 65
       },
       {
         "orden": 1,
-        "goles": 69
+        "goles": 65
       },
       {
         "orden": 2,
-        "goles": 53
+        "goles": 59
       },
       {
         "orden": 3,
@@ -40,17 +41,17 @@
       },
       {
         "orden": 4,
-        "goles": 62
+        "goles": 61
       },
       {
         "orden": 5,
-        "goles": 77
+        "goles": 79
       },
       {
         "orden": 6,
-        "goles": 17
+        "goles": 7
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:07.234Z"
+  "datosEn": "2026-12-23T09:52:57.143Z"
 }

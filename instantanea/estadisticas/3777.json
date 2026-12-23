@@ -9,6 +9,7 @@
     "edicion": "1ª División Regional de Juveniles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 15,
     "resumen": {
       "partidos": 240,
@@ -24,33 +25,33 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 65
+        "goles": 70
       },
       {
         "orden": 1,
-        "goles": 73
+        "goles": 74
       },
       {
         "orden": 2,
-        "goles": 69
+        "goles": 72
       },
       {
         "orden": 3,
-        "goles": 82
+        "goles": 78
       },
       {
         "orden": 4,
-        "goles": 73
+        "goles": 75
       },
       {
         "orden": 5,
-        "goles": 115
+        "goles": 116
       },
       {
         "orden": 6,
-        "goles": 24
+        "goles": 16
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:00.604Z"
+  "datosEn": "2026-12-23T09:52:53.950Z"
 }

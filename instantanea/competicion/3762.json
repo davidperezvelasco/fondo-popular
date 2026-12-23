@@ -1,0 +1,207 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 3762,
+    "grupo": "Primera - Palencia",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "jornada_actual": 14,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. Villalobón",
+        "jugados": 14,
+        "ganados": 11,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 40,
+        "goles_contra": 12,
+        "puntos": 34
+      },
+      {
+        "posicion": 2,
+        "equipo": "U.P. Palencia",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 4,
+        "perdidos": 0,
+        "goles_favor": 33,
+        "goles_contra": 12,
+        "puntos": 31
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.F. Venta de Baños",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 29,
+        "goles_contra": 10,
+        "puntos": 31
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. Carrión",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 45,
+        "goles_contra": 19,
+        "puntos": 25
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. Villada",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 2,
+        "goles_favor": 30,
+        "goles_contra": 16,
+        "puntos": 25
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. Velilla",
+        "jugados": 12,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 26,
+        "goles_contra": 20,
+        "puntos": 25
+      },
+      {
+        "posicion": 7,
+        "equipo": "U.D. Barruelo",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 40,
+        "goles_contra": 25,
+        "puntos": 22
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. Cervera",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 33,
+        "goles_contra": 23,
+        "puntos": 21
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. Saldaña",
+        "jugados": 12,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 25,
+        "goles_contra": 18,
+        "puntos": 18
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. Monzón",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 27,
+        "goles_contra": 30,
+        "puntos": 17
+      },
+      {
+        "posicion": 11,
+        "equipo": "A.D. Castilla Dueñas",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 32,
+        "goles_contra": 31,
+        "puntos": 16
+      },
+      {
+        "posicion": 12,
+        "equipo": "Atlético Aguilar",
+        "jugados": 14,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 24,
+        "goles_contra": 38,
+        "puntos": 13
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. Jóvenes Promesas",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 19,
+        "goles_contra": 38,
+        "puntos": 10
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.F. Baltanás",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 22,
+        "goles_contra": 37,
+        "puntos": 8
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D.F. Carejas Paredes",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 20,
+        "goles_contra": 40,
+        "puntos": 8
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. Grijota",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 18,
+        "goles_contra": 40,
+        "puntos": 7
+      },
+      {
+        "posicion": 17,
+        "equipo": "C.D. Guardo Fútbol",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 16,
+        "goles_contra": 70,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T09:52:52.687Z"
+}

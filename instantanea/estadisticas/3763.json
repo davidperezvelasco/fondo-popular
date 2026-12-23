@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3763,
+    "grupo": "Primera - Burgos",
+    "edicion": "1ª División Provincial de Aficionados",
+    "federacion": "castilla-leon",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "resumen": {
+      "partidos": 306,
+      "con_resultado": 112,
+      "goles": 439,
+      "local": 51,
+      "empate": 17,
+      "visitante": 44,
+      "con_cero": 49,
+      "actas": 112,
+      "actas_correctas": 112
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 54
+      },
+      {
+        "orden": 1,
+        "goles": 52
+      },
+      {
+        "orden": 2,
+        "goles": 83
+      },
+      {
+        "orden": 3,
+        "goles": 66
+      },
+      {
+        "orden": 4,
+        "goles": 90
+      },
+      {
+        "orden": 5,
+        "goles": 82
+      },
+      {
+        "orden": 6,
+        "goles": 12
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T09:52:52.931Z"
+}

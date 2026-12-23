@@ -9,44 +9,45 @@
     "edicion": "2ª División Provincial de Cadetes",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 11,
     "resumen": {
       "partidos": 182,
-      "con_resultado": 77,
-      "goles": 482,
-      "local": 35,
-      "empate": 6,
-      "visitante": 36,
-      "con_cero": 22,
-      "actas": 77,
-      "actas_correctas": 77
+      "con_resultado": 83,
+      "goles": 514,
+      "local": 38,
+      "empate": 7,
+      "visitante": 38,
+      "con_cero": 25,
+      "actas": 83,
+      "actas_correctas": 83
     },
     "tramos": [
       {
         "orden": 0,
-        "goles": 55
+        "goles": 62
       },
       {
         "orden": 1,
-        "goles": 78
+        "goles": 79
       },
       {
         "orden": 2,
-        "goles": 101
+        "goles": 112
       },
       {
         "orden": 3,
-        "goles": 90
+        "goles": 97
       },
       {
         "orden": 4,
-        "goles": 101
+        "goles": 109
       },
       {
         "orden": 5,
-        "goles": 57
+        "goles": 55
       }
     ]
   },
-  "datosEn": "2026-12-18T11:28:23.479Z"
+  "datosEn": "2026-12-23T09:52:59.163Z"
 }

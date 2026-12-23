@@ -9,48 +9,49 @@
     "edicion": "1ª División Provincial de Juveniles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
-    "complete_through_matchday": 11,
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 12,
     "resumen": {
       "partidos": 182,
-      "con_resultado": 77,
-      "goles": 371,
-      "local": 36,
+      "con_resultado": 84,
+      "goles": 402,
+      "local": 39,
       "empate": 12,
-      "visitante": 29,
-      "con_cero": 21,
-      "actas": 77,
-      "actas_correctas": 77
+      "visitante": 33,
+      "con_cero": 25,
+      "actas": 84,
+      "actas_correctas": 84
     },
     "tramos": [
       {
         "orden": 0,
-        "goles": 50
+        "goles": 61
       },
       {
         "orden": 1,
-        "goles": 52
+        "goles": 59
       },
       {
         "orden": 2,
-        "goles": 53
+        "goles": 58
       },
       {
         "orden": 3,
-        "goles": 64
+        "goles": 63
       },
       {
         "orden": 4,
-        "goles": 76
+        "goles": 85
       },
       {
         "orden": 5,
-        "goles": 60
+        "goles": 64
       },
       {
         "orden": 6,
-        "goles": 16
+        "goles": 12
       }
     ]
   },
-  "datosEn": "2026-12-18T11:28:22.580Z"
+  "datosEn": "2026-12-23T09:52:56.885Z"
 }

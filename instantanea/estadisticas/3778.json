@@ -9,6 +9,7 @@
     "edicion": "1ª División Regional de Cadetes",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 15,
     "resumen": {
       "partidos": 240,
@@ -24,29 +25,29 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 76
+        "goles": 82
       },
       {
         "orden": 1,
-        "goles": 77
+        "goles": 76
       },
       {
         "orden": 2,
-        "goles": 70
+        "goles": 71
       },
       {
         "orden": 3,
-        "goles": 90
+        "goles": 93
       },
       {
         "orden": 4,
-        "goles": 92
+        "goles": 87
       },
       {
         "orden": 5,
-        "goles": 73
+        "goles": 69
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:00.863Z"
+  "datosEn": "2026-12-23T09:52:54.023Z"
 }

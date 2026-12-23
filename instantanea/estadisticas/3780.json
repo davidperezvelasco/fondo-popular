@@ -9,6 +9,7 @@
     "edicion": "1ª División Regional de Infantiles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
     "complete_through_matchday": 15,
     "resumen": {
       "partidos": 240,
@@ -24,23 +25,23 @@
     "tramos": [
       {
         "orden": 0,
-        "goles": 78
+        "goles": 79
       },
       {
         "orden": 1,
-        "goles": 99
+        "goles": 106
       },
       {
         "orden": 2,
-        "goles": 108
+        "goles": 105
       },
       {
         "orden": 3,
-        "goles": 102
+        "goles": 104
       },
       {
         "orden": 4,
-        "goles": 86
+        "goles": 79
       },
       {
         "orden": 5,
@@ -48,5 +49,5 @@
       }
     ]
   },
-  "datosEn": "2026-12-22T20:45:01.699Z"
+  "datosEn": "2026-12-23T09:52:54.291Z"
 }

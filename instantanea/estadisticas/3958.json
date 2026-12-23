@@ -9,38 +9,39 @@
     "edicion": "2ª División Provincial de Infantiles",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
-    "complete_through_matchday": 3,
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 8,
     "resumen": {
       "partidos": 182,
-      "con_resultado": 75,
-      "goles": 407,
-      "local": 31,
-      "empate": 9,
+      "con_resultado": 83,
+      "goles": 444,
+      "local": 37,
+      "empate": 11,
       "visitante": 35,
-      "con_cero": 17,
-      "actas": 75,
-      "actas_correctas": 75
+      "con_cero": 21,
+      "actas": 83,
+      "actas_correctas": 83
     },
     "tramos": [
       {
         "orden": 0,
-        "goles": 76
+        "goles": 90
       },
       {
         "orden": 1,
-        "goles": 86
+        "goles": 89
       },
       {
         "orden": 2,
-        "goles": 84
+        "goles": 92
       },
       {
         "orden": 3,
-        "goles": 82
+        "goles": 98
       },
       {
         "orden": 4,
-        "goles": 78
+        "goles": 74
       },
       {
         "orden": 5,
@@ -48,5 +49,5 @@
       }
     ]
   },
-  "datosEn": "2026-12-18T11:28:24.032Z"
+  "datosEn": "2026-12-23T09:52:59.564Z"
 }

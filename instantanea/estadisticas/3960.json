@@ -9,40 +9,37 @@
     "edicion": "1ª División Provincial de Alevines",
     "federacion": "castilla-leon",
     "temporada": "2026-27",
-    "complete_through_matchday": 11,
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 12,
     "resumen": {
       "partidos": 182,
-      "con_resultado": 77,
-      "goles": 649,
-      "local": 38,
-      "empate": 6,
-      "visitante": 33,
-      "con_cero": 20,
-      "actas": 77,
-      "actas_correctas": 77
+      "con_resultado": 84,
+      "goles": 703,
+      "local": 41,
+      "empate": 7,
+      "visitante": 36,
+      "con_cero": 21,
+      "actas": 84,
+      "actas_correctas": 84
     },
     "tramos": [
       {
         "orden": 0,
-        "goles": 138
+        "goles": 166
       },
       {
         "orden": 1,
-        "goles": 159
+        "goles": 172
       },
       {
         "orden": 2,
-        "goles": 173
+        "goles": 187
       },
       {
         "orden": 3,
-        "goles": 161
-      },
-      {
-        "orden": 4,
-        "goles": 18
+        "goles": 178
       }
     ]
   },
-  "datosEn": "2026-12-18T11:28:24.270Z"
+  "datosEn": "2026-12-23T09:52:59.684Z"
 }
