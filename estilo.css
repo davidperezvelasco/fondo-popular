@@ -385,7 +385,7 @@ a.resultado-busqueda:hover { background: var(--fondo-sutil); text-decoration: no
 .cabecera-fecha { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
 .cabecera-fecha h3 { font-size: 16px; }
 .aviso { padding: 10px 14px; border-radius: var(--radio-sm); background: var(--aviso-suave); color: var(--aviso); font-size: 13px; border: 1px solid rgba(154,106,0,.2); }
-.aviso-error { background: var(--rojo-suave); color: var(--rojo); border-color: rgba(192,69,59,.25); }
+.aviso-error { background: var(--rojo-suave); color: color-mix(in srgb, var(--rojo) 80%, var(--texto)); border-color: rgba(192,69,59,.25); }
 .aviso-info { background: var(--accion-suave); color: var(--accion); border-color: rgba(11,114,133,.2); }
 .loading { padding: 28px 18px; text-align: center; color: var(--texto-suave); font-size: 14px; }
 details.grupo-prox { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo-elevado); overflow: hidden; }

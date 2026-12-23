@@ -449,19 +449,37 @@ const FRASE_CYL = /\bcastilla( y)? leon\b/g;
 function sinNombreFederacion(texto) {
   return texto.replace(FRASE_CYL, 'castilla').replace(/\b(real )?federacion (de castilla( de futbol|)|extremena de futbol)\b/g, ' ');
 }
+/* Un número sólo casa entero («2» no está en «2026»); una palabra, por su comienzo. */
+function contienePalabra(texto, x) {
+  return /^\d+$/.test(x) ? (' ' + texto + ' ').includes(' ' + x + ' ') : (' ' + texto).includes(' ' + x);
+}
 function consultaDe(q) {
   const limpia = normalizaFiltro(q);
   const soloCyl = new RegExp(FRASE_CYL.source).test(limpia);
   return { soloCyl, tokens: limpia.replace(FRASE_CYL, ' ').split(/\s+/).filter(Boolean) };
 }
+/* «segunda», «2ª» o «2a» piden una división, no cualquier texto con un 2 («2026-27», «Grupo 2»). */
+const ORDINALES = { 1: 'primera', 2: 'segunda', 3: 'tercera', 4: 'cuarta' };
+const ORDINAL = /\b(primera|segunda|tercera|cuarta)\b(?!\s+(fase|vuelta))/;
+function conOrdinales(v) {
+  return normaliza(v).replace(/\b([1-4])\s*\.?\s*ª/g, (_, n) => ORDINALES[n] + ' ').replace(/\b([1-4])a\b/g, (_, n) => ORDINALES[n]);
+}
 function coincideGrupo(g, q) {
-  const { soloCyl, tokens } = consultaDe(q);
+  const consulta = conOrdinales(q);
+  const pedido = (ORDINAL.exec(consulta) || [])[1];
+  if (pedido) {
+    const nivel = nivelDe(g);
+    if (/^(primera|segunda|tercera|cuarta)(-|$)/.test(nivel) ? !nivel.startsWith(pedido)
+      : !new RegExp('\\b' + pedido + '\\b').test(conOrdinales([g.edicion, g.grupo].join(' ')))) return false;
+  }
+  const { soloCyl, tokens } = consultaDe(pedido ? consulta.replace(ORDINAL, ' ') : consulta);
   if (soloCyl && g.federacion !== 'castilla-leon') return false;
-  const base = normalizaFiltro([g.edicion, g.grupo, nombreGrupo(g.grupo, g), g.temporada, textoCategoria(categoriaDe(g)), categoriaDe(g),
+  const temporada = /\b\d{4}\b|\b\d\d \d\d\b/.test(tokens.join(' ')) ? ' ' + normalizaFiltro(g.temporada) : '';
+  const base = normalizaFiltro([g.edicion, g.grupo, nombreGrupo(g.grupo, g), textoCategoria(categoriaDe(g)), categoriaDe(g),
     ambitoDe(g), divisionDe(g), etiquetaDivision(nivelDe(g)), ETIQUETAS_MODALIDAD[modalidadDe(g)], ETIQUETAS_GENERO[generoDe(g)],
     provinciasDe(g).join(' '), g.federacion === 'castilla-leon' ? 'castilla' : g.federacion].filter(Boolean).join(' '));
-  const texto = base + ' ' + base.replace(/\btercera division\b/g, 'tercera federacion').replace(/\btercera federacion\b/g, 'tercera division');
-  return tokens.every((x) => texto.includes(x));
+  const texto = base + ' ' + (/\b3 federacion\b/.test(base) ? '3 division' : /\b3 division\b/.test(base) ? '3 federacion' : '') + temporada;
+  return tokens.every((x) => contienePalabra(texto, x));
 }
 function filtraResultadosBusqueda(filas, tipo, filtro) {
   const tipoVal = TIPOS_BUSQUEDA.includes(tipo) ? tipo : '';
@@ -475,7 +493,7 @@ function filtraResultadosBusqueda(filas, tipo, filtro) {
     if (soloCyl && !esCyl) return false;
     if (!tokens.length) return true;
     const texto = sinNombreFederacion(completo) + (r.federacion === 'castilla-leon' ? ' castilla' : ' ' + (r.federacion || ''));
-    return tokens.every((x) => texto.includes(x));
+    return tokens.every((x) => (/^\d+$/.test(x) ? contienePalabra(texto, x) : texto.includes(x)));
   });
 }
 
@@ -654,6 +672,12 @@ function escudo(nombre, clase = '', info = null) {
     conLetras();
   }
   return caja;
+}
+/* Más victorias, empates o derrotas en la racha que en toda la tabla: algún marcador está mal, y no se enseña. */
+function formaCuadra(lista, fila) {
+  const cuenta = (r) => (lista || []).filter((x) => x.r === r).length;
+  return [['V', fila.ganados], ['E', fila.empatados], ['D', fila.perdidos]]
+    .every(([r, n]) => n === null || n === undefined || cuenta(r) <= Number(n));
 }
 function chipForma(item) {
   const res = typeof item === 'string' ? item : item.r;
@@ -1727,7 +1751,11 @@ async function vistaCompeticion(cont, token, ruta) {
   const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp;
   const ultimoRes = (jornadaDatos && jornadaDatos.partidos || []).filter((p) => p.goles_local !== null && p.goles_local !== undefined).slice(-1)[0];
   const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
-    || (jornadaSiguiente && (jornadaSiguiente.partidos || []).find(esFuturoComp)) || null;
+    || (jornadaSiguiente && (jornadaSiguiente.partidos || []).find(esFuturoComp))
+    || ((datosPron && datosPron.partidos) || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
+    /* Sin partido publicado todavía: el primer cruce del calendario que falta por jugar. */
+    || crucesPorJugar((preds.cruces || []).filter((c) => Number(c.grupo_id) === id && fechaIsoCorta(c.fecha)), [], hoyComp)
+      .sort((a, b) => fechaIsoCorta(a.fecha).localeCompare(fechaIsoCorta(b.fecha)))[0] || null;
   const resumen = h('div', { class: 'resumen-cards' },
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
@@ -1797,7 +1825,8 @@ async function vistaCompeticion(cont, token, ruta) {
             h('td', null, [f.ganados ?? '—', f.empatados ?? '—', f.perdidos ?? '—'].join('-')),
             h('td', null, golesTexto(f.goles_favor, f.goles_contra, f.ganados, f.perdidos)),
             h('td', null, diferenciaTexto(f.goles_favor, f.goles_contra, f.ganados, f.perdidos)),
-            h('td', { class: 'eq' }, h('span', { class: 'forma' }, (formas.get(normaliza(f.equipo)) || []).map(chipForma))),
+            h('td', { class: 'eq' }, formaCuadra(formas.get(normaliza(f.equipo)), f) ? h('span', { class: 'forma' }, (formas.get(normaliza(f.equipo)) || []).map(chipForma))
+              : h('span', { class: 'muted', title: 'Los marcadores guardados no cuadran con la clasificación oficial: están en revisión' }, 'En revisión')),
             puntos);
         })))));
 
@@ -3153,5 +3182,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, TEXTO_RESOLUCION };
+  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, TEXTO_RESOLUCION };
 }
