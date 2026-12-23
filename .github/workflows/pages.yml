@@ -36,19 +36,21 @@ jobs:
               raise SystemExit("Configura el origen HTTPS aprobado (vars.API_ORIGIN)")
           out = Path("_site")
           out.mkdir()
-          for f in ("index.html", "estilo.css", "front.js"):
+          htmls = ("index.html", "castilla-y-leon/index.html", "extremadura/index.html", "404.html")
+          for f in (*htmls, "estilo.css", "front.js"):
               p = Path(f)
               if p.is_symlink() or not p.is_file():
                   raise SystemExit(f)
               data = p.read_text(encoding="utf-8")
-              if f == "index.html":
+              if f in htmls:
                   data = data.replace("__VERSION__", os.environ.get("VERSION", "0"))
-                  assert data.count("https://api.example.invalid") >= 1
+                  assert f == "404.html" or data.count("https://api.example.invalid") >= 1
                   assert "127.0.0.1" not in data
                   data = data.replace("https://api.example.invalid", api)
                   assert "https://api.example.invalid" not in data
               if f == "front.js":
                   assert "innerHTML" not in data
+              (out / f).parent.mkdir(exist_ok=True)
               (out / f).write_text(data, encoding="utf-8")
           (out / "config.json").write_text(
               json.dumps({"api": api + "/api/v1", "instantanea": "./instantanea"}),

@@ -31,6 +31,8 @@ jobs:
             echo "FALLA: $1"; fallos="$fallos- $1"$'\n'
           }
           mira "GitHub Pages" "$ORIGEN/fondo-popular/" "Fondo Popular"
+          mira "Portal de Castilla y León" "$ORIGEN/fondo-popular/castilla-y-leon/" "Fútbol de Castilla y León"
+          mira "Portal de Extremadura" "$ORIGEN/fondo-popular/extremadura/" "Fútbol de Extremadura"
           mira "Web del servidor" "$API/" "Fondo Popular"
           mira "Catálogo de competiciones" "$API/api/v1/publico/catalogo" '"temporadas"'
           mira "Buscador" "$API/api/buscar?q=zamora&limite=5" '"resultados"'

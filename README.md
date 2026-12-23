@@ -4,9 +4,16 @@ Web pública de Fondo Popular: resultados, clasificaciones, jornadas, actas, equ
 pronósticos de Castilla y León y Extremadura. Sin framework, sin cookies, sin fotos de personas y sin
 telemetría. Todo texto entra por `textContent`.
 
+## Portales por federación
+
+Una sola aplicación y tres puertas: la portada general (`/`), `/castilla-y-leon/` y `/extremadura/`.
+Cada portal fija la federación en `<html data-federacion>` y filtra portada, buscador, competiciones,
+próximos, calendario y guardados. Los HTML, el 404 y el sitemap los escribe `genera-html.mjs`:
+no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica que están al día).
+
 ## Pantallas
 
-- Inicio (`#/`): portada, cobertura, próximos partidos, últimos resultados, competiciones y accesos.
+- Inicio (`#/`): elección de portal en la raíz; en cada portal, buscador, accesos por división y favoritos.
 - Competiciones (`#/competiciones`): filtros por federación, temporada, categoría, provincia y texto.
 - Competición (`#/competicion/{id}`): clasificación con forma, último y próximo partido, jornada,
   estadísticas, clasificación final estimada y enlace a actas.
@@ -23,7 +30,8 @@ el servidor; el front solo lee `config.json`.
 ## Despliegue
 
 1. Repositorio limpio y público: <https://github.com/davidperezvelasco/fondo-popular>.
-2. Copiar a su raíz `index.html`, `estilo.css`, `front.js` y `.github/workflows/pages.yml`.
+2. Copiar a su raíz los HTML (`index.html`, `404.html`, `castilla-y-leon/`, `extremadura/`), `sitemap.xml`,
+   `genera-html.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
 3. Variable `vars.API_ORIGIN=https://servidor.tail4263a0.ts.net`.
 4. Workflow manual `Fondo Popular` (rama `main`) que construye `_site` y despliega en Pages.
    El workflow sustituye `__VERSION__` por el id de la ejecución para evitar caché vieja de CSS/JS.

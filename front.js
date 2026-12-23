@@ -9,6 +9,65 @@ const FED = {
   'castilla-leon': 'Castilla y León',
   'extremadura': 'Extremadura',
 };
+/* Un portal por federación: mismo programa, una carpeta cada uno (ver genera-html.mjs). Dentro de un portal todo
+ * (buscador, competiciones, calendario, guardados) queda en su federación; la dirección general sirve las dos. */
+const CANTERA = [
+  ['Juvenil', { cat: 'juvenil' }], ['Cadete', { cat: 'cadete' }], ['Infantil', { cat: 'infantil' }],
+  ['Alevín', { cat: 'alevin' }], ['Benjamín', { cat: 'benjamin' }], ['Prebenjamín', { cat: 'prebenjamin' }],
+];
+const PORTALES = {
+  'castilla-leon': {
+    codigo: 'castilla-leon', slug: 'castilla-y-leon', nombre: 'Castilla y León',
+    entrada: 'Resultados, clasificaciones, actas y calendario de las nueve provincias, de prebenjamín a aficionados.',
+    divisiones: {},
+    bloques: [
+      ['Por provincia', ['Ávila', 'Burgos', 'León', 'Palencia', 'Salamanca', 'Segovia', 'Soria', 'Valladolid', 'Zamora'].map((p) => [p, { prov: p }])],
+      ['Aficionados', [
+        ['Tercera Federación', { cat: 'aficionados', div: 'tercera-federacion' }],
+        ['Primera Regional', { cat: 'aficionados', div: 'primera-regional' }],
+        ['Primera Provincial', { cat: 'aficionados', div: 'primera-provincial' }],
+        ['Segunda Provincial', { cat: 'aficionados', div: 'segunda-provincial' }],
+        ['Tercera Provincial', { cat: 'aficionados', div: 'tercera-provincial' }],
+      ]],
+      ['Fútbol base', [['Liga Nacional Juvenil', { div: 'liga-nacional' }], ...CANTERA]],
+      ['Femenino y sala', [['Fútbol femenino', { genero: 'femenina' }], ['Fútbol sala', { mod: 'sala' }]]],
+    ],
+  },
+  extremadura: {
+    codigo: 'extremadura', slug: 'extremadura', nombre: 'Extremadura',
+    entrada: 'Resultados, clasificaciones, actas y calendario de Primera y Segunda Extremeña, fútbol base, femenino y sala.',
+    /* La federación extremeña no llama «regional» a sus divisiones. */
+    divisiones: { 'primera-regional': 'Primera Extremeña', 'segunda-regional': 'Segunda Extremeña' },
+    bloques: [
+      ['Aficionados', [
+        ['Tercera Federación', { cat: 'aficionados', div: 'tercera-federacion' }],
+        ['Primera Extremeña', { cat: 'aficionados', div: 'primera-regional' }],
+        ['Segunda Extremeña', { cat: 'aficionados', div: 'segunda-regional' }],
+      ]],
+      ['Fútbol base', [['División de Honor', { div: 'division-honor' }], ...CANTERA]],
+      ['Femenino, sala y copas', [['Fútbol femenino', { genero: 'femenina' }], ['Fútbol sala', { mod: 'sala' }], ['Copas', { ambito: 'copa' }]]],
+    ],
+  },
+};
+const CON_PAGINA = typeof document !== 'undefined' && Boolean(document.documentElement);
+const PORTAL = (CON_PAGINA && PORTALES[(document.documentElement.dataset || {}).federacion]) || null;
+/* Raíz de la web (la carpeta de front.js): vale igual en Pages (/fondo-popular/) y en el servidor (/). */
+const BASE_APP = CON_PAGINA && document.currentScript && document.currentScript.src
+  ? new URL('.', document.currentScript.src).href : './';
+function enBase(ruta) { return BASE_APP + String(ruta).replace(/^\.\//, ''); }
+function urlPortal(codigo, ruta = '/') {
+  const p = PORTALES[codigo];
+  return BASE_APP + (p ? p.slug + '/' : '') + (ruta && ruta !== '/' ? '#' + ruta : '');
+}
+/* En qué portal se abre una dirección general: sólo si pide una federación concreta. */
+function rutaConPortal(ruta) {
+  if (!['competiciones', 'proximos', 'calendario', 'buscar'].includes(ruta.tipo)) return null;
+  const fed = ruta.params.get('fed');
+  if (!PORTALES[fed]) return null;
+  const params = new URLSearchParams(ruta.params);
+  params.delete('fed');
+  return { fed, ruta: '/' + ruta.tipo + qs(Object.fromEntries(params)) };
+}
 const CATEGORIAS = {
   aficionados: 'Aficionados',
   juvenil: 'Juvenil',
@@ -184,6 +243,7 @@ function limpiaSubtitulo(texto) {
 }
 function etiquetaDivision(v) {
   if (SIN_DATO.includes(v ?? '')) return '';
+  if (PORTAL && PORTAL.divisiones[v]) return PORTAL.divisiones[v];
   const m = /^(primera|segunda|tercera|cuarta)-(provincial|regional)$/.exec(v);
   if (m) return m[1][0].toUpperCase() + m[1].slice(1) + ' ' + ETIQUETAS_AMBITO[m[2]];
   return ETIQUETAS_DIVISION[v] || v[0].toUpperCase() + v.slice(1);
@@ -481,6 +541,18 @@ function coincideGrupo(g, q) {
   const texto = base + ' ' + (/\b3 federacion\b/.test(base) ? '3 division' : /\b3 division\b/.test(base) ? '3 federacion' : '') + temporada;
   return tokens.every((x) => contienePalabra(texto, x));
 }
+/* Cuántos grupos hay detrás de un acceso directo; con cero no se ofrece. */
+function cuentaAtajo(grupos, f) {
+  return (grupos || []).filter((g) => (!f.cat || categoriaDe(g) === f.cat) && (!f.div || nivelCoincide(nivelDe(g), f.div))
+    && (!f.genero || generoDe(g) === f.genero) && (!f.mod || modalidadDe(g) === f.mod)
+    && (!f.ambito || ambitoDe(g) === f.ambito) && (!f.prov || provinciasDe(g).includes(f.prov))).length;
+}
+function catalogoDe(cat, codigo) {
+  if (!cat || !codigo) return cat;
+  const grupos = (cat.grupos || []).filter((g) => g.federacion === codigo);
+  const con = new Set(grupos.map((g) => g.temporada));
+  return { ...cat, grupos, temporadas: (cat.temporadas || []).filter((t) => con.has(t)) };
+}
 function filtraResultadosBusqueda(filas, tipo, filtro) {
   const tipoVal = TIPOS_BUSQUEDA.includes(tipo) ? tipo : '';
   const { soloCyl, tokens } = consultaDe(filtro || '');
@@ -518,6 +590,7 @@ function fechaHora(iso) {
   return d.toLocaleString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
 }
 /* La temporada en curso empieza en julio. */
+function temporadaActual() { return temporadaDe(diaMadrid()); }
 function temporadaDe(diaIso) {
   const m = /^(\d{4})-(\d\d)/.exec(String(diaIso || ''));
   if (!m) return '';
@@ -653,6 +726,11 @@ function vacia(el) { while (el.firstChild) el.removeChild(el.firstChild); }
 function enlace(ruta, attrs, ...hijos) {
   return h('a', { href: '#' + ruta, ...(attrs || {}) }, ...hijos);
 }
+/* Desde la dirección general, lo que es de una federación se abre en su portal. */
+function enlaceEn(fed, ruta, attrs, ...hijos) {
+  const fuera = PORTALES[fed] && (!PORTAL || PORTAL.codigo !== fed);
+  return enlace(ruta, fuera ? { ...(attrs || {}), href: urlPortal(fed, ruta) } : attrs, ...hijos);
+}
 function escudo(nombre, clase = '', info = null) {
   const caja = h('span', { class: 'escudo ' + clase, 'aria-hidden': 'true' });
   const conLetras = () => {
@@ -691,6 +769,7 @@ function aviso(texto, tipo = '') {
 }
 function ponTitulo(titulo, descripcion) {
   if (typeof document === 'undefined' || !titulo) return;
+  if (PORTAL) titulo = titulo.replace(/Fondo Popular$/, 'Fondo Popular ' + PORTAL.nombre);
   document.title = titulo;
   const meta = (selector, texto) => {
     const el = document.querySelector(selector);
@@ -746,7 +825,7 @@ function cajaError(e, prefijo = '') {
 async function fechaDeCopia() {
   if (!CONFIG || !CONFIG.instantanea) return '';
   try {
-    const r = await fetch(String(CONFIG.instantanea).replace(/\/+$/, '') + '/manifiesto.json', { credentials: 'omit' });
+    const r = await fetch(enBase(CONFIG.instantanea).replace(/\/+$/, '') + '/manifiesto.json', { credentials: 'omit' });
     return r.ok ? fechaHora((await r.json()).datosEn) : '';
   } catch { return ''; }
 }
@@ -769,7 +848,7 @@ function marcaRed(e) {
 async function obtenerConfig() {
   if (CONFIG) return CONFIG;
   if (!promesaConfig) {
-    promesaConfig = fetch('./config.json', { credentials: 'omit' })
+    promesaConfig = fetch(enBase('config.json'), { credentials: 'omit' })
       .catch((e) => { throw marcaRed(e); })
       .then((r) => { if (!r.ok) throw marcaRed(new Error('config')); return r.json(); })
       .then((c) => {
@@ -803,7 +882,7 @@ async function fetchConLimite(url, opciones) {
 /* La misma página servida por el propio servidor: ahí no hay salto entre redes que bloquear. */
 function enlaceDirecto() {
   if (!ORIGIN || enDirecto()) return null;
-  return h('a', { class: 'boton-secundario aviso-boton', href: ORIGIN + '/' + location.hash }, 'Abrir la versión en directo');
+  return h('a', { class: 'boton-secundario aviso-boton', href: ORIGIN + '/' + (PORTAL ? PORTAL.slug + '/' : '') + location.hash }, 'Abrir la versión en directo');
 }
 async function pide(url, signal = undefined) {
   let r;
@@ -849,7 +928,7 @@ async function leeInstantanea(recurso) {
   const rel = recursoInstantanea(recurso);
   if (!rel || !CONFIG || !CONFIG.instantanea) return null;
   try {
-    const base = String(CONFIG.instantanea).replace(/\/+$/, '');
+    const base = enBase(CONFIG.instantanea).replace(/\/+$/, '');
     const r = await fetch(base + '/' + rel, { credentials: 'omit' });
     if (!r.ok) return null;
     const objeto = await r.json();
@@ -886,11 +965,19 @@ async function apiRaiz(ruta, ttl = TTL_DEFECTO, signal = undefined) {
   memoria.set(clave, { t: ahora, v });
   return v;
 }
-async function cargaCatalogo() {
+async function cargaCatalogoEntero() {
   const cat = await apiGet('/publico/catalogo', 300_000);
   if (cat && cat.generado_en) DATOS_EN = cat.generado_en;
-  if (cat) indexaFases(cat.grupos);
+  if (cat && FASES.de !== cat) { indexaFases(cat.grupos); FASES.de = cat; }
   return cat;
+}
+/* Dentro de un portal sólo existe su federación: así ningún filtro puede ampliar el territorio sin querer. */
+let catalogoPortal = null;
+async function cargaCatalogo() {
+  const cat = await cargaCatalogoEntero();
+  if (!PORTAL) return cat;
+  if (!catalogoPortal || catalogoPortal.de !== cat) catalogoPortal = { de: cat, v: catalogoDe(cat, PORTAL.codigo) };
+  return catalogoPortal.v;
 }
 async function cargaDestacados() {
   return apiGet('/publico/destacados', 120_000);
@@ -984,6 +1071,27 @@ function toggleGuardado(tipo, item) {
   guardaGuardados(g);
   return i < 0;
 }
+/* Los equipos guardados antes no llevaban federación: se averigua por su grupo y se apunta. */
+async function guardadosConFederacion() {
+  const g = leeGuardados();
+  const faltan = [...g.equipos, ...g.competiciones].filter((x) => !PORTALES[x.federacion]);
+  if (faltan.length) {
+    const cat = await cargaCatalogoEntero().catch(() => null);
+    const porGrupo = new Map(((cat && cat.grupos) || []).map((x) => [Number(x.grupo_id), x]));
+    let cambios = 0;
+    for (const x of faltan) {
+      const grupo = porGrupo.get(Number(x.grupo_id));
+      if (grupo) { x.federacion = grupo.federacion; x.temporada = x.temporada || grupo.temporada; cambios += 1; }
+    }
+    if (cambios) guardaGuardados(g);
+  }
+  return g;
+}
+/* Lo guardado que toca en este portal; lo que no se sabe de quién es se enseña antes que esconderlo. */
+function guardadosDe(g, codigo) {
+  const toca = (x) => !codigo || !PORTALES[x.federacion] || x.federacion === codigo;
+  return { equipos: g.equipos.filter(toca), competiciones: g.competiciones.filter(toca) };
+}
 function estaGuardado(tipo, id) {
   const g = leeGuardados();
   const clave = String(id);
@@ -997,7 +1105,7 @@ function marca() {
     h('span', { class: 'marca-icono', 'aria-hidden': 'true' }, 'FP'),
     h('span', { class: 'marca-texto' },
       h('span', { class: 'marca-nombre' }, 'Fondo Popular'),
-      h('span', { class: 'marca-lema' }, 'fútbol federado, temporada a temporada')));
+      h('span', { class: 'marca-lema' + (PORTAL ? ' marca-portal' : '') }, PORTAL ? PORTAL.nombre : 'fútbol federado, temporada a temporada')));
 }
 function aplicaTema() {
   let tema = 'claro';
@@ -1017,12 +1125,12 @@ function crearCabecera(activo, qInicial = '') {
     ['/proximos', 'proximos', 'Próximos'],
     ['/calendario', 'calendario', 'Calendario'],
     ['/guardados', 'guardados', 'Guardados'],
-  ];
+  ].filter(([, clave]) => PORTAL || ['inicio', 'guardados'].includes(clave));
   const nav = h('nav', { class: 'nav-principal', 'aria-label': 'Principal' },
     enlaces.map(([ruta, clave, texto]) => enlace(ruta, { class: activo === clave ? 'activo' : '' }, texto)));
   const input = h('input', {
-    type: 'search', class: 'buscador-input', placeholder: 'Buscar competición, grupo, equipo o jugador…',
-    'aria-label': 'Buscar en la plataforma', value: qInicial, name: 'q',
+    type: 'search', class: 'buscador-input', placeholder: 'Equipo, club, jugador o competición…',
+    'aria-label': 'Buscar' + (PORTAL ? ' en ' + PORTAL.nombre : ''), value: qInicial, name: 'q',
   });
   const form = h('form', {
     class: 'buscador', role: 'search',
@@ -1036,23 +1144,23 @@ function crearCabecera(activo, qInicial = '') {
     type: 'button', class: 'boton-tema', 'aria-label': 'Cambiar tema claro u oscuro', title: 'Cambiar tema',
     onclick: cambiaTema,
   }, '◐');
+  /* En la portada del portal el buscador ya está en grande; en la general se elige primero la federación. */
+  const conBuscador = activo !== 'buscar' && activo !== 'inicio' && PORTAL;
   return h('header', { class: 'cabecera' },
-    h('div', { class: 'cabecera-fila' }, marca(), nav, activo === 'buscar' ? null : form, botonTema),
-    crearSubnav(activo));
+    h('div', { class: 'cabecera-fila' }, marca(), nav, conBuscador ? form : null, crearCambioPortal(activo), botonTema));
 }
-function crearSubnav(activo) {
-  const items = [
-    ['/competiciones' + qs({ fed: 'castilla-leon' }), '', 'Castilla y León'],
-    ['/competiciones' + qs({ fed: 'extremadura' }), '', 'Extremadura'],
-  ];
-  return h('nav', { class: 'nav-secundaria', 'aria-label': 'Secciones' },
-    items.map(([ruta, clave, texto]) => enlace(ruta, { class: activo === clave ? 'activo' : '' }, texto)));
+function crearCambioPortal(activo) {
+  if (!PORTAL && activo === 'inicio') return null;
+  return Object.values(PORTALES).filter((p) => p !== PORTAL).map((p) => h('a', {
+    href: urlPortal(p.codigo), class: 'boton-entrar', 'aria-label': 'Ir al portal de ' + p.nombre,
+  }, p.nombre + ' ›'));
 }
 function crearPie() {
   return h('footer', { class: 'pie' },
     h('div', { class: 'pie-interno' },
       h('span', { class: 'pie-marca' }, 'Fondo Popular'),
       h('span', null, 'Resultados y actas publicados por las federaciones. Web no oficial.'),
+      PORTAL ? h('a', { href: urlPortal('') }, 'Todas las federaciones') : null,
       h('span', { class: 'pie-frescura' })));
 }
 function migas(...items) {
@@ -1179,14 +1287,14 @@ function resumenEquipo(partidos, hoy) {
   return { ultimo: orden.filter(tieneRes).pop() || null, proximo: orden.find((p) => !tieneRes(p) && fecha(p) >= hoy) || null };
 }
 /* Tarjeta de favorito. Si no se puede leer, se dice: un favorito nunca desaparece en silencio. */
-function tarjetaFavorito({ ruta, nombre, detalle, icono, lineas, error }) {
+function tarjetaFavorito({ ruta, nombre, detalle, icono, lineas, error, fed }) {
   return h('article', { class: 'tarjeta tarjeta-seguimiento' },
     h('div', { class: 'seguimiento-cabecera' }, icono,
-      h('div', { class: 'seguimiento-titulo' }, enlace(ruta, { class: 'seguimiento-nombre' }, nombre),
+      h('div', { class: 'seguimiento-titulo' }, enlaceEn(fed, ruta, { class: 'seguimiento-nombre' }, nombre),
         detalle ? h('span', { class: 'sub' }, detalle) : null)),
     error ? h('p', { class: 'sub' }, 'No se ha podido cargar ahora.') : (lineas || []).filter(Boolean).map((l) => h('div', { class: 'seguimiento-linea' },
       h('span', { class: 'etiqueta' }, l.titulo),
-      l.ruta ? enlace(l.ruta, { class: 'seguimiento-valor' }, l.valor) : h('span', { class: 'seguimiento-valor' }, l.valor),
+      l.ruta ? enlaceEn(fed, l.ruta, { class: 'seguimiento-valor' }, l.valor) : h('span', { class: 'seguimiento-valor' }, l.valor),
       l.nota ? h('span', { class: 'sub' }, l.nota) : null)));
 }
 async function tarjetaEquipoGuardado(g) {
@@ -1194,7 +1302,8 @@ async function tarjetaEquipoGuardado(g) {
   let ficha;
   try { ficha = await apiGet('/ficha/equipo/' + g.equipo_id, 120_000); } catch { ficha = null; }
   const e = ficha && ficha.equipo;
-  if (!e) return tarjetaFavorito({ ruta, nombre: g.equipo || 'Equipo', detalle: nombreBonito(g.edicion || ''), icono: escudo(g.equipo || '', 'escudo-grande'), error: true });
+  const fed = (e && e.federacion) || g.federacion;
+  if (!e) return tarjetaFavorito({ fed, ruta, nombre: g.equipo || 'Equipo', detalle: nombreBonito(g.edicion || ''), icono: escudo(g.equipo || '', 'escudo-grande'), error: true });
   let fila = null;
   if (e.grupo_id) {
     const [comp, aux] = await Promise.all([apiGet('/publico/competicion/' + e.grupo_id, 120_000).catch(() => null), cargaEquipos(e.grupo_id)]);
@@ -1204,7 +1313,7 @@ async function tarjetaEquipoGuardado(g) {
   const dia = (p) => fechaCorta(fechaIsoCorta(p.fecha_prevista || p.fecha));
   const lugar = (p) => (p.condicion === 'casa' ? 'En casa' : 'Fuera');
   return tarjetaFavorito({
-    ruta, nombre: e.nombre_en_fuente || g.equipo || 'Equipo',
+    fed, ruta, nombre: e.nombre_en_fuente || g.equipo || 'Equipo',
     detalle: [sinRepetidos(nombreBonito(e.edicion), nombreGrupo(e.grupo, e)), e.temporada].filter(Boolean).join(' · '),
     icono: escudo(e.nombre_en_fuente || g.equipo || '', 'escudo-grande', ficha.escudo),
     lineas: [
@@ -1225,64 +1334,116 @@ async function tarjetaCompeticionGuardada(g) {
   const nombre = nombreBonito((comp && comp.edicion) || g.edicion || 'Competición');
   const detalle = [nombreGrupo((comp && comp.grupo) || g.grupo || '', comp || g), (comp && comp.temporada) || g.temporada].filter(Boolean).join(' · ');
   const icono = escudo(nombre, 'escudo-grande');
-  if (!comp) return tarjetaFavorito({ ruta, nombre, detalle, icono, error: true });
+  const fed = (comp && comp.federacion) || g.federacion;
+  if (!comp) return tarjetaFavorito({ fed, ruta, nombre, detalle, icono, error: true });
   const primero = Array.isArray(comp.tabla) && comp.tabla[0];
-  return tarjetaFavorito({ ruta, nombre, detalle, icono, lineas: [
+  return tarjetaFavorito({ fed, ruta, nombre, detalle, icono, lineas: [
     primero ? { titulo: 'Primer puesto', valor: primero.equipo, nota: plural(Number(primero.puntos), 'punto', 'puntos') } : null,
     comp.jornada_actual ? { titulo: 'Jornada', valor: 'Jornada ' + comp.jornada_actual, ruta: ruta + qs({ tab: 'jornada', jornada: comp.jornada_actual }) } : null,
   ] });
 }
 function accesosFederaciones() {
-  return h('section', { class: 'fed-accesos', 'aria-label': 'Federaciones' },
-    Object.entries(FED).map(([codigo, nombre]) =>
-      enlace('/competiciones' + qs({ fed: codigo }), { class: 'tarjeta fed-acceso' },
-        escudoFederacion(codigo, nombre),
-        h('span', { class: 'fed-acceso-texto' }, h('strong', null, nombre), h('span', { class: 'sub' }, 'Competiciones, resultados y clasificaciones')),
+  return h('section', { class: 'fed-accesos', 'aria-label': 'Elige tu federación' },
+    Object.values(PORTALES).map((p) =>
+      h('a', { href: urlPortal(p.codigo), class: 'tarjeta fed-acceso', 'data-portal': p.codigo },
+        h('span', { class: 'fed-acceso-texto' }, h('strong', null, p.nombre), h('span', { class: 'sub' }, p.entrada)),
         h('span', { class: 'enlace-ver' }, 'Entrar ›'))));
 }
-/* Portada: con favoritos enseña sólo lo del usuario; sin ellos, una presentación. Nunca partidos sueltos de otros. */
+/* Favoritos de la portada: sólo lo guardado por el usuario. Nunca partidos sueltos de otros. */
 const MAX_FAVORITOS_PORTADA = 8;
+async function seccionFavoritos() {
+  const { equipos, competiciones } = guardadosDe(await guardadosConFederacion(), PORTAL && PORTAL.codigo);
+  if (!equipos.length && !competiciones.length) return null;
+  const [tarEquipos, tarComps] = await Promise.all([
+    Promise.all(equipos.slice(0, MAX_FAVORITOS_PORTADA).map(tarjetaEquipoGuardado)),
+    Promise.all(competiciones.slice(0, MAX_FAVORITOS_PORTADA).map(tarjetaCompeticionGuardada)),
+  ]);
+  const seccion = (titulo, tarjetas, total) => (tarjetas.length ? h('div', { class: 'u-mt-12' },
+    h('div', { class: 'fila-titulo' }, h('h3', null, titulo),
+      total > tarjetas.length ? enlace('/guardados', { class: 'enlace-ver' }, 'Ver los ' + total) : null),
+    h('div', { class: 'rejilla-tarjetas u-mt-12' }, tarjetas)) : null);
+  return h('section', { 'aria-labelledby': 'tit-favoritos' },
+    h('div', { class: 'fila-titulo' }, h('h2', { id: 'tit-favoritos' }, 'Tus favoritos'), enlace('/guardados', { class: 'boton-secundario' }, 'Gestionar')),
+    seccion('Equipos', tarEquipos, equipos.length),
+    seccion('Competiciones', tarComps, competiciones.length));
+}
+function hayGuardadosAqui() {
+  const { equipos, competiciones } = guardadosDe(leeGuardados(), PORTAL && PORTAL.codigo);
+  return equipos.length + competiciones.length > 0;
+}
 async function vistaInicio(cont, token) {
+  return PORTAL ? vistaInicioPortal(cont, token) : vistaInicioGeneral(cont, token);
+}
+/* Dirección general: elegir federación. Se pinta sin esperar al servidor. */
+async function vistaInicioGeneral(cont, token) {
   ponTitulo('Fondo Popular — Fútbol federado de Castilla y León y Extremadura');
-  /* El catálogo da la fecha de los datos del pie y descubre pronto si hay conexión con el servidor. */
-  const catalogo = cargaCatalogo().catch(() => null);
-  const { equipos, competiciones } = leeGuardados();
-  if (equipos.length || competiciones.length) {
-    cont.appendChild(cargando('Cargando tus favoritos…'));
-    const [tarEquipos, tarComps] = await Promise.all([
-      Promise.all(equipos.slice(0, MAX_FAVORITOS_PORTADA).map(tarjetaEquipoGuardado)),
-      Promise.all(competiciones.slice(0, MAX_FAVORITOS_PORTADA).map(tarjetaCompeticionGuardada)),
-      catalogo,
-    ]);
+  const catalogo = cargaCatalogoEntero().catch(() => null);
+  const hueco = h('div', null, hayGuardadosAqui() ? cargando('Cargando tus favoritos…')
+    : h('p', { class: 'sub' }, 'Guarda tus equipos y competiciones y los verás aquí al volver. No hace falta cuenta.'));
+  cont.appendChild(h('div', { class: 'pila portada-general' },
+    h('div', null, h('h1', null, 'El fútbol federado, cerca de ti'),
+      h('p', { class: 'hero-desc u-mt-4' }, 'Elige tu federación para ver resultados, clasificaciones, calendario y actas.')),
+    accesosFederaciones(), hueco));
+  if (hayGuardadosAqui()) {
+    const favoritos = await seccionFavoritos();
     if (token !== tokenRender) return;
-    vacia(cont);
-    const seccion = (titulo, tarjetas, total) => (tarjetas.length ? h('section', null,
-      h('div', { class: 'fila-titulo' }, h('h2', null, titulo),
-        total > tarjetas.length ? enlace('/guardados', { class: 'enlace-ver' }, 'Ver los ' + total) : null),
-      h('div', { class: 'rejilla-tarjetas u-mt-12' }, tarjetas)) : null);
-    cont.appendChild(h('div', { class: 'pila' },
-      h('div', { class: 'fila-titulo' }, h('h1', null, 'Tus favoritos'), enlace('/guardados', { class: 'boton-secundario' }, 'Gestionar')),
-      seccion('Equipos', tarEquipos, equipos.length),
-      seccion('Competiciones', tarComps, competiciones.length)));
-    return;
+    hueco.replaceChildren(...(favoritos ? [favoritos] : []));
   }
   await catalogo;
-  if (token !== tokenRender) return;
-  const paso = (titulo, texto) => h('li', { class: 'tarjeta tarjeta-pad' }, h('h3', null, titulo), h('p', { class: 'sub u-mt-4' }, texto));
+}
+/* Portada de una federación: buscador, favoritos y puertas de entrada. */
+async function vistaInicioPortal(cont, token) {
+  ponTitulo('Fútbol de ' + PORTAL.nombre + ' — Fondo Popular');
+  const catalogo = cargaCatalogo().catch(() => null);
+  const conFavoritos = hayGuardadosAqui();
+  const input = h('input', { type: 'search', name: 'q', id: 'buscar-portada', placeholder: 'Equipo, club, jugador o competición…', autocomplete: 'off' });
+  const buscador = h('form', {
+    class: 'u-flex-wrap form-busqueda buscador-portada', role: 'search',
+    onsubmit: (ev) => { ev.preventDefault(); const q = input.value.trim(); if (q.length >= 2) navega('/buscar' + qs({ q })); },
+  }, h('label', { class: 'solo-lector', for: 'buscar-portada' }, 'Buscar en ' + PORTAL.nombre), input, h('button', { type: 'submit', class: 'boton' }, 'Buscar'));
+  const favoritos = h('div', null, conFavoritos ? cargando('Cargando tus favoritos…')
+    : h('p', { class: 'sub' }, 'Pulsa «Guardar equipo» en la ficha de tu equipo y verás aquí su puesto, su último resultado y su próximo partido.'));
+  const temp = temporadaActual();
+  const atajos = [];
+  const bloque = ([titulo, items]) => {
+    const caja = h('section', { class: 'tarjeta tarjeta-pad bloque-atajos' }, h('h2', null, titulo));
+    const lista = h('ul', { class: 'lista-limpia atajos' + (items.length > 7 ? ' atajos-largos' : '') }, items.map(([texto, filtro]) => {
+      const cuenta = h('span', { class: 'atajo-n' });
+      const li = h('li', null, enlace('/competiciones' + qs(filtro), { class: 'atajo' }, h('span', null, texto), cuenta));
+      atajos.push({ li, cuenta, filtro, caja });
+      return li;
+    }));
+    caja.appendChild(lista);
+    return caja;
+  };
   cont.appendChild(h('div', { class: 'pila' },
     h('section', { class: 'hero hero-landing hero-simple' }, h('div', { class: 'hero-izq' },
-      h('h1', null, 'El fútbol federado de Castilla y León y Extremadura'),
-      h('p', { class: 'hero-desc' }, 'Resultados, clasificaciones, actas y calendario de todas las categorías, desde la temporada 2013-14.'),
+      h('h1', null, 'Fútbol de ' + PORTAL.nombre),
+      h('p', { class: 'hero-desc' }, PORTAL.entrada),
+      buscador,
       h('div', { class: 'pastillas hero-pastillas' },
-        enlace('/buscar', { class: 'boton' }, 'Buscar mi equipo'),
-        enlace('/competiciones', { class: 'pastilla' }, 'Ver competiciones')))),
-    accesosFederaciones(),
-    h('section', { 'aria-labelledby': 'tit-favoritos' },
-      h('h2', { id: 'tit-favoritos' }, 'Haz tuya esta portada'),
-      h('ol', { class: 'lista-limpia pasos-portada u-mt-12' },
-        paso('Busca tu equipo', 'O entra en su competición y elígelo en la clasificación.'),
-        paso('Pulsa «Guardar equipo»', 'También puedes guardar competiciones enteras. No hace falta cuenta.'),
-        paso('Vuelve cuando quieras', 'Aquí verás su puesto, su último resultado y su próximo partido.')))));
+        enlace('/competiciones', { class: 'pastilla' }, 'Todas las competiciones'),
+        enlace('/proximos', { class: 'pastilla' }, 'Próximos partidos y pronósticos'),
+        enlace('/calendario', { class: 'pastilla' }, 'Calendario')))),
+    favoritos,
+    h('div', { class: 'rejilla-atajos' }, PORTAL.bloques.map(bloque))));
+  const pintaFavoritos = async () => {
+    if (!conFavoritos) return;
+    const seccion = await seccionFavoritos();
+    if (token === tokenRender) favoritos.replaceChildren(...(seccion ? [seccion] : []));
+  };
+  const pintaCuentas = async () => {
+    const cat = await catalogo;
+    if (token !== tokenRender || !cat) return;
+    const grupos = (cat.grupos || []).filter((g) => g.temporada === temp);
+    if (!grupos.length) return;
+    for (const a of atajos) {
+      const n = cuentaAtajo(grupos, a.filtro);
+      if (n) a.cuenta.textContent = plural(n, 'grupo', 'grupos'); else a.li.remove();
+    }
+    for (const caja of new Set(atajos.map((a) => a.caja))) if (!caja.querySelector('li')) caja.remove();
+  };
+  await Promise.all([pintaFavoritos(), pintaCuentas()]);
 }
 
 async function vistaCompeticiones(cont, token, ruta) {
@@ -1292,10 +1453,10 @@ async function vistaCompeticiones(cont, token, ruta) {
   vacia(cont);
   ponTitulo('Competiciones — Fondo Popular');
   const params = ruta.params;
-  const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : ['2026-27'];
-  const tempPedida = params.get('temp') || '2026-27';
+  const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : [temporadaActual()];
+  const tempPedida = params.get('temp') || temporadaActual();
   const temp = temporadas.includes(tempPedida) ? tempPedida : temporadas[0];
-  const fedPedida = params.get('fed') || '';
+  const fedPedida = PORTAL ? '' : params.get('fed') || '';
   /* Los enlaces antiguos con ?cat=femenina llevan al filtro de género. */
   const catCruda = params.get('cat') || '';
   const catPedida = catCruda === 'femenina' ? '' : catCruda;
@@ -1464,7 +1625,7 @@ async function vistaCompeticiones(cont, token, ruta) {
       h('span', { class: 'paso-num' }, String(pasos.length + 1)),
       h('div', { class: 'campo' }, h('label', { for: control.id || (control.id = 'filtro-' + control.name) }, label), control)));
   };
-  anadePaso('Federación', selFed);
+  if (!PORTAL) anadePaso('Federación', selFed);
   anadePaso('Temporada', selTemp);
   anadePaso('Categoría', selCat);
   anadePaso('Género', selGen);
@@ -1492,13 +1653,15 @@ async function vistaCompeticiones(cont, token, ruta) {
     pagina > 1 ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, genero, ambito, prov: provincia, div: division, comp: competicion, mod: modalidad, grupo, q, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Anterior') : null,
     h('span', { class: 'sub u-self-center' }, 'Página ' + pagina + ' de ' + paginas),
     pagina < paginas ? enlace('/competiciones' + qs({ temp, fed, cat: categoria, genero, ambito, prov: provincia, div: division, comp: competicion, mod: modalidad, grupo, q, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Siguiente ›') : null);
+  const rapidos = [
+    ['Ligas nacionales', { cat: 'aficionados', ambito: 'nacional' }], ['Tercera Federación', { cat: 'aficionados', div: 'tercera-federacion' }],
+    ...['primera-regional', 'segunda-regional', 'primera-provincial', 'segunda-provincial', 'tercera-provincial'].map((d) => [etiquetaDivision(d), { div: d }]),
+    ['Femenino', { genero: 'femenina' }], ['Fútbol sala', { mod: 'sala' }],
+  ].filter(([, f]) => cuentaAtajo(trae.trasFed, f));
+  const esteRapido = (f) => Object.entries({ cat: categoria, genero, mod: modalidad, ambito, prov: provincia, div: division }).every(([k, v]) => (f[k] || '') === (v || ''));
   const accesosRapidos = h('div', { class: 'pastillas' },
     h('span', { class: 'etiqueta u-self-center-mr4' }, 'Accesos rápidos'),
-    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'nacional' }), { class: 'pastilla' }, 'Ligas nacionales'),
-    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'nacional', div: 'tercera-federacion' }), { class: 'pastilla' }, 'Tercera Federación'),
-    enlace('/competiciones' + qs({ temp, cat: 'aficionados', ambito: 'regional' }), { class: 'pastilla' }, 'Regionales'),
-    ['primera', 'segunda', 'tercera'].map((d) => enlace('/competiciones' + qs({ temp, fed, cat: categoria, genero, prov: provincia, div: d + '-provincial' }),
-      { class: 'pastilla' + (division === d + '-provincial' ? ' activa' : '') }, etiquetaDivision(d + '-provincial'))));
+    rapidos.map(([texto, f]) => enlace('/competiciones' + qs({ temp, fed, ...f }), { class: 'pastilla' + (esteRapido(f) ? ' activa' : '') }, texto)));
 
   const chipsDefinicion = [
     ['fed', fed ? FED[fed] || fed : ''], ['cat', categoria ? textoCategoria(categoria) : ''], ['genero', genero ? ETIQUETAS_GENERO[genero] : ''],
@@ -1558,12 +1721,13 @@ async function vistaCompeticion(cont, token, ruta) {
   const gCat = (cat.grupos || []).find((g) => Number(g.grupo_id) === id) || null;
   const cab = cabecera || {};
   const base = { ...(gCat || {}), ...cab };
+  if (situaEnPortal(comp.federacion || base.federacion)) return;
   const edicion = nombreBonito(comp.edicion || base.edicion || 'Competición');
   const grupoNombre = nombreGrupo(comp.grupo || base.grupo || '', { edicion: comp.edicion || base.edicion, temporada: comp.temporada || base.temporada });
   ponTitulo(edicion + (grupoNombre ? ' · ' + grupoNombre : '') + ' — Fondo Popular');
   const fed = comp.federacion || base.federacion || '';
   const fedNombre = comp.federacion_nombre || base.federacion_nombre || FED[fed] || fed;
-  const temporada = comp.temporada || base.temporada || '2026-27';
+  const temporada = comp.temporada || base.temporada || '';
   const jornadas = Number(base.jornadas_previstas || 0) || 0;
   const jornadaActual = Number(comp.jornada_actual || cab.jornada_actual || base.complete_through_matchday || base.jornada_actual || 1) || 1;
   const completaHasta = comp.complete_through_matchday ?? base.complete_through_matchday ?? null;
@@ -2011,6 +2175,13 @@ async function vistaPartido(cont, token, ruta) {
     return;
   }
   const base = { ...(pred || {}), ...(basico || {}), ...(acta || {}) };
+  if (!base.federacion && base.grupo_id) {
+    const cat = await cargaCatalogoEntero().catch(() => null);
+    if (token !== tokenRender) return;
+    const g = ((cat && cat.grupos) || []).find((x) => Number(x.grupo_id) === Number(base.grupo_id));
+    if (g) base.federacion = g.federacion;
+  }
+  if (situaEnPortal(base.federacion)) return;
   const soloMarcador = Boolean(basico && !acta && !pred);
   ponTitulo((base.local || 'Partido') + ' - ' + (base.visitante || '') + ' — Fondo Popular');
   if (base.grupo_id && !FASES.size) { await cargaCatalogo().catch(() => null); if (token !== tokenRender) return; }
@@ -2185,7 +2356,7 @@ async function vistaProximos(cont, token, ruta) {
   ponTitulo('Próximos partidos — Fondo Popular');
   const params = ruta.params;
   const dias = [7, 14, 30].includes(Number(params.get('dias'))) ? Number(params.get('dias')) : 7;
-  const fed = params.get('fed') || '';
+  const fed = PORTAL ? PORTAL.codigo : params.get('fed') || '';
   const hoy = diaMadrid();
   const hasta = sumaDias(hoy, dias);
   const gruposCat = new Map(((cat && cat.grupos) || []).map((g) => [Number(g.grupo_id), g]));
@@ -2206,8 +2377,8 @@ async function vistaProximos(cont, token, ruta) {
     grupos.get(key).partidos.push(m);
   }
   const controles = h('div', { class: 'pila u-gap-10' },
-    h('div', { class: 'pastillas' }, [7, 14, 30].map((d) => enlace('/proximos' + qs({ dias: d, fed }), { class: 'pastilla' + (d === dias ? ' activa' : '') }, d + ' días'))),
-    h('div', { class: 'pastillas' },
+    h('div', { class: 'pastillas' }, [7, 14, 30].map((d) => enlace('/proximos' + qs({ dias: d, fed: PORTAL ? '' : fed }), { class: 'pastilla' + (d === dias ? ' activa' : '') }, d + ' días'))),
+    PORTAL ? null : h('div', { class: 'pastillas' },
       enlace('/proximos' + qs({ dias, fed: '' }), { class: 'pastilla' + (!fed ? ' activa' : '') }, 'Todas'),
       Object.entries(FED).map(([k, t]) => enlace('/proximos' + qs({ dias, fed: k }), { class: 'pastilla' + (fed === k ? ' activa' : '') }, t))));
   const lista = grupos.size ? h('div', { class: 'pila' }, [...grupos.values()].map(({ cab, partidos: ps }) => {
@@ -2228,7 +2399,7 @@ async function vistaProximos(cont, token, ruta) {
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Próximos partidos')),
     h('div', null, h('h1', null, 'Próximos partidos'),
-      h('p', { class: 'sub u-mt-4', 'data-anuncia': '' }, plural(partidos.length, 'partido', 'partidos') + ' en ' + plural(grupos.size, 'grupo', 'grupos') + ' · próximos ' + dias + ' días · 2026-27')),
+      h('p', { class: 'sub u-mt-4', 'data-anuncia': '' }, plural(partidos.length, 'partido', 'partidos') + ' en ' + plural(grupos.size, 'grupo', 'grupos') + ' · próximos ' + dias + ' días')),
     controles, lista));
 }
 
@@ -2239,14 +2410,14 @@ async function vistaCalendario(cont, token, ruta) {
   const hoy = diaMadrid();
   const desde = /^\d{4}-\d\d-\d\d$/.test(params.get('desde') || '') ? params.get('desde') : hoy;
   const hasta = /^\d{4}-\d\d-\d\d$/.test(params.get('hasta') || '') ? params.get('hasta') : sumaDias(hoy, 7);
-  const fed = params.get('fed') || '';
+  const fed = PORTAL ? PORTAL.codigo : params.get('fed') || '';
   const texto = params.get('texto') || '';
   const pagina = Math.max(1, Number(params.get('pagina') || 1) || 1);
   const cat = await cargaCatalogo().catch(() => ({ temporadas: [] }));
-  const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : ['2026-27'];
+  const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : [temporadaActual()];
   const tempPedida = params.get('temp') || '';
   /* Sin temporada en la dirección se deduce de las fechas. */
-  const tempFechas = temporadas.includes(temporadaDe(desde)) ? temporadaDe(desde) : '2026-27';
+  const tempFechas = temporadas.includes(temporadaDe(desde)) ? temporadaDe(desde) : temporadas[0];
   const temp = temporadas.includes(tempPedida) ? tempPedida : tempFechas;
   const avisoTemp = tempPedida && tempPedida !== temp
     ? aviso('La temporada «' + tempPedida + '» no está disponible. Se muestra la ' + temp + '.', 'info') : null;
@@ -2326,14 +2497,14 @@ async function vistaCalendario(cont, token, ruta) {
     onsubmit: (ev) => {
       ev.preventDefault();
       navega('/calendario' + qs({
-        temp: selectTemp.value, desde: form.elements.desde.value, hasta: form.elements.hasta.value, fed: selectFed.value, texto: form.elements.texto.value.trim(), pagina: 1,
+        temp: selectTemp.value, desde: form.elements.desde.value, hasta: form.elements.hasta.value, fed: PORTAL ? '' : selectFed.value, texto: form.elements.texto.value.trim(), pagina: 1,
       }));
     },
   },
   h('div', { class: 'campo' }, h('label', { for: 'cal-desde' }, 'Desde'), h('input', { type: 'date', id: 'cal-desde', name: 'desde', value: desde })),
   h('div', { class: 'campo' }, h('label', { for: 'cal-hasta' }, 'Hasta'), h('input', { type: 'date', id: 'cal-hasta', name: 'hasta', value: hasta })),
   h('div', { class: 'campo' }, h('label', { for: 'cal-temp' }, 'Temporada'), selectTemp),
-  h('div', { class: 'campo' }, h('label', { for: 'cal-fed' }, 'Federación'), selectFed),
+  PORTAL ? null : h('div', { class: 'campo' }, h('label', { for: 'cal-fed' }, 'Federación'), selectFed),
   h('div', { class: 'campo campo-ancho' }, h('label', { for: 'cal-texto' }, 'Equipo o competición'), h('input', { type: 'search', id: 'cal-texto', name: 'texto', value: texto, placeholder: 'Equipo o competición' })),
   h('div', { class: 'campo' }, h('button', { type: 'submit', class: 'boton' }, 'Ver calendario')));
   const cabecera = h('div', null,
@@ -2360,9 +2531,9 @@ async function vistaCalendario(cont, token, ruta) {
       ? cajaError(errorDia || { status: 503 }, 'Faltan días por cargar: no se sabe si hay partidos en ellos.')
       : aviso('No hay partidos para esos filtros y fechas.', 'info'));
   const paginacion = h('div', { class: 'pastillas u-center-mt8' },
-    pagina > 1 ? enlace('/calendario' + qs({ temp, desde, hasta, fed, texto, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Página anterior') : null,
+    pagina > 1 ? enlace('/calendario' + qs({ temp, desde, hasta, fed: PORTAL ? '' : fed, texto, pagina: pagina - 1 }), { class: 'boton-secundario' }, '‹ Página anterior') : null,
     h('span', { class: 'sub u-self-center' }, 'Página ' + pagina),
-    pag.hayMas ? enlace('/calendario' + qs({ temp, desde, hasta, fed, texto, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Página siguiente ›') : null);
+    pag.hayMas ? enlace('/calendario' + qs({ temp, desde, hasta, fed: PORTAL ? '' : fed, texto, pagina: pagina + 1 }), { class: 'boton-secundario' }, 'Página siguiente ›') : null);
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Calendario')),
     cabecera, form, avisoTemp,
@@ -2382,6 +2553,7 @@ async function vistaBuscar(cont, token, ruta) {
   const filtro = (ruta.params.get('filtro') || '').trim();
   const limite = [24, 50].includes(Number(ruta.params.get('limite'))) ? Number(ruta.params.get('limite')) : 0;
   const comps = Math.max(COMPS_INICIO, Math.min(600, Number(ruta.params.get('comps')) || COMPS_INICIO));
+  const fed = PORTAL ? PORTAL.codigo : '';
   const señal = controlPeticiones && controlPeticiones.signal;
   cont.appendChild(cargando('Buscando…'));
   const cat = await cargaCatalogo().catch(() => null);
@@ -2397,7 +2569,7 @@ async function vistaBuscar(cont, token, ruta) {
     onsubmit: (ev) => { ev.preventDefault(); const t = input.value.trim(); if (t.length >= 2) navega('/buscar' + qs({ q: t, tipo, filtro })); },
   }, input, h('button', { type: 'submit', class: 'boton' }, 'Buscar'));
   const inputFiltro = h('input', {
-    type: 'search', name: 'filtro', id: 'acotar', value: filtro, placeholder: 'Federación, temporada o equipo…',
+    type: 'search', name: 'filtro', id: 'acotar', value: filtro, placeholder: PORTAL ? 'Temporada o equipo…' : 'Federación, temporada o equipo…',
   });
   const formFiltro = h('form', {
     class: 'u-flex-wrap form-acotar u-mt-10',
@@ -2417,11 +2589,11 @@ async function vistaBuscar(cont, token, ruta) {
     let sinMas = false;
     try {
       try {
-        apiRes = await apiRaiz('/api/buscar' + qs({ q, tipo, limite: limite && !limiteRechazado ? limite : '' }), 60_000, señal);
+        apiRes = await apiRaiz('/api/buscar' + qs({ q, fed, tipo, limite: limite && !limiteRechazado ? limite : '' }), 60_000, señal);
       } catch (e) {
         if (!((limite || tipo) && e.status === 400)) throw e;
         limiteRechazado = true;
-        apiRes = await apiRaiz('/api/buscar' + qs({ q }), 60_000, señal);
+        apiRes = await apiRaiz('/api/buscar' + qs({ q, fed }), 60_000, señal);
       }
     } catch (e) { apiError = e; }
     if (token !== tokenRender) return;
@@ -2473,8 +2645,11 @@ async function vistaBuscar(cont, token, ruta) {
   vacia(cont);
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Buscar')),
-    h('h1', null, 'Buscar'),
-    form, ...(compsPrimero ? [bloqueComps, ...resultados] : [...resultados, bloqueComps])));
+    h('h1', null, PORTAL ? 'Buscar en ' + PORTAL.nombre : 'Buscar'),
+    form, ...(compsPrimero ? [bloqueComps, ...resultados] : [...resultados, bloqueComps]),
+    PORTAL && q.length >= 2 ? h('p', { class: 'pastillas' }, Object.values(PORTALES).filter((p) => p !== PORTAL).map((p) => h('a', {
+      href: urlPortal(p.codigo, '/buscar' + qs({ q, tipo })), class: 'boton-secundario',
+    }, 'Buscar «' + q + '» en ' + p.nombre + ' ›'))) : null));
 }
 function listaResultados(filasApi, filas, hayComps = false) {
   const vacio = (texto) => h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, texto));
@@ -2519,6 +2694,7 @@ async function vistaEquipo(cont, token, ruta) {
     return;
   }
   const e = d.equipo;
+  if (situaEnPortal(e.federacion)) return;
   ponTitulo(e.nombre_en_fuente + ' — Fondo Popular');
   let filaActual = null;
   let errorTabla = null;
@@ -2550,7 +2726,7 @@ async function vistaEquipo(cont, token, ruta) {
   const boton = h('button', {
     type: 'button', class: 'boton-secundario',
     onclick: () => {
-      const nuevo = toggleGuardado('equipos', { equipo_id: e.equipo_id, equipo: e.nombre_en_fuente, grupo_id: e.grupo_id, edicion: e.edicion });
+      const nuevo = toggleGuardado('equipos', { equipo_id: e.equipo_id, equipo: e.nombre_en_fuente, grupo_id: e.grupo_id, edicion: e.edicion, federacion: e.federacion, temporada: e.temporada });
       boton.textContent = nuevo ? '★ Guardado' : '☆ Guardar equipo';
     },
   }, guardado ? '★ Guardado' : '☆ Guardar equipo');
@@ -2705,6 +2881,7 @@ async function vistaClub(cont, token, ruta) {
       enlace('/competiciones', { class: 'boton-secundario u-self-start' }, 'Volver a competiciones')));
     return;
   }
+  if (situaEnPortal(club.federacion || (d.equipos || []).map((x) => x.federacion))) return;
   const equiposClub = (Array.isArray(d.equipos) ? d.equipos : []).slice().sort((a, b) =>
     (Number(b.temporada_orden) || 0) - (Number(a.temporada_orden) || 0)
     || String(a.edicion || '').localeCompare(String(b.edicion || ''), 'es')
@@ -2810,6 +2987,7 @@ async function vistaJugador(cont, token, ruta) {
     ponTitulo('Ficha no disponible — Fondo Popular');
     return;
   }
+  if (situaEnPortal([...validos.flatMap((x) => x.apariciones), ...staffTodos].map((x) => x.federacion))) return;
   const basePersona = grupo.find((p) => Number(p.persona_id) === Number(id)) || grupo[0] || validos[0] || {};
   const nombre = basePersona.nombre || validos[0]?.nombre_mostrado || 'Jugador';
   ponTitulo(nombre + ' — Fondo Popular');
@@ -2988,26 +3166,30 @@ async function vistaJugador(cont, token, ruta) {
   if (bloqueOtros) bloques.push(bloqueOtros);
   cont.appendChild(h('div', { class: 'pila' }, ...bloques));
 }
-function vistaGuardados(cont) {
-  vacia(cont);
+async function vistaGuardados(cont, token) {
   ponTitulo('Guardados — Fondo Popular');
-  const g = leeGuardados();
+  const todo = await guardadosConFederacion();
+  if (token !== tokenRender) return;
+  vacia(cont);
+  const g = guardadosDe(todo, PORTAL && PORTAL.codigo);
+  const fuera = todo.equipos.length + todo.competiciones.length - g.equipos.length - g.competiciones.length;
   const bloque = (titulo, tipo, lista, crearEnlace) => h('section', null,
     h('h2', null, titulo),
     lista.length ? h('div', { class: 'tarjeta u-mt-8' }, lista.map((item) => {
       const contenido = [h('span', null, h('strong', null, crearEnlace.texto(item)), h('span', { class: 'sub u-block' }, crearEnlace.contexto(item))),
         h('button', {
           type: 'button', class: 'boton-fantasma',
-          onclick: () => { toggleGuardado(tipo, item); vistaGuardados(cont); },
+          onclick: () => { toggleGuardado(tipo, item); vistaGuardados(cont, token); },
         }, 'Quitar')];
       return h('div', { class: 'resultado-busqueda' },
-        enlace(crearEnlace.ruta(item), { class: 'u-flex-col' }, contenido.slice(0, 1)),
+        enlaceEn(item.federacion, crearEnlace.ruta(item), { class: 'u-flex-col' }, contenido.slice(0, 1)),
         contenido[1]);
     })) : h('div', { class: 'tarjeta tarjeta-pad u-mt-8' }, h('p', { class: 'muted' }, 'No hay nada guardado todavía.')));
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Guardados')),
     h('h1', null, 'Guardados'),
     h('p', { class: 'sub' }, 'Se guardan en este navegador, sin cuenta ni cookies.'),
+    fuera > 0 ? h('p', { class: 'sub' }, 'Tienes ' + plural(fuera, 'guardado', 'guardados') + ' de otra federación. ', h('a', { href: urlPortal('', '/guardados') }, 'Ver todos ›')) : null,
     bloque('Competiciones', 'competiciones', g.competiciones, {
       texto: (x) => x.edicion || 'Competición',
       contexto: (x) => [x.edicion, nombreGrupo(x.grupo, x), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '),
@@ -3031,7 +3213,7 @@ async function despacha(ruta, cont, token) {
   if (ruta.tipo === 'equipo') return vistaEquipo(cont, token, ruta);
   if (ruta.tipo === 'jugador') return vistaJugador(cont, token, ruta);
   if (ruta.tipo === 'club') return vistaClub(cont, token, ruta);
-  if (ruta.tipo === 'guardados') return vistaGuardados(cont);
+  if (ruta.tipo === 'guardados') return vistaGuardados(cont, token);
   ponTitulo('Página no encontrada — Fondo Popular');
   cont.appendChild(h('div', { class: 'pila' },
     h('h1', null, 'Página no encontrada'),
@@ -3097,6 +3279,9 @@ async function render() {
   if (controlPeticiones) controlPeticiones.abort();
   controlPeticiones = new AbortController();
   MODO_INSTANTANEA = null;
+  FUERA = '';
+  const otra = PORTAL ? null : rutaConPortal(ruta);
+  if (otra) { location.replace(urlPortal(otra.fed, otra.ruta)); return; }
   const main = h('main', { id: 'contenido', class: 'pagina' });
   const activo = ruta.tipo === 'competicion' ? 'competiciones' : ruta.tipo;
   const cabecera = crearCabecera(activo, ruta.tipo === 'buscar' ? (ruta.params.get('q') || '') : '');
@@ -3134,6 +3319,10 @@ async function render() {
       enlace('/', { class: 'boton-secundario u-self-start' }, 'Volver al inicio')));
   }
   if (token !== tokenRender) return;
+  if (FUERA) {
+    main.prepend(h('div', { class: 'aviso aviso-info u-mb-12', role: 'status' }, 'Esta ficha es de ' + PORTALES[FUERA].nombre + '. ',
+      h('a', { href: urlPortal(FUERA, location.hash.replace(/^#/, '')) }, 'Abrir en su portal ›')));
+  }
   if (MODO_INSTANTANEA) {
     const sello = typeof MODO_INSTANTANEA === 'string' ? ' del ' + (fechaHora(MODO_INSTANTANEA) || MODO_INSTANTANEA) : '';
     main.prepend(h('div', { class: 'aviso u-mb-12', role: 'status' },
@@ -3154,6 +3343,19 @@ async function render() {
   anuncia(resumen ? resumen.textContent : '');
   if (restaurar !== null) window.scrollTo({ top: restaurar, behavior: 'instant' });
   pintado = true;
+}
+/* Una ficha sólo de la otra federación lo dice; abierta en la dirección general, pasa a su portal. */
+let FUERA = '';
+function situaEnPortal(feds) {
+  const lista = [...new Set([].concat(feds || []).filter((f) => PORTALES[f]))];
+  if (!lista.length) return false;
+  if (!PORTAL) {
+    if (lista.length > 1) return false;
+    location.replace(urlPortal(lista[0], location.hash.replace(/^#/, '')));
+    return true;
+  }
+  FUERA = lista.includes(PORTAL.codigo) ? '' : lista[0];
+  return false;
 }
 function navega(ruta) {
   const destino = '#' + ruta;
@@ -3185,5 +3387,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, TEXTO_RESOLUCION };
+  module.exports = { parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION };
 }

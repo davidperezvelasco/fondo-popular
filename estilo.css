@@ -698,3 +698,45 @@ html[data-tema="oscuro"] .saltar, html[data-tema="oscuro"] .evento-badge.tarjeta
 .cab-grupo-prox h2 { font-size: 14px; margin: 0; }
 .titulo-dia { font-size: 15px; margin: 0; }
 .form-acotar input { flex: 1 1 180px; min-width: 0; height: 40px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm); padding: 0 10px; background: var(--fondo-elevado); color: var(--texto); }
+/* ---------- portales por federación: mismo diseño, acento propio (contraste AA comprobado) ---------- */
+html[data-federacion="castilla-leon"] { --accion: #84244A; --accion-hover: #6A1B3B; --accion-suave: #FAEDF2; --hero-1: #2A0F1B; --hero-2: #58182F; --hero-3: #84244A; }
+html[data-federacion="extremadura"] { --accion: #00664F; --accion-hover: #00513F; --accion-suave: #E5F4EF; --hero-1: #0A231C; --hero-2: #0B4636; --hero-3: #00664F; }
+html[data-federacion="castilla-leon"][data-tema="oscuro"] { --accion: #FFACCC; --accion-hover: #FFC4DA; --accion-suave: #3B1626; }
+html[data-federacion="extremadura"][data-tema="oscuro"] { --accion: #73DEBC; --accion-hover: #97E9CF; --accion-suave: #10332A; }
+html[data-federacion] .hero-landing { background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 58%, var(--hero-3) 100%); }
+html[data-federacion] .hero-landing .hero-desc { color: #EDE6E9; }
+html[data-federacion="extremadura"] .hero-landing .hero-desc { color: #DDEEE8; }
+html[data-federacion] .hero-pastillas .pastilla:hover { border-color: #fff; }
+html[data-federacion] .cabecera :focus-visible, html[data-federacion] .hero-landing :focus-visible { outline-color: #fff; }
+html[data-federacion] .cabecera { border-bottom: 3px solid var(--accion); }
+.marca-lema.marca-portal { display: block; font-size: 12px; font-weight: 700; color: #fff; }
+.boton-entrar + .boton-entrar { margin-left: 0; }
+.buscador-portada { max-width: 620px; gap: 10px; }
+.buscador-portada .boton { min-height: 46px; }
+.pagina .buscador-portada input[type="search"] { min-height: 46px; font-size: 16px; border-color: transparent; background: #fff; color: #1A2027; }
+.pagina .buscador-portada input::placeholder { color: #5B6876; }
+.hero-simple .hero-pastillas { flex-wrap: wrap; }
+.rejilla-atajos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+.bloque-atajos h2 { font-size: 16px; margin-bottom: 8px; }
+.atajos { display: flex; flex-direction: column; }
+.atajos li + li { border-top: 1px solid var(--borde); }
+.atajo { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; color: var(--texto); font-weight: 600; }
+.atajo:hover { color: var(--accion); }
+.atajo-n { font-size: 12px; font-weight: 500; color: var(--texto-suave); white-space: nowrap; }
+.portada-general { padding-top: 12px; }
+.portada-general h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+.portada-general .fed-acceso { flex-direction: column; align-items: flex-start; padding: 24px; border-top: 5px solid var(--borde-fuerte); }
+.portada-general .fed-acceso strong { font-size: 24px; letter-spacing: -.02em; }
+.fed-acceso[data-portal="castilla-leon"] { border-top-color: #84244A; }
+.fed-acceso[data-portal="extremadura"] { border-top-color: #00664F; }
+.pie a { color: inherit; text-decoration: underline; }
+@media (max-width: 700px) {
+  html .boton-tema { margin-left: 0; }
+  .marca { margin-right: auto; }
+  .boton-entrar { margin-left: 0; padding: 0 10px; }
+  html[data-federacion] .nav-principal { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
+  html[data-federacion] .nav-principal a[href="#/"] { display: none; }
+  .atajos.atajos-largos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .atajos.atajos-largos li:nth-child(2) { border-top: 0; }
+  .buscador-portada .boton { flex: 1 1 100%; }
+}
