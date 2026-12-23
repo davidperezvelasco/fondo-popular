@@ -1,0 +1,152 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4905,
+    "grupo": "GRUPO 3",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA ALEVIN FUTBOL 7 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. BADAJOZ \"A\"",
+        "jugados": 9,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 72,
+        "goles_contra": 6,
+        "puntos": 24
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. GEVORA \"A\"",
+        "jugados": 9,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 0,
+        "goles_favor": 46,
+        "goles_contra": 13,
+        "puntos": 23
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.P. FLECHA NEGRA \"A\"",
+        "jugados": 9,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 51,
+        "goles_contra": 15,
+        "puntos": 22
+      },
+      {
+        "posicion": 4,
+        "equipo": "A.D. HISPANOLUSA \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 31,
+        "goles_contra": 25,
+        "puntos": 16
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. PUERTA PALMAS 2020 \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 24,
+        "goles_contra": 25,
+        "puntos": 16
+      },
+      {
+        "posicion": 6,
+        "equipo": "ESC.FUT. PUEBLA DE LA CALZADA \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 20,
+        "goles_contra": 33,
+        "puntos": 15
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. SAN ROQUE \"A\"",
+        "jugados": 9,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 20,
+        "goles_contra": 31,
+        "puntos": 10
+      },
+      {
+        "posicion": 8,
+        "equipo": "SPORTEXTREMADURA C.D. \"A\"",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 18,
+        "goles_contra": 37,
+        "puntos": 8
+      },
+      {
+        "posicion": 9,
+        "equipo": "E.M.D. TALAVERA \"A\"",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 21,
+        "goles_contra": 42,
+        "puntos": 8
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.P. DON BOSCO \"A\"",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 24,
+        "goles_contra": 46,
+        "puntos": 8
+      },
+      {
+        "posicion": 11,
+        "equipo": "G.M.D. OLIVENZA \"A\"",
+        "jugados": 9,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 17,
+        "goles_contra": 38,
+        "puntos": 2
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. MARISTAS \"A\"",
+        "jugados": 9,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 18,
+        "goles_contra": 51,
+        "puntos": 2
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.097Z"
+}

@@ -1,0 +1,163 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4900,
+    "grupo": "GRUPO BLANU 5",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 10,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "ATHLETIC FREGENAL",
+        "jugados": 10,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 19,
+        "goles_contra": 6,
+        "puntos": 24
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. USAGRE",
+        "jugados": 10,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 28,
+        "goles_contra": 15,
+        "puntos": 23
+      },
+      {
+        "posicion": 3,
+        "equipo": "U.D. CAMPILLO \"A\"",
+        "jugados": 9,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 29,
+        "goles_contra": 9,
+        "puntos": 22
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.P. BELENENSE \"A\"",
+        "jugados": 10,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 25,
+        "goles_contra": 11,
+        "puntos": 19
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.P. MONESTERIO \"A\"",
+        "jugados": 10,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 18,
+        "goles_contra": 12,
+        "puntos": 19
+      },
+      {
+        "posicion": 6,
+        "equipo": "U.D. FORNACENSE \"A\"",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 28,
+        "goles_contra": 20,
+        "puntos": 16
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. BERLANGA \"A\"",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 19,
+        "goles_contra": 17,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. VADESA \"A\"",
+        "jugados": 10,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 14,
+        "goles_contra": 14,
+        "puntos": 14
+      },
+      {
+        "posicion": 9,
+        "equipo": "U.P. SEGUREÑA \"A\"",
+        "jugados": 10,
+        "ganados": 2,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 13,
+        "goles_contra": 20,
+        "puntos": 10
+      },
+      {
+        "posicion": 10,
+        "equipo": "E.M.D. SOLANA \"B\"",
+        "jugados": 10,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 9,
+        "goles_contra": 21,
+        "puntos": 8
+      },
+      {
+        "posicion": 11,
+        "equipo": "ALANGE CD",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 14,
+        "goles_contra": 32,
+        "puntos": 8
+      },
+      {
+        "posicion": 12,
+        "equipo": "E.F. EMERITA AUGUSTA \"A\"",
+        "jugados": 10,
+        "ganados": 0,
+        "empatados": 3,
+        "perdidos": 7,
+        "goles_favor": 16,
+        "goles_contra": 38,
+        "puntos": 3
+      },
+      {
+        "posicion": 13,
+        "equipo": "JEREZ C.F. \"B\"",
+        "jugados": 10,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 10,
+        "goles_contra": 27,
+        "puntos": 2
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.899Z"
+}

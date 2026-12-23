@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 5051,
+    "grupo": "GRUPO 4",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA ALEVIN FUTBOL 7 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 7,
+    "resumen": {
+      "partidos": 72,
+      "con_resultado": 28,
+      "goles": 195,
+      "local": 10,
+      "empate": 0,
+      "visitante": 18,
+      "con_cero": 8,
+      "actas": 28,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:21:00.409Z"
+}

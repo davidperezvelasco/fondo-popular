@@ -1,0 +1,130 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5053,
+    "grupo": "GRUPO 3",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA BENJAMIN FUTBOL 8 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.P. FLECHA NEGRA \"A\"",
+        "jugados": 7,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 53,
+        "goles_contra": 6,
+        "puntos": 21
+      },
+      {
+        "posicion": 2,
+        "equipo": "A.D. HISPANOLUSA \"A\"",
+        "jugados": 8,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 21,
+        "goles_contra": 17,
+        "puntos": 16
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. PUERTA PALMAS 2020 \"A\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 27,
+        "goles_contra": 16,
+        "puntos": 14
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. GEVORA \"A\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 28,
+        "goles_contra": 8,
+        "puntos": 13
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. BADAJOZ \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 24,
+        "goles_contra": 20,
+        "puntos": 13
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.P. ALBURQUERQUE \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 11,
+        "goles_contra": 22,
+        "puntos": 12
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. SAN ROQUE \"A\"",
+        "jugados": 7,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 14,
+        "goles_contra": 25,
+        "puntos": 7
+      },
+      {
+        "posicion": 8,
+        "equipo": "SPORTEXTREMADURA C.D. \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 8,
+        "goles_contra": 37,
+        "puntos": 6
+      },
+      {
+        "posicion": 9,
+        "equipo": "G.M.D. OLIVENZA \"A\"",
+        "jugados": 7,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 8,
+        "goles_contra": 21,
+        "puntos": 3
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.P. DON BOSCO \"A\"",
+        "jugados": 7,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 10,
+        "goles_contra": 32,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.486Z"
+}

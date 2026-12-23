@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 5263,
+    "grupo": "GRUPO 1",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA CADETE JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 4,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 90,
+      "goles": 452,
+      "local": 43,
+      "empate": 9,
+      "visitante": 38,
+      "con_cero": 41,
+      "actas": 90,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:21:00.658Z"
+}

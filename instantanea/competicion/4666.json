@@ -1,0 +1,174 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4666,
+    "grupo": "GRUPO BLANU 2",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "A.P. FUENLABRADA DE LOS MONTES",
+        "jugados": 11,
+        "ganados": 10,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 33,
+        "goles_contra": 13,
+        "puntos": 30
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. ILIPENSE-ZALAMEA SUROCER",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 37,
+        "goles_contra": 17,
+        "puntos": 27
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. LA HABA",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 23,
+        "goles_contra": 16,
+        "puntos": 22
+      },
+      {
+        "posicion": 4,
+        "equipo": "S.P. HERRERA \"A\"",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 43,
+        "goles_contra": 18,
+        "puntos": 21
+      },
+      {
+        "posicion": 5,
+        "equipo": "ORELLANA COSTA DULCE \"A\"",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 24,
+        "goles_contra": 17,
+        "puntos": 20
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.P. VALDIVIA \"A\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 15,
+        "goles_contra": 20,
+        "puntos": 17
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D.VALDEHORNILLO \"A\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 22,
+        "goles_contra": 16,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "ATHLETIC VALLE A.D. \"A\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 28,
+        "goles_contra": 28,
+        "puntos": 15
+      },
+      {
+        "posicion": 9,
+        "equipo": "A.D. SIRUELA \"A\"",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 14,
+        "goles_contra": 16,
+        "puntos": 15
+      },
+      {
+        "posicion": 10,
+        "equipo": "ENTRERRIOS F.C. \"A\"",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 20,
+        "goles_contra": 18,
+        "puntos": 12
+      },
+      {
+        "posicion": 11,
+        "equipo": "CD S.T. PALAZUELO",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 24,
+        "goles_contra": 29,
+        "puntos": 12
+      },
+      {
+        "posicion": 12,
+        "equipo": "A.D. PUEBLA DE ALCOCER",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 17,
+        "goles_contra": 34,
+        "puntos": 8
+      },
+      {
+        "posicion": 13,
+        "equipo": "E.F.D. CASAS DE DON PEDRO \"A\"",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 11,
+        "goles_contra": 46,
+        "puntos": 6
+      },
+      {
+        "posicion": 14,
+        "equipo": "SPORTING MALPARTIDA \"A\"",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 13,
+        "goles_contra": 36,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.107Z"
+}

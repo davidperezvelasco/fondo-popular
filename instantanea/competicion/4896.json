@@ -1,0 +1,163 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4896,
+    "grupo": "GRUPO 3",
+    "edicion": "SEGUNDA DIVISION EXTREMEÑA JUVENIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "jornada_actual": 12,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "CLUB DEPORTIVO CALAMONTE ACADEMIA \"A\"",
+        "jugados": 11,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 85,
+        "goles_contra": 7,
+        "puntos": 33
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.P. GUAREÑA \"A\"",
+        "jugados": 12,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 53,
+        "goles_contra": 16,
+        "puntos": 27
+      },
+      {
+        "posicion": 3,
+        "equipo": "ACADEMIA EXTREMADURA \"B\"",
+        "jugados": 10,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 50,
+        "goles_contra": 15,
+        "puntos": 27
+      },
+      {
+        "posicion": 4,
+        "equipo": "TRUJILLANOS CLUB DE FUTBOL \"A\"",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 48,
+        "goles_contra": 18,
+        "puntos": 23
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. ZARCEÑO",
+        "jugados": 11,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 53,
+        "goles_contra": 13,
+        "puntos": 22
+      },
+      {
+        "posicion": 6,
+        "equipo": "ATLETICO TORREMEJIA CLUB DE FUTBOL",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 42,
+        "goles_contra": 24,
+        "puntos": 16
+      },
+      {
+        "posicion": 7,
+        "equipo": "SPORTING CLUB GARROVILLA \"A\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 22,
+        "goles_contra": 38,
+        "puntos": 15
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. DON ALVARO",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 35,
+        "goles_contra": 32,
+        "puntos": 14
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. LA CORCHERA RÓTULOS ROLUME \"A\"",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 29,
+        "goles_contra": 37,
+        "puntos": 11
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D.CIUDAD DE ALMENDRALEJO - STRATA PAVIMENTOS \"A\"",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 27,
+        "goles_contra": 46,
+        "puntos": 11
+      },
+      {
+        "posicion": 11,
+        "equipo": "E.F. EMERITA AUGUSTA \"B\"",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 16,
+        "goles_contra": 71,
+        "puntos": 3
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. NUEVA CIUDAD \"A\"",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 8,
+        "goles_contra": 70,
+        "puntos": 3
+      },
+      {
+        "posicion": 13,
+        "equipo": "MERIDA FOOTBALL ACADEMY \"A\"",
+        "jugados": 10,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 11,
+        "goles_contra": 92,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.680Z"
+}

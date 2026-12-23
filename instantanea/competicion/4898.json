@@ -1,0 +1,141 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4898,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA JUVENIL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. COLEGIO SAN JOSÉ \"A\"",
+        "jugados": 8,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 38,
+        "goles_contra": 12,
+        "puntos": 19
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. CIUDAD DE ALMENDRALEJO \"A\"",
+        "jugados": 8,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 36,
+        "goles_contra": 28,
+        "puntos": 18
+      },
+      {
+        "posicion": 3,
+        "equipo": "E.D. CASAREÑA \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 41,
+        "goles_contra": 33,
+        "puntos": 17
+      },
+      {
+        "posicion": 4,
+        "equipo": "CLUB UNION DEPORTIVA RENA \"A\"",
+        "jugados": 8,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 35,
+        "goles_contra": 29,
+        "puntos": 15
+      },
+      {
+        "posicion": 5,
+        "equipo": "BADAJOZ GRUPO RIO ACV \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 40,
+        "goles_contra": 31,
+        "puntos": 14
+      },
+      {
+        "posicion": 6,
+        "equipo": "E.F. JARANDILLA \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 51,
+        "goles_contra": 28,
+        "puntos": 12
+      },
+      {
+        "posicion": 7,
+        "equipo": "NAVALMORAL F.S. \"A\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 46,
+        "goles_contra": 24,
+        "puntos": 12
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. FUENTES DE LEON FUTSAL \"A\"",
+        "jugados": 7,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 15,
+        "goles_contra": 27,
+        "puntos": 8
+      },
+      {
+        "posicion": 9,
+        "equipo": "GLOBALPAINT A.D. ATLETICO MALPARTIDA F.S. \"A\"",
+        "jugados": 7,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 5,
+        "goles_favor": 6,
+        "goles_contra": 31,
+        "puntos": 6
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. GIMNASTICO DON BENITO \"A\"",
+        "jugados": 9,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 10,
+        "goles_contra": 55,
+        "puntos": 4
+      },
+      {
+        "posicion": 11,
+        "equipo": "ALBROKSA F.S.",
+        "jugados": 7,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 11,
+        "goles_contra": 31,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.853Z"
+}

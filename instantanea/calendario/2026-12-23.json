@@ -18,9 +18,9 @@
         "hora": "17:00",
         "local": "Atlético Trobajo H \"B\"",
         "visitante": "C. y D. Leonesa S.A.D. \"B\"",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
+        "goles_local": 11,
+        "goles_visitante": 2,
+        "calidad_acta": "correct"
       },
       {
         "grupo_id": 135764,
@@ -35,9 +35,9 @@
         "hora": "17:00",
         "local": "E.F. MORALA ACADEMIA \"E\"",
         "visitante": "E.F. MORALA ACADEMIA \"B\"",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
+        "goles_local": 3,
+        "goles_visitante": 9,
+        "calidad_acta": "partial"
       },
       {
         "grupo_id": 135742,
@@ -103,9 +103,9 @@
         "hora": "17:00",
         "local": "Atlético Trobajo H",
         "visitante": "C. y D. Leonesa S.A.D.",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
+        "goles_local": 0,
+        "goles_visitante": 8,
+        "calidad_acta": "correct"
       },
       {
         "grupo_id": 4897,
@@ -154,9 +154,9 @@
         "hora": "16:30",
         "local": "OLYMPIC PELEÑO C.F. \"B\"",
         "visitante": "OLYMPIC PELEÑO C.F. \"A\"",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
+        "goles_local": 1,
+        "goles_visitante": 4,
+        "calidad_acta": "partial"
       },
       {
         "grupo_id": 135318,
@@ -171,12 +171,12 @@
         "hora": "16:30",
         "local": "C.D. TALARRUBIAS",
         "visitante": "U.D. LA CRUZ VILLANOVENSE \"B\"",
-        "goles_local": null,
-        "goles_visitante": null,
-        "calidad_acta": null
+        "goles_local": 5,
+        "goles_visitante": 7,
+        "calidad_acta": "partial"
       }
     ],
     "hayMas": false
   },
-  "datosEn": "2026-12-23T09:52:49.204Z"
+  "datosEn": "2026-12-23T19:20:57.251Z"
 }

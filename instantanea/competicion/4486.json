@@ -1,0 +1,218 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4486,
+    "grupo": "GRUPO 4",
+    "edicion": "CAMPEONATO DE SEGUNDA FEDERACIÓN",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "jornada_actual": 15,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "RC RECREATIVO DE HUELVA SAD",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 5,
+        "perdidos": 1,
+        "goles_favor": 33,
+        "goles_contra": 11,
+        "puntos": 32
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. ESTEPONA FÚTBOL SENIOR",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 30,
+        "goles_contra": 21,
+        "puntos": 27
+      },
+      {
+        "posicion": 3,
+        "equipo": "BETIS DEPORTIVO BALOMPIÉ",
+        "jugados": 14,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 2,
+        "goles_favor": 21,
+        "goles_contra": 10,
+        "puntos": 26
+      },
+      {
+        "posicion": 4,
+        "equipo": "XEREZ C.D.",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 18,
+        "goles_contra": 8,
+        "puntos": 26
+      },
+      {
+        "posicion": 5,
+        "equipo": "LINARES DEPORTIVO",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 23,
+        "goles_contra": 17,
+        "puntos": 26
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. CIUDAD DE LUCENA",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 25,
+        "goles_contra": 20,
+        "puntos": 26
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. BADAJOZ SAD \"A\"",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 20,
+        "goles_contra": 22,
+        "puntos": 26
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. DON BENITO \"A\"",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 22,
+        "goles_contra": 19,
+        "puntos": 25
+      },
+      {
+        "posicion": 9,
+        "equipo": "MARBELLA FC",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 6,
+        "perdidos": 5,
+        "goles_favor": 14,
+        "goles_contra": 14,
+        "puntos": 18
+      },
+      {
+        "posicion": 10,
+        "equipo": "SEVILLA ATLETICO",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 6,
+        "perdidos": 5,
+        "goles_favor": 22,
+        "goles_contra": 23,
+        "puntos": 18
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. TENERIFE B",
+        "jugados": 14,
+        "ganados": 5,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 18,
+        "goles_contra": 20,
+        "puntos": 18
+      },
+      {
+        "posicion": 12,
+        "equipo": "CLUB ATLÉTICO CENTRAL",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 19,
+        "goles_contra": 27,
+        "puntos": 18
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.P. MIJAS LAS LAGUNAS",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 6,
+        "perdidos": 6,
+        "goles_favor": 27,
+        "goles_contra": 30,
+        "puntos": 15
+      },
+      {
+        "posicion": 14,
+        "equipo": "SALERM COSMETICS PUENTE GENIL F.C.",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 16,
+        "goles_contra": 20,
+        "puntos": 15
+      },
+      {
+        "posicion": 15,
+        "equipo": "CLUB ATLÉTICO ANTONIANO",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 18,
+        "goles_contra": 26,
+        "puntos": 15
+      },
+      {
+        "posicion": 16,
+        "equipo": "ATL. SANLUQUEÑO C.F.",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 5,
+        "perdidos": 7,
+        "goles_favor": 20,
+        "goles_contra": 27,
+        "puntos": 14
+      },
+      {
+        "posicion": 17,
+        "equipo": "LAS PALMAS ATLÉTICO",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 9,
+        "goles_favor": 15,
+        "goles_contra": 27,
+        "puntos": 12
+      },
+      {
+        "posicion": 18,
+        "equipo": "U.D. TAMARACEITE",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 12,
+        "goles_contra": 31,
+        "puntos": 9
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.654Z"
+}

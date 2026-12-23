@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 5266,
+    "grupo": "GRUPO 2",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA INFANTIL JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 91,
+      "goles": 395,
+      "local": 46,
+      "empate": 12,
+      "visitante": 33,
+      "con_cero": 36,
+      "actas": 91,
+      "actas_correctas": 1
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:21:00.807Z"
+}

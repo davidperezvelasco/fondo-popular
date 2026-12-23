@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4533,
+    "grupo": "GRUPO 5",
+    "edicion": "CAMPEONATO DE DIVISION HONOR JUVENIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 14,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 112,
+      "goles": 311,
+      "local": 46,
+      "empate": 30,
+      "visitante": 36,
+      "con_cero": 57,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:58.888Z"
+}

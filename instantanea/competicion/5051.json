@@ -1,0 +1,119 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5051,
+    "grupo": "GRUPO 4",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA ALEVIN FUTBOL 7 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 7,
+    "jornada_actual": 7,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "F.M.D. ZAFRA \"A\"",
+        "jugados": 7,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 42,
+        "goles_contra": 7,
+        "puntos": 21
+      },
+      {
+        "posicion": 2,
+        "equipo": "S.P. VILLAFRANCA \"A\"",
+        "jugados": 6,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 36,
+        "goles_contra": 10,
+        "puntos": 15
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.P. GRAN MAESTRE \"A\"",
+        "jugados": 6,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 25,
+        "goles_contra": 12,
+        "puntos": 12
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. E.F. FUENTE DE CANTOS \"A\"",
+        "jugados": 6,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 23,
+        "goles_contra": 14,
+        "puntos": 12
+      },
+      {
+        "posicion": 5,
+        "equipo": "ACADEMIA EXTREMADURA \"A\"",
+        "jugados": 6,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 28,
+        "goles_contra": 18,
+        "puntos": 9
+      },
+      {
+        "posicion": 6,
+        "equipo": "U.C. LA ESTRELLA \"A\"",
+        "jugados": 6,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 13,
+        "goles_contra": 28,
+        "puntos": 6
+      },
+      {
+        "posicion": 7,
+        "equipo": "E.M.F. AZUAGA \"A\"",
+        "jugados": 6,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 13,
+        "goles_contra": 33,
+        "puntos": 6
+      },
+      {
+        "posicion": 8,
+        "equipo": "A.D. LLERENENSE \"A\"",
+        "jugados": 7,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 12,
+        "goles_contra": 39,
+        "puntos": 3
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.P. BELENENSE \"A\"",
+        "jugados": 6,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 3,
+        "goles_contra": 34,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.392Z"
+}

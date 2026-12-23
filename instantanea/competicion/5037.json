@@ -1,0 +1,108 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5037,
+    "grupo": "GRUPO 7",
+    "edicion": "SEGUNDA DIVISION EXTREMEÑA JUVENIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 8,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D.F. TORREORGAZ \"A\"",
+        "jugados": 8,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 41,
+        "goles_contra": 11,
+        "puntos": 22
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. DIOCESANO \"C\"",
+        "jugados": 9,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 38,
+        "goles_contra": 12,
+        "puntos": 20
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. MOCTEZUMA \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 27,
+        "goles_contra": 21,
+        "puntos": 17
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.P. BROCENSE \"A\"",
+        "jugados": 9,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 29,
+        "goles_contra": 31,
+        "puntos": 13
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. NUEVO CACERES SAN FRANCISCO \"B\"",
+        "jugados": 9,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 5,
+        "goles_favor": 24,
+        "goles_contra": 33,
+        "puntos": 12
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.F. TRUJILLO \"A\"",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 12,
+        "goles_contra": 29,
+        "puntos": 7
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D.CACEREÑO ATL. VERACRUZ \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 27,
+        "goles_contra": 36,
+        "puntos": 6
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.P. CACEREÑO SAD TAMBO \"C\"",
+        "jugados": 9,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 14,
+        "goles_contra": 39,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.344Z"
+}

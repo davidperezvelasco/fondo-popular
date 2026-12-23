@@ -1226,23 +1226,6 @@ function tarjetaCompeticion(g) {
 function escudoEquipoGrande(nombre, clase = '') {
   return escudo(nombre, 'escudo-grande ' + clase);
 }
-function escudoFederacion(codigo, nombre) {
-  const caja = h('span', { class: 'escudo escudo-federacion', 'aria-hidden': 'true' });
-  const conLetras = () => {
-    caja.className = 'escudo escudo-federacion';
-    caja.classList.add(claseColorDe(nombre || codigo));
-    caja.textContent = iniciales(nombre || codigo || '');
-  };
-  if (codigo) {
-    const img = h('img', {
-      src: (ORIGIN || '') + '/api/escudo/federacion/' + encodeURIComponent(codigo),
-      alt: '', loading: 'lazy', decoding: 'async', crossorigin: 'anonymous',
-    });
-    img.addEventListener('error', () => { img.remove(); conLetras(); });
-    caja.appendChild(img);
-  } else conLetras();
-  return caja;
-}
 /* Fila compacta de un grupo dentro de su competición agrupada. */
 function filaCompeticion(g) {
   const con = Number(g.partidos_con_resultado || 0);

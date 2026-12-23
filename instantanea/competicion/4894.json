@@ -1,0 +1,163 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4894,
+    "grupo": "GRUPO BLANU 4",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 11,
+    "jornada_actual": 11,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "ESCUELA FUTBOL PEÑA EL VALLE \"A\"",
+        "jugados": 10,
+        "ganados": 10,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 51,
+        "goles_contra": 4,
+        "puntos": 30
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. LA ROCA \"A\"",
+        "jugados": 10,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 32,
+        "goles_contra": 10,
+        "puntos": 25
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.F. CASAR DE CACERES COOPRADO",
+        "jugados": 10,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 31,
+        "goles_contra": 15,
+        "puntos": 24
+      },
+      {
+        "posicion": 4,
+        "equipo": "U.P. BARBAÑO \"A\"",
+        "jugados": 10,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 22,
+        "goles_contra": 17,
+        "puntos": 20
+      },
+      {
+        "posicion": 5,
+        "equipo": "AGR.D. VALDEFUENTES \"A\"",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 17,
+        "goles_contra": 15,
+        "puntos": 17
+      },
+      {
+        "posicion": 6,
+        "equipo": "A.D. SANTA QUITERIA \"A\"",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 26,
+        "goles_contra": 21,
+        "puntos": 16
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.P. SALUDEÑO \"A\"",
+        "jugados": 10,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 19,
+        "goles_contra": 16,
+        "puntos": 12
+      },
+      {
+        "posicion": 8,
+        "equipo": "SPORTING CLUB GARROVILLA",
+        "jugados": 10,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 18,
+        "goles_contra": 19,
+        "puntos": 12
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.P. AMANECER \"B\"",
+        "jugados": 10,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 14,
+        "goles_contra": 25,
+        "puntos": 11
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.P. BROCENSE \"A\"",
+        "jugados": 11,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 11,
+        "goles_contra": 27,
+        "puntos": 9
+      },
+      {
+        "posicion": 11,
+        "equipo": "CD MADROÑERA OLIMPIA",
+        "jugados": 10,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 10,
+        "goles_contra": 20,
+        "puntos": 8
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.P. ESTUDIANTES NAZARET",
+        "jugados": 10,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 6,
+        "goles_contra": 31,
+        "puntos": 4
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D.CACEREÑO ATL. VERACRUZ",
+        "jugados": 11,
+        "ganados": 0,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 8,
+        "goles_contra": 45,
+        "puntos": 2
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.560Z"
+}

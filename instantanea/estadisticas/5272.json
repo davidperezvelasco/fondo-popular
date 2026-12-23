@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 5272,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "CAMPEONATO DE PRIMERA FEDERACION DE FUTBOL FEMENINO",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 6,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 69,
+      "goles": 209,
+      "local": 32,
+      "empate": 16,
+      "visitante": 21,
+      "con_cero": 34,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:21:00.859Z"
+}

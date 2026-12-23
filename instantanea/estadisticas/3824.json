@@ -1,0 +1,49 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3824,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "DIVISION DE HONOR EXTREMADURA INFANTIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 91,
+      "goles": 383,
+      "local": 49,
+      "empate": 10,
+      "visitante": 32,
+      "con_cero": 50,
+      "actas": 90,
+      "actas_correctas": 15
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 4
+      },
+      {
+        "orden": 1,
+        "goles": 17
+      },
+      {
+        "orden": 2,
+        "goles": 15
+      },
+      {
+        "orden": 3,
+        "goles": 11
+      },
+      {
+        "orden": 4,
+        "goles": 10
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.499Z"
+}

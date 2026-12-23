@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4896,
+    "grupo": "GRUPO 3",
+    "edicion": "SEGUNDA DIVISION EXTREMEÑA JUVENIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "resumen": {
+      "partidos": 156,
+      "con_resultado": 71,
+      "goles": 479,
+      "local": 33,
+      "empate": 5,
+      "visitante": 33,
+      "con_cero": 28,
+      "actas": 70,
+      "actas_correctas": 70
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 62
+      },
+      {
+        "orden": 1,
+        "goles": 70
+      },
+      {
+        "orden": 2,
+        "goles": 75
+      },
+      {
+        "orden": 3,
+        "goles": 83
+      },
+      {
+        "orden": 4,
+        "goles": 88
+      },
+      {
+        "orden": 5,
+        "goles": 90
+      },
+      {
+        "orden": 6,
+        "goles": 8
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.698Z"
+}

@@ -1,0 +1,196 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4547,
+    "grupo": "GRUPO 4",
+    "edicion": "CAMPEONATO DE DIVISION DE HONOR JUVENIL DE FUTBOL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "CLUB INTER MOVISTAR F.S.",
+        "jugados": 13,
+        "ganados": 12,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 78,
+        "goles_contra": 24,
+        "puntos": 37
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D.MOPRISALA OLIAS DEL REY",
+        "jugados": 13,
+        "ganados": 11,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 79,
+        "goles_contra": 40,
+        "puntos": 33
+      },
+      {
+        "posicion": 3,
+        "equipo": "A.D. ALCORCON F.S. SERBIS",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 72,
+        "goles_contra": 32,
+        "puntos": 31
+      },
+      {
+        "posicion": 4,
+        "equipo": "VIÑA ALBALI VALDEPEÑAS",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 59,
+        "goles_contra": 29,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D.E LEGANES F.S.",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 56,
+        "goles_contra": 42,
+        "puntos": 27
+      },
+      {
+        "posicion": 6,
+        "equipo": "F.S. LIMONES 5",
+        "jugados": 13,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 57,
+        "goles_contra": 33,
+        "puntos": 25
+      },
+      {
+        "posicion": 7,
+        "equipo": "MRB F.S MOSTOLES",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 47,
+        "goles_contra": 41,
+        "puntos": 21
+      },
+      {
+        "posicion": 8,
+        "equipo": "PARCITANK FUTSAL VILLAROBLEDO",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 70,
+        "goles_contra": 67,
+        "puntos": 20
+      },
+      {
+        "posicion": 9,
+        "equipo": "ENERTEL FUTBOL SALA TALAVERA",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 54,
+        "goles_contra": 41,
+        "puntos": 19
+      },
+      {
+        "posicion": 10,
+        "equipo": "CIUDAD VILLA DE VALLECAS F.S.",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 57,
+        "goles_contra": 49,
+        "puntos": 18
+      },
+      {
+        "posicion": 11,
+        "equipo": "TALLERES ARROYO MANZANARES F.S.",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 46,
+        "goles_contra": 82,
+        "puntos": 13
+      },
+      {
+        "posicion": 12,
+        "equipo": "CDE MOSTOLES FUTSAL",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 9,
+        "goles_favor": 42,
+        "goles_contra": 73,
+        "puntos": 10
+      },
+      {
+        "posicion": 13,
+        "equipo": "CLUB PILARISTAS",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 42,
+        "goles_contra": 67,
+        "puntos": 7
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D. . CIUDAD DE GUADALAJARA F.S.",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 10,
+        "goles_favor": 34,
+        "goles_contra": 67,
+        "puntos": 7
+      },
+      {
+        "posicion": 15,
+        "equipo": "A.D. CACERES UNIVERSIDAD F.S. \"A\"",
+        "jugados": 13,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 11,
+        "goles_favor": 43,
+        "goles_contra": 101,
+        "puntos": 6
+      },
+      {
+        "posicion": 16,
+        "equipo": "ASOC. JEREZ FUTBOL SALA \"A\"",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 11,
+        "goles_favor": 26,
+        "goles_contra": 74,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.982Z"
+}

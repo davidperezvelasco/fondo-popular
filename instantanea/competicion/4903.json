@@ -1,0 +1,152 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4903,
+    "grupo": "GRUPO 1",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA ALEVIN FUTBOL 7 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "E.F. MORALA ACADEMIA \"A\"",
+        "jugados": 9,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 63,
+        "goles_contra": 13,
+        "puntos": 27
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. DIOCESANO \"A\"",
+        "jugados": 9,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 47,
+        "goles_contra": 12,
+        "puntos": 24
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.D. MONTEHERMOSO FUTSAL \"A\"",
+        "jugados": 9,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 40,
+        "goles_contra": 14,
+        "puntos": 22
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.P. VEDRUNA CÁCERES VEGAVERA HOME \"A\"",
+        "jugados": 9,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 54,
+        "goles_contra": 17,
+        "puntos": 21
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. ACADEMIA U.P. PLASENCIA \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 37,
+        "goles_contra": 32,
+        "puntos": 15
+      },
+      {
+        "posicion": 6,
+        "equipo": "A.D. CIUDAD DE PLASENCIA, C.F. \"A\"",
+        "jugados": 9,
+        "ganados": 5,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 27,
+        "goles_contra": 33,
+        "puntos": 15
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. CORIA \"A\"",
+        "jugados": 9,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 32,
+        "goles_contra": 25,
+        "puntos": 13
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. NUEVO CACERES SAN FRANCISCO \"A\"",
+        "jugados": 9,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 20,
+        "goles_contra": 37,
+        "puntos": 10
+      },
+      {
+        "posicion": 9,
+        "equipo": "CANTERA MORALO C.P. \"A\"",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 25,
+        "goles_contra": 38,
+        "puntos": 7
+      },
+      {
+        "posicion": 10,
+        "equipo": "E.F. TALAYUELA \"A\"",
+        "jugados": 9,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 18,
+        "goles_contra": 50,
+        "puntos": 3
+      },
+      {
+        "posicion": 11,
+        "equipo": "VILLA DE MORALEJA A.D. \"A\"",
+        "jugados": 9,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 13,
+        "goles_contra": 51,
+        "puntos": 1
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.P. CACEREÑO SAD TAMBO \"A\"",
+        "jugados": 9,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 13,
+        "goles_contra": 67,
+        "puntos": 1
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.999Z"
+}

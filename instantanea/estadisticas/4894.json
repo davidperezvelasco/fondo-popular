@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4894,
+    "grupo": "GRUPO BLANU 4",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 156,
+      "con_resultado": 66,
+      "goles": 265,
+      "local": 33,
+      "empate": 8,
+      "visitante": 25,
+      "con_cero": 31,
+      "actas": 66,
+      "actas_correctas": 65
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 40
+      },
+      {
+        "orden": 1,
+        "goles": 40
+      },
+      {
+        "orden": 2,
+        "goles": 44
+      },
+      {
+        "orden": 3,
+        "goles": 40
+      },
+      {
+        "orden": 4,
+        "goles": 41
+      },
+      {
+        "orden": 5,
+        "goles": 52
+      },
+      {
+        "orden": 6,
+        "goles": 5
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.580Z"
+}

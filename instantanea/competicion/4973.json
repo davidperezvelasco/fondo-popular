@@ -1,0 +1,141 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4973,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA FEMENINA IBERITOS",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 8,
+    "jornada_actual": 8,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "EXTREMADURA FEMENINO C.F. \"B\"",
+        "jugados": 8,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 43,
+        "goles_contra": 9,
+        "puntos": 22
+      },
+      {
+        "posicion": 2,
+        "equipo": "CD FEMENINO VILLANOVENSE \"B\"",
+        "jugados": 7,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 46,
+        "goles_contra": 5,
+        "puntos": 19
+      },
+      {
+        "posicion": 3,
+        "equipo": "AD EL VALLE MONTIJO \"A\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 23,
+        "goles_contra": 10,
+        "puntos": 13
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.P. SAN MIGUEL - PLASENCIA \"B\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 29,
+        "goles_contra": 18,
+        "puntos": 13
+      },
+      {
+        "posicion": 5,
+        "equipo": "EXTREMADURA FEMENINO C.F. \"C\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 18,
+        "goles_contra": 23,
+        "puntos": 13
+      },
+      {
+        "posicion": 6,
+        "equipo": "SPORTEXTREMADURA C.D. \"C\"",
+        "jugados": 7,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 27,
+        "goles_contra": 8,
+        "puntos": 12
+      },
+      {
+        "posicion": 7,
+        "equipo": "SPORTEXTREMADURA C.D. \"D\"",
+        "jugados": 7,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 18,
+        "goles_contra": 15,
+        "puntos": 10
+      },
+      {
+        "posicion": 8,
+        "equipo": "FEMINAS DON BENITO F.C. \"B\"",
+        "jugados": 7,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 12,
+        "goles_contra": 22,
+        "puntos": 7
+      },
+      {
+        "posicion": 9,
+        "equipo": "U.C. LA ESTRELLA \"A\"",
+        "jugados": 7,
+        "ganados": 1,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 11,
+        "goles_contra": 32,
+        "puntos": 4
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. ALFAR-SALVATIERRA \"A\"",
+        "jugados": 7,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 11,
+        "goles_contra": 45,
+        "puntos": 3
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. LA CORCHERA CESPEX \"A\"",
+        "jugados": 8,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 3,
+        "goles_contra": 54,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.198Z"
+}

@@ -1,0 +1,174 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5265,
+    "grupo": "GRUPO 1",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA INFANTIL JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. CORIA \"A\"",
+        "jugados": 13,
+        "ganados": 12,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 58,
+        "goles_contra": 10,
+        "puntos": 36
+      },
+      {
+        "posicion": 2,
+        "equipo": "IMPERIO DE MERIDA C.P. - GALEINOX \"A\"",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 39,
+        "goles_contra": 12,
+        "puntos": 31
+      },
+      {
+        "posicion": 3,
+        "equipo": "C.F. PIZARRO \"A\"",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 44,
+        "goles_contra": 20,
+        "puntos": 29
+      },
+      {
+        "posicion": 4,
+        "equipo": "A.D. MERIDA \"B\"",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 42,
+        "goles_contra": 17,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.D. CASTUERA SUBASTACAR \"A\"",
+        "jugados": 13,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 41,
+        "goles_contra": 27,
+        "puntos": 26
+      },
+      {
+        "posicion": 6,
+        "equipo": "VILLA DE MORALEJA A.D. \"A\"",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 26,
+        "goles_contra": 23,
+        "puntos": 19
+      },
+      {
+        "posicion": 7,
+        "equipo": "U.D. LA CRUZ VILLANOVENSE \"B\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 4,
+        "perdidos": 5,
+        "goles_favor": 18,
+        "goles_contra": 17,
+        "puntos": 16
+      },
+      {
+        "posicion": 8,
+        "equipo": "C.D. INICIA \"A\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 21,
+        "goles_contra": 24,
+        "puntos": 14
+      },
+      {
+        "posicion": 9,
+        "equipo": "E.F. MIAJADAS \"A\"",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 5,
+        "perdidos": 5,
+        "goles_favor": 30,
+        "goles_contra": 35,
+        "puntos": 14
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.P. VEDRUNA CÁCERES HOTEL DON MANUEL \"A\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 16,
+        "goles_contra": 25,
+        "puntos": 14
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. NUEVO CACERES SAN FRANCISCO \"A\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 21,
+        "goles_contra": 29,
+        "puntos": 13
+      },
+      {
+        "posicion": 12,
+        "equipo": "A.D. CIUDAD DE PLASENCIA, C.F. \"A\"",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 16,
+        "goles_contra": 42,
+        "puntos": 13
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. DON BENITO \"B\"",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 13,
+        "goles_contra": 36,
+        "puntos": 9
+      },
+      {
+        "posicion": 14,
+        "equipo": "E.F. TALAYUELA \"A\"",
+        "jugados": 13,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 13,
+        "goles_favor": 9,
+        "goles_contra": 77,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.738Z"
+}

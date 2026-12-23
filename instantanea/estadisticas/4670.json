@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4670,
+    "grupo": "GRUPO 3",
+    "edicion": "CAMPEONATO DE SEGUNDA FEDERACIÓN DE FUTBOL FEMENINO",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 12,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 84,
+      "goles": 257,
+      "local": 30,
+      "empate": 20,
+      "visitante": 34,
+      "con_cero": 38,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:59.397Z"
+}

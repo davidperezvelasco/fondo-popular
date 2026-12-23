@@ -1,0 +1,185 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5262,
+    "grupo": "GRUPO BLANU 1",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 10,
+    "jornada_actual": 12,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.F. PIORNAL",
+        "jugados": 11,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 32,
+        "goles_contra": 8,
+        "puntos": 31
+      },
+      {
+        "posicion": 2,
+        "equipo": "A.D. NUEVO PLASENCIA",
+        "jugados": 10,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 49,
+        "goles_contra": 5,
+        "puntos": 28
+      },
+      {
+        "posicion": 3,
+        "equipo": "LAS HURDES DESTINO NATURAL C.F. \"A\"",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 33,
+        "goles_contra": 11,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "A.D. TORREJONCILLO",
+        "jugados": 11,
+        "ganados": 9,
+        "empatados": 0,
+        "perdidos": 2,
+        "goles_favor": 32,
+        "goles_contra": 13,
+        "puntos": 27
+      },
+      {
+        "posicion": 5,
+        "equipo": "C.P. MONTEHERMOSO \"B\"",
+        "jugados": 12,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 27,
+        "goles_contra": 14,
+        "puntos": 19
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.P. NAVACONCEJO",
+        "jugados": 11,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 33,
+        "goles_contra": 21,
+        "puntos": 19
+      },
+      {
+        "posicion": 7,
+        "equipo": "IMPERIAL CUACOS DE YUSTE \"A\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 4,
+        "goles_favor": 25,
+        "goles_contra": 24,
+        "puntos": 17
+      },
+      {
+        "posicion": 8,
+        "equipo": "A.D. CIUDAD DE PLASENCIA PROMESAS \"B\"",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 22,
+        "goles_contra": 16,
+        "puntos": 16
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.F. JERTE",
+        "jugados": 11,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 21,
+        "goles_contra": 18,
+        "puntos": 16
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.P. SAN MIGUEL - PLASENCIA",
+        "jugados": 11,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 33,
+        "goles_contra": 21,
+        "puntos": 14
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.P. LOSAREÑO",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 9,
+        "goles_contra": 24,
+        "puntos": 7
+      },
+      {
+        "posicion": 12,
+        "equipo": "NORTE DE EXTREMADURA ACADEMII",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 12,
+        "goles_contra": 25,
+        "puntos": 6
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. GALISTEO",
+        "jugados": 11,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 13,
+        "goles_contra": 42,
+        "puntos": 6
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.P. HERVAS \"A\"",
+        "jugados": 12,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 8,
+        "goles_contra": 45,
+        "puntos": 6
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.D. VILLA DE CAÑAVERAL \"A\"",
+        "jugados": 11,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 10,
+        "goles_favor": 8,
+        "goles_contra": 70,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.583Z"
+}

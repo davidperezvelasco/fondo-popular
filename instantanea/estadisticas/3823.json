@@ -1,0 +1,53 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3823,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "DIVISION DE HONOR EXTREMADURA CADETE",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 182,
+      "con_resultado": 91,
+      "goles": 328,
+      "local": 37,
+      "empate": 24,
+      "visitante": 30,
+      "con_cero": 36,
+      "actas": 90,
+      "actas_correctas": 16
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 8
+      },
+      {
+        "orden": 1,
+        "goles": 8
+      },
+      {
+        "orden": 2,
+        "goles": 9
+      },
+      {
+        "orden": 3,
+        "goles": 4
+      },
+      {
+        "orden": 4,
+        "goles": 10
+      },
+      {
+        "orden": 5,
+        "goles": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.430Z"
+}

@@ -1,0 +1,174 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 5272,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "CAMPEONATO DE PRIMERA FEDERACION DE FUTBOL FEMENINO",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 6,
+    "jornada_actual": 10,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "LEVANTE U.D. S.A.D.",
+        "jugados": 10,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 33,
+        "goles_contra": 16,
+        "puntos": 25
+      },
+      {
+        "posicion": 2,
+        "equipo": "ALHAMA C.F.",
+        "jugados": 10,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 15,
+        "goles_contra": 7,
+        "puntos": 20
+      },
+      {
+        "posicion": 3,
+        "equipo": "F.C. BARCELONA B",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 23,
+        "goles_contra": 15,
+        "puntos": 17
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D.F. OSASUNA FEMENINO",
+        "jugados": 9,
+        "ganados": 4,
+        "empatados": 4,
+        "perdidos": 1,
+        "goles_favor": 17,
+        "goles_contra": 7,
+        "puntos": 16
+      },
+      {
+        "posicion": 5,
+        "equipo": "CACEREÑO FEMENINO \"A\"",
+        "jugados": 10,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 13,
+        "goles_contra": 12,
+        "puntos": 16
+      },
+      {
+        "posicion": 6,
+        "equipo": "REAL UNIÓN DE TENERIFE SANTA CRUZ",
+        "jugados": 10,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 13,
+        "goles_contra": 13,
+        "puntos": 15
+      },
+      {
+        "posicion": 7,
+        "equipo": "VILLARREAL C.F.",
+        "jugados": 10,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 13,
+        "goles_contra": 13,
+        "puntos": 15
+      },
+      {
+        "posicion": 8,
+        "equipo": "CLUB ATLÉTICO DE MADRID B",
+        "jugados": 10,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 18,
+        "goles_contra": 23,
+        "puntos": 13
+      },
+      {
+        "posicion": 9,
+        "equipo": "SPORTEXTREMADURA C.D. \"A\"",
+        "jugados": 10,
+        "ganados": 3,
+        "empatados": 4,
+        "perdidos": 3,
+        "goles_favor": 8,
+        "goles_contra": 14,
+        "puntos": 13
+      },
+      {
+        "posicion": 10,
+        "equipo": "ATHLETIC CLUB B",
+        "jugados": 10,
+        "ganados": 3,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 10,
+        "goles_contra": 16,
+        "puntos": 12
+      },
+      {
+        "posicion": 11,
+        "equipo": "REAL SOCIEDAD DE FUTBOL B",
+        "jugados": 10,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 8,
+        "goles_contra": 16,
+        "puntos": 10
+      },
+      {
+        "posicion": 12,
+        "equipo": "C.D. TENERIFE FEMENINO B",
+        "jugados": 9,
+        "ganados": 2,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 8,
+        "goles_contra": 13,
+        "puntos": 8
+      },
+      {
+        "posicion": 13,
+        "equipo": "C.D. ALBA FUNDACIÓN FEMENINO",
+        "jugados": 10,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 16,
+        "goles_contra": 19,
+        "puntos": 7
+      },
+      {
+        "posicion": 14,
+        "equipo": "REAL MADRID C.F. B",
+        "jugados": 10,
+        "ganados": 0,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 14,
+        "goles_contra": 25,
+        "puntos": 4
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.841Z"
+}

@@ -1,0 +1,196 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4554,
+    "grupo": "GRUPO 3",
+    "edicion": "CAMPEONATO DE SEGUNDA DIVISION DE FUTBOL SALA FEMENINO",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "jornada_actual": 13,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D.E. LEGANÉS F.S MASDEPORTE",
+        "jugados": 13,
+        "ganados": 10,
+        "empatados": 1,
+        "perdidos": 2,
+        "goles_favor": 69,
+        "goles_contra": 37,
+        "puntos": 31
+      },
+      {
+        "posicion": 2,
+        "equipo": "ALMAGRO F.S.F.",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 1,
+        "goles_favor": 58,
+        "goles_contra": 19,
+        "puntos": 30
+      },
+      {
+        "posicion": 3,
+        "equipo": "FUNDACIÓN UAPO GRANADA F.S. FEMENINO",
+        "jugados": 13,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 1,
+        "goles_favor": 54,
+        "goles_contra": 30,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "CFS FEMENINO SAN FERNANDO",
+        "jugados": 13,
+        "ganados": 7,
+        "empatados": 5,
+        "perdidos": 1,
+        "goles_favor": 54,
+        "goles_contra": 24,
+        "puntos": 26
+      },
+      {
+        "posicion": 5,
+        "equipo": "MAJADAHONDA F.S.AFAR 4",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 3,
+        "perdidos": 4,
+        "goles_favor": 42,
+        "goles_contra": 38,
+        "puntos": 21
+      },
+      {
+        "posicion": 6,
+        "equipo": "IES LUIS DE CAMOENS",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 52,
+        "goles_contra": 42,
+        "puntos": 19
+      },
+      {
+        "posicion": 7,
+        "equipo": "ATLETICO NAVALCARNERO",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 37,
+        "goles_contra": 32,
+        "puntos": 19
+      },
+      {
+        "posicion": 8,
+        "equipo": "GLOBALCAJA ALBACETE F.S.",
+        "jugados": 13,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 34,
+        "goles_contra": 29,
+        "puntos": 19
+      },
+      {
+        "posicion": 9,
+        "equipo": "MARTOS F.S. JAEN PARAISO INTERIOR",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 43,
+        "goles_contra": 35,
+        "puntos": 17
+      },
+      {
+        "posicion": 10,
+        "equipo": "DOS HERMANAS F.S. C.D.",
+        "jugados": 13,
+        "ganados": 5,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 42,
+        "goles_contra": 53,
+        "puntos": 16
+      },
+      {
+        "posicion": 11,
+        "equipo": "CD SALESIANOS PUERTOLLANO",
+        "jugados": 13,
+        "ganados": 3,
+        "empatados": 6,
+        "perdidos": 4,
+        "goles_favor": 33,
+        "goles_contra": 25,
+        "puntos": 15
+      },
+      {
+        "posicion": 12,
+        "equipo": "ARRIVA A.D. ALCORCON FSF",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 40,
+        "goles_contra": 39,
+        "puntos": 15
+      },
+      {
+        "posicion": 13,
+        "equipo": "UDAF AFANION",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 35,
+        "goles_contra": 44,
+        "puntos": 15
+      },
+      {
+        "posicion": 14,
+        "equipo": "RAMÓN Y CAJAL FÉMINAS",
+        "jugados": 13,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 8,
+        "goles_favor": 19,
+        "goles_contra": 47,
+        "puntos": 13
+      },
+      {
+        "posicion": 15,
+        "equipo": "MELILLA CIUDAD DEL DEPORTE TORREBLANCA C.F.",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 2,
+        "perdidos": 10,
+        "goles_favor": 11,
+        "goles_contra": 77,
+        "puntos": 5
+      },
+      {
+        "posicion": 16,
+        "equipo": "CD LA GARROVILLA FEMENINO \"A\"",
+        "jugados": 13,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 12,
+        "goles_favor": 23,
+        "goles_contra": 75,
+        "puntos": 3
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.053Z"
+}

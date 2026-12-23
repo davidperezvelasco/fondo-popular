@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4505,
+    "grupo": "GRUPO 14",
+    "edicion": "CAMPEONATO DE TERCERA FEDERACIÓN",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 16,
+    "resumen": {
+      "partidos": 306,
+      "con_resultado": 144,
+      "goles": 375,
+      "local": 56,
+      "empate": 42,
+      "visitante": 46,
+      "con_cero": 74,
+      "actas": 144,
+      "actas_correctas": 144
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 36
+      },
+      {
+        "orden": 1,
+        "goles": 56
+      },
+      {
+        "orden": 2,
+        "goles": 58
+      },
+      {
+        "orden": 3,
+        "goles": 62
+      },
+      {
+        "orden": 4,
+        "goles": 60
+      },
+      {
+        "orden": 5,
+        "goles": 82
+      },
+      {
+        "orden": 6,
+        "goles": 21
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.760Z"
+}

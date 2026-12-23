@@ -1,0 +1,141 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4984,
+    "grupo": "GRUPO 1",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA BENJAMIN FUTBOL 8 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.P. ESTUDIANTES NAZARET \"A\"",
+        "jugados": 8,
+        "ganados": 8,
+        "empatados": 0,
+        "perdidos": 0,
+        "goles_favor": 49,
+        "goles_contra": 14,
+        "puntos": 24
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. DIOCESANO \"A\"",
+        "jugados": 9,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 1,
+        "goles_favor": 40,
+        "goles_contra": 13,
+        "puntos": 20
+      },
+      {
+        "posicion": 3,
+        "equipo": "E.F. MORALA ACADEMIA \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 28,
+        "goles_contra": 18,
+        "puntos": 14
+      },
+      {
+        "posicion": 4,
+        "equipo": "C.D. NUEVO CACERES SAN FRANCISCO \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 2,
+        "goles_favor": 28,
+        "goles_contra": 20,
+        "puntos": 14
+      },
+      {
+        "posicion": 5,
+        "equipo": "A.D. CIUDAD DE PLASENCIA, C.F. \"A\"",
+        "jugados": 9,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 4,
+        "goles_favor": 36,
+        "goles_contra": 27,
+        "puntos": 13
+      },
+      {
+        "posicion": 6,
+        "equipo": "VILLA DE MORALEJA A.D. \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 1,
+        "perdidos": 3,
+        "goles_favor": 26,
+        "goles_contra": 26,
+        "puntos": 13
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. ACADEMIA U.P. PLASENCIA \"A\"",
+        "jugados": 8,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 3,
+        "goles_favor": 33,
+        "goles_contra": 25,
+        "puntos": 11
+      },
+      {
+        "posicion": 8,
+        "equipo": "E.F. JARANDILLA \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 21,
+        "goles_contra": 23,
+        "puntos": 7
+      },
+      {
+        "posicion": 9,
+        "equipo": "CANTERA MORALO C.P. \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 16,
+        "goles_contra": 31,
+        "puntos": 7
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. CORIA \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 24,
+        "goles_contra": 41,
+        "puntos": 6
+      },
+      {
+        "posicion": 11,
+        "equipo": "E.F. TALAYUELA \"A\"",
+        "jugados": 8,
+        "ganados": 0,
+        "empatados": 0,
+        "perdidos": 8,
+        "goles_favor": 3,
+        "goles_contra": 66,
+        "puntos": 0
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.273Z"
+}

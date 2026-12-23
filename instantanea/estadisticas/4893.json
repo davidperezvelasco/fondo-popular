@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4893,
+    "grupo": "GRUPO BLANU 3",
+    "edicion": "LIGA BLANU - SEGUNDA DIVISION EXTREMEÑA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 11,
+    "resumen": {
+      "partidos": 156,
+      "con_resultado": 66,
+      "goles": 276,
+      "local": 36,
+      "empate": 5,
+      "visitante": 25,
+      "con_cero": 32,
+      "actas": 66,
+      "actas_correctas": 66
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 46
+      },
+      {
+        "orden": 1,
+        "goles": 39
+      },
+      {
+        "orden": 2,
+        "goles": 48
+      },
+      {
+        "orden": 3,
+        "goles": 42
+      },
+      {
+        "orden": 4,
+        "goles": 45
+      },
+      {
+        "orden": 5,
+        "goles": 51
+      },
+      {
+        "orden": 6,
+        "goles": 5
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.513Z"
+}

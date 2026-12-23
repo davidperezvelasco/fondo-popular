@@ -1,0 +1,57 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 3557,
+    "grupo": "GRUPO 11",
+    "edicion": "CAMPEONATO DE LIGA NACIONAL JUVENIL",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 16,
+    "resumen": {
+      "partidos": 306,
+      "con_resultado": 144,
+      "goles": 575,
+      "local": 70,
+      "empate": 23,
+      "visitante": 51,
+      "con_cero": 51,
+      "actas": 144,
+      "actas_correctas": 144
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 74
+      },
+      {
+        "orden": 1,
+        "goles": 88
+      },
+      {
+        "orden": 2,
+        "goles": 99
+      },
+      {
+        "orden": 3,
+        "goles": 97
+      },
+      {
+        "orden": 4,
+        "goles": 87
+      },
+      {
+        "orden": 5,
+        "goles": 104
+      },
+      {
+        "orden": 6,
+        "goles": 26
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.361Z"
+}

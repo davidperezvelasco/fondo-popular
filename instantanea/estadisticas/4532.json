@@ -1,0 +1,41 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4532,
+    "grupo": "GRUPO 23",
+    "edicion": "CAMPEONATO TERCERA DIVISION NACIONAL FUTBOL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 15,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 120,
+      "goles": 900,
+      "local": 53,
+      "empate": 15,
+      "visitante": 52,
+      "con_cero": 9,
+      "actas": 120,
+      "actas_correctas": 120
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 276
+      },
+      {
+        "orden": 1,
+        "goles": 291
+      },
+      {
+        "orden": 2,
+        "goles": 333
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.826Z"
+}

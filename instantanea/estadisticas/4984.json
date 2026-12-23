@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4984,
+    "grupo": "GRUPO 1",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA BENJAMIN FUTBOL 8 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "resumen": {
+      "partidos": 110,
+      "con_resultado": 45,
+      "goles": 304,
+      "local": 23,
+      "empate": 6,
+      "visitante": 16,
+      "con_cero": 7,
+      "actas": 45,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:21:00.309Z"
+}

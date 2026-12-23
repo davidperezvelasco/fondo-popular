@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4554,
+    "grupo": "GRUPO 3",
+    "edicion": "CAMPEONATO DE SEGUNDA DIVISION DE FUTBOL SALA FEMENINO",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 104,
+      "goles": 646,
+      "local": 43,
+      "empate": 18,
+      "visitante": 43,
+      "con_cero": 19,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:59.072Z"
+}

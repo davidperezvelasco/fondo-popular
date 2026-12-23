@@ -1,0 +1,141 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4904,
+    "grupo": "GRUPO 2",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA ALEVIN FUTBOL 7 JUDEX",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 9,
+    "jornada_actual": 9,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "U.D. LA CRUZ VILLANOVENSE \"A\"",
+        "jugados": 8,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 0,
+        "goles_favor": 48,
+        "goles_contra": 11,
+        "puntos": 22
+      },
+      {
+        "posicion": 2,
+        "equipo": "A.D. MÉRIDA \"A\"",
+        "jugados": 8,
+        "ganados": 7,
+        "empatados": 0,
+        "perdidos": 1,
+        "goles_favor": 41,
+        "goles_contra": 10,
+        "puntos": 21
+      },
+      {
+        "posicion": 3,
+        "equipo": "IMPERIO DE MERIDA C.P. - NEUMATICOS JONAS \"A\"",
+        "jugados": 8,
+        "ganados": 6,
+        "empatados": 1,
+        "perdidos": 1,
+        "goles_favor": 50,
+        "goles_contra": 16,
+        "puntos": 19
+      },
+      {
+        "posicion": 4,
+        "equipo": "DON BENITO BALOMPIE A.D. \"A\"",
+        "jugados": 9,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 48,
+        "goles_contra": 20,
+        "puntos": 18
+      },
+      {
+        "posicion": 5,
+        "equipo": "U.D. MONTIJO \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 31,
+        "goles_contra": 29,
+        "puntos": 12
+      },
+      {
+        "posicion": 6,
+        "equipo": "C.D. DON BENITO \"A\"",
+        "jugados": 8,
+        "ganados": 4,
+        "empatados": 0,
+        "perdidos": 4,
+        "goles_favor": 28,
+        "goles_contra": 36,
+        "puntos": 12
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.F. PIZARRO \"A\"",
+        "jugados": 8,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 5,
+        "goles_favor": 20,
+        "goles_contra": 23,
+        "puntos": 9
+      },
+      {
+        "posicion": 8,
+        "equipo": "E.F. MIAJADAS \"A\"",
+        "jugados": 9,
+        "ganados": 3,
+        "empatados": 0,
+        "perdidos": 6,
+        "goles_favor": 22,
+        "goles_contra": 50,
+        "puntos": 9
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. INICIA \"A\"",
+        "jugados": 8,
+        "ganados": 2,
+        "empatados": 1,
+        "perdidos": 5,
+        "goles_favor": 11,
+        "goles_contra": 34,
+        "puntos": 7
+      },
+      {
+        "posicion": 10,
+        "equipo": "C.D. ZARCEÑO \"A\"",
+        "jugados": 8,
+        "ganados": 1,
+        "empatados": 0,
+        "perdidos": 7,
+        "goles_favor": 8,
+        "goles_contra": 33,
+        "puntos": 3
+      },
+      {
+        "posicion": 11,
+        "equipo": "C.D. ATLETICO ROMANO \"A\"",
+        "jugados": 8,
+        "ganados": 0,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 5,
+        "goles_contra": 50,
+        "puntos": 1
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:21:00.052Z"
+}

@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4547,
+    "grupo": "GRUPO 4",
+    "edicion": "CAMPEONATO DE DIVISION DE HONOR JUVENIL DE FUTBOL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 104,
+      "goles": 862,
+      "local": 59,
+      "empate": 6,
+      "visitante": 39,
+      "con_cero": 8,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:59.001Z"
+}

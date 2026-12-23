@@ -1,0 +1,196 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4532,
+    "grupo": "GRUPO 23",
+    "edicion": "CAMPEONATO TERCERA DIVISION NACIONAL FUTBOL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 15,
+    "jornada_actual": 15,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "FEX MULTISEGUROS NAVALMORAL F.S. \"A\"",
+        "jugados": 15,
+        "ganados": 12,
+        "empatados": 0,
+        "perdidos": 3,
+        "goles_favor": 73,
+        "goles_contra": 46,
+        "puntos": 36
+      },
+      {
+        "posicion": 2,
+        "equipo": "C.D. COLEGIO SAN JOSE \"A\"",
+        "jugados": 15,
+        "ganados": 10,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 74,
+        "goles_contra": 49,
+        "puntos": 33
+      },
+      {
+        "posicion": 3,
+        "equipo": "E.F. JARANDILLA \"A\"",
+        "jugados": 15,
+        "ganados": 9,
+        "empatados": 3,
+        "perdidos": 3,
+        "goles_favor": 68,
+        "goles_contra": 51,
+        "puntos": 30
+      },
+      {
+        "posicion": 4,
+        "equipo": "BURGUILLOS DEL CERRO F.S. \"A\"",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 4,
+        "perdidos": 3,
+        "goles_favor": 66,
+        "goles_contra": 45,
+        "puntos": 28
+      },
+      {
+        "posicion": 5,
+        "equipo": "A.D. GRANJA FUTSAL \"A\"",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 2,
+        "perdidos": 5,
+        "goles_favor": 57,
+        "goles_contra": 46,
+        "puntos": 26
+      },
+      {
+        "posicion": 6,
+        "equipo": "A.D. ARROYO F.S. FERROLUZ \"A\"",
+        "jugados": 15,
+        "ganados": 8,
+        "empatados": 1,
+        "perdidos": 6,
+        "goles_favor": 66,
+        "goles_contra": 71,
+        "puntos": 25
+      },
+      {
+        "posicion": 7,
+        "equipo": "ALBROKSA F.S.",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 6,
+        "goles_favor": 67,
+        "goles_contra": 56,
+        "puntos": 23
+      },
+      {
+        "posicion": 8,
+        "equipo": "ASOC. JEREZ FUTBOL SALA \"A\"",
+        "jugados": 15,
+        "ganados": 7,
+        "empatados": 1,
+        "perdidos": 7,
+        "goles_favor": 46,
+        "goles_contra": 41,
+        "puntos": 22
+      },
+      {
+        "posicion": 9,
+        "equipo": "A.D. CASAR DE CACERES",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 38,
+        "goles_contra": 40,
+        "puntos": 20
+      },
+      {
+        "posicion": 10,
+        "equipo": "BUHERSA TALAYUELA F.S. \"A\"",
+        "jugados": 15,
+        "ganados": 6,
+        "empatados": 0,
+        "perdidos": 9,
+        "goles_favor": 64,
+        "goles_contra": 70,
+        "puntos": 18
+      },
+      {
+        "posicion": 11,
+        "equipo": "A.D. MADROÑERA \"A\"",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 45,
+        "goles_contra": 63,
+        "puntos": 17
+      },
+      {
+        "posicion": 12,
+        "equipo": "A.D. TORRECILLAS \"A\"",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 8,
+        "goles_favor": 61,
+        "goles_contra": 80,
+        "puntos": 17
+      },
+      {
+        "posicion": 13,
+        "equipo": "A.D. CACERES GLOBALPAINT A.T. MALPARTIDA \"A\"",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 3,
+        "perdidos": 8,
+        "goles_favor": 32,
+        "goles_contra": 43,
+        "puntos": 15
+      },
+      {
+        "posicion": 14,
+        "equipo": "C.D.CIUDAD DE ALMENDRALEJO - MORENO REPISO \"A\"",
+        "jugados": 15,
+        "ganados": 4,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 45,
+        "goles_contra": 62,
+        "puntos": 14
+      },
+      {
+        "posicion": 15,
+        "equipo": "A.D. CIUDAD VILLANUEVA DEL FRESNO",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 2,
+        "perdidos": 10,
+        "goles_favor": 45,
+        "goles_contra": 66,
+        "puntos": 11
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. ALFAR-SALVATIERRA \"A\"",
+        "jugados": 15,
+        "ganados": 3,
+        "empatados": 1,
+        "perdidos": 11,
+        "goles_favor": 53,
+        "goles_contra": 71,
+        "puntos": 10
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.795Z"
+}

@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4534,
+    "grupo": "GRUPO 4",
+    "edicion": "CAMPEONATO DE SEGUNDA DIVISION B DE FUTBOL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 13,
+    "resumen": {
+      "partidos": 240,
+      "con_resultado": 104,
+      "goles": 791,
+      "local": 47,
+      "empate": 16,
+      "visitante": 41,
+      "con_cero": 7,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:58.947Z"
+}

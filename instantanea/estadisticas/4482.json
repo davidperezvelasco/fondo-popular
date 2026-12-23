@@ -1,0 +1,28 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4482,
+    "grupo": "GRUPO 1",
+    "edicion": "CAMPEONATO DE PRIMERA FEDERACION",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 15,
+    "resumen": {
+      "partidos": 380,
+      "con_resultado": 159,
+      "goles": 398,
+      "local": 68,
+      "empate": 42,
+      "visitante": 49,
+      "con_cero": 79,
+      "actas": 0,
+      "actas_correctas": 0
+    },
+    "tramos": []
+  },
+  "datosEn": "2026-12-23T19:20:58.598Z"
+}

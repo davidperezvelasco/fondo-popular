@@ -1,0 +1,240 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "competicion"
+  },
+  "datos": {
+    "grupo_id": 4482,
+    "grupo": "GRUPO 1",
+    "edicion": "CAMPEONATO DE PRIMERA FEDERACION",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "verificada_hasta_jornada",
+    "complete_through_matchday": 15,
+    "jornada_actual": 16,
+    "origen": "Reconstruida — provisional (copia)",
+    "tabla": [
+      {
+        "posicion": 1,
+        "equipo": "C.D. LUGO SAD",
+        "jugados": 16,
+        "ganados": 11,
+        "empatados": 3,
+        "perdidos": 2,
+        "goles_favor": 26,
+        "goles_contra": 14,
+        "puntos": 36
+      },
+      {
+        "posicion": 2,
+        "equipo": "U.D. LOGROÑÉS SAD",
+        "jugados": 16,
+        "ganados": 8,
+        "empatados": 5,
+        "perdidos": 3,
+        "goles_favor": 28,
+        "goles_contra": 19,
+        "puntos": 29
+      },
+      {
+        "posicion": 3,
+        "equipo": "ATHLETIC CLUB B",
+        "jugados": 16,
+        "ganados": 8,
+        "empatados": 4,
+        "perdidos": 4,
+        "goles_favor": 24,
+        "goles_contra": 16,
+        "puntos": 28
+      },
+      {
+        "posicion": 4,
+        "equipo": "REAL AVILÉS INDUSTRIAL",
+        "jugados": 16,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 29,
+        "goles_contra": 23,
+        "puntos": 24
+      },
+      {
+        "posicion": 5,
+        "equipo": "A.D. MÉRIDA",
+        "jugados": 16,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 24,
+        "goles_contra": 18,
+        "puntos": 24
+      },
+      {
+        "posicion": 6,
+        "equipo": "REAL UNIÓN CLUB SAD",
+        "jugados": 16,
+        "ganados": 6,
+        "empatados": 6,
+        "perdidos": 4,
+        "goles_favor": 26,
+        "goles_contra": 21,
+        "puntos": 24
+      },
+      {
+        "posicion": 7,
+        "equipo": "C.D. MIRANDÉS",
+        "jugados": 16,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 20,
+        "goles_contra": 16,
+        "puntos": 24
+      },
+      {
+        "posicion": 8,
+        "equipo": "PONTEVEDRA C.F.",
+        "jugados": 16,
+        "ganados": 7,
+        "empatados": 3,
+        "perdidos": 6,
+        "goles_favor": 17,
+        "goles_contra": 19,
+        "puntos": 24
+      },
+      {
+        "posicion": 9,
+        "equipo": "C.D. EXTREMADURA, S.A.D. \"A\"",
+        "jugados": 16,
+        "ganados": 7,
+        "empatados": 2,
+        "perdidos": 7,
+        "goles_favor": 31,
+        "goles_contra": 22,
+        "puntos": 23
+      },
+      {
+        "posicion": 10,
+        "equipo": "S.D. PONFERRADINA",
+        "jugados": 16,
+        "ganados": 5,
+        "empatados": 8,
+        "perdidos": 3,
+        "goles_favor": 13,
+        "goles_contra": 12,
+        "puntos": 23
+      },
+      {
+        "posicion": 11,
+        "equipo": "RACING CLUB DE FERROL SAD",
+        "jugados": 16,
+        "ganados": 6,
+        "empatados": 5,
+        "perdidos": 5,
+        "goles_favor": 15,
+        "goles_contra": 16,
+        "puntos": 23
+      },
+      {
+        "posicion": 12,
+        "equipo": "BARAKALDO C.F.",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 6,
+        "perdidos": 4,
+        "goles_favor": 15,
+        "goles_contra": 15,
+        "puntos": 21
+      },
+      {
+        "posicion": 13,
+        "equipo": "CULTURAL Y DEPORTIVA LEONESA SAD",
+        "jugados": 16,
+        "ganados": 5,
+        "empatados": 5,
+        "perdidos": 6,
+        "goles_favor": 17,
+        "goles_contra": 14,
+        "puntos": 20
+      },
+      {
+        "posicion": 14,
+        "equipo": "ZAMORA C.F.",
+        "jugados": 15,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 6,
+        "goles_favor": 16,
+        "goles_contra": 17,
+        "puntos": 19
+      },
+      {
+        "posicion": 15,
+        "equipo": "C.P. CACEREÑO SAD \"A\"",
+        "jugados": 16,
+        "ganados": 5,
+        "empatados": 4,
+        "perdidos": 7,
+        "goles_favor": 13,
+        "goles_contra": 18,
+        "puntos": 19
+      },
+      {
+        "posicion": 16,
+        "equipo": "C.D. CORIA \"A\"",
+        "jugados": 16,
+        "ganados": 4,
+        "empatados": 6,
+        "perdidos": 6,
+        "goles_favor": 24,
+        "goles_contra": 26,
+        "puntos": 18
+      },
+      {
+        "posicion": 17,
+        "equipo": "UNIONISTAS DE SALAMANCA C.F.",
+        "jugados": 16,
+        "ganados": 5,
+        "empatados": 2,
+        "perdidos": 9,
+        "goles_favor": 17,
+        "goles_contra": 25,
+        "puntos": 17
+      },
+      {
+        "posicion": 18,
+        "equipo": "R.C. DEPORTIVO FABRIL",
+        "jugados": 16,
+        "ganados": 4,
+        "empatados": 4,
+        "perdidos": 8,
+        "goles_favor": 20,
+        "goles_contra": 28,
+        "puntos": 16
+      },
+      {
+        "posicion": 19,
+        "equipo": "ARENAS CLUB",
+        "jugados": 16,
+        "ganados": 3,
+        "empatados": 5,
+        "perdidos": 8,
+        "goles_favor": 15,
+        "goles_contra": 32,
+        "puntos": 14
+      },
+      {
+        "posicion": 20,
+        "equipo": "U.D. OURENSE",
+        "jugados": 16,
+        "ganados": 2,
+        "empatados": 3,
+        "perdidos": 11,
+        "goles_favor": 8,
+        "goles_contra": 27,
+        "puntos": 9
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:58.566Z"
+}

@@ -1,0 +1,41 @@
+{
+  "api": {
+    "version": "v1",
+    "recurso": "estadisticas"
+  },
+  "datos": {
+    "grupo_id": 4898,
+    "grupo": "GRUPO ÚNICO",
+    "edicion": "PRIMERA DIVISIÓN EXTREMEÑA JUVENIL SALA",
+    "federacion": "extremadura",
+    "temporada": "2026-27",
+    "visibility_state": "parcial_privada",
+    "complete_through_matchday": null,
+    "resumen": {
+      "partidos": 132,
+      "con_resultado": 43,
+      "goles": 329,
+      "local": 21,
+      "empate": 4,
+      "visitante": 18,
+      "con_cero": 7,
+      "actas": 43,
+      "actas_correctas": 43
+    },
+    "tramos": [
+      {
+        "orden": 0,
+        "goles": 91
+      },
+      {
+        "orden": 1,
+        "goles": 125
+      },
+      {
+        "orden": 2,
+        "goles": 113
+      }
+    ]
+  },
+  "datosEn": "2026-12-23T19:20:59.870Z"
+}
