@@ -632,6 +632,9 @@ function filaVigente(comp, oficial, nombre, equipoId = null) {
   return filas.find((f) => equipoId && Number(f.equipo_id) === Number(equipoId))
     || filas.find((f) => normaliza(f.equipo) === normaliza(nombre)) || null;
 }
+/* La fila de la ficha de club que ya viene con la clasificación vigente: trae sus goles, aunque sean
+ * desconocidos (null). Sin la propiedad es una respuesta antigua. */
+function traeFilaVigente(f) { return f.goles_favor !== undefined; }
 /* Goles «a:b»; un 0:0 con victorias o derrotas es un dato ausente, no un cero. */
 function golesTexto(favor, contra, ganados, perdidos) {
   if ((Number(ganados) > 0 || Number(perdidos) > 0) && Number(favor) === 0 && Number(contra) === 0) return '—:—';
@@ -2964,12 +2967,13 @@ async function vistaClub(cont, token, ruta) {
   ponTitulo(nombreClub + ' — Fondo Popular');
   const tempRecienteClub = equiposClub.length ? equiposClub[0].temporada : null;
   const nRecienteClub = tempRecienteClub ? equiposClub.filter((f) => f.temporada === tempRecienteClub).length : 0;
-  /* La temporada en curso siempre se contrasta con la clasificación vigente; las
-   * anteriores, solo si el club tiene pocos grupos (cupo de peticiones). */
+  /* La ficha ya trae la fila vigente de cada competición (con sus goles): no se pide nada más.
+   * Sólo una respuesta anterior a ese campo (copia de respaldo o API sin actualizar) se contrasta
+   * grupo a grupo: siempre la temporada en curso y las anteriores si el club tiene pocos grupos. */
   const enCurso = temporadaDe(diaMadrid());
   const unicos = (lista) => [...new Set(lista.map((f) => f.grupo_id).filter(Boolean))];
-  const gruposVivos = new Set(unicos(equiposClub.filter((f) => f.temporada === enCurso)));
-  const todosGruposClub = unicos(equiposClub);
+  const gruposVivos = new Set(unicos(equiposClub.filter((f) => f.temporada === enCurso && !traeFilaVigente(f))));
+  const todosGruposClub = unicos(equiposClub.filter((f) => !traeFilaVigente(f)));
   const gruposClub = todosGruposClub.length <= 25 ? todosGruposClub : [...gruposVivos];
   const tablasClub = new Map();
   let errorTablas = null;
@@ -3010,7 +3014,7 @@ async function vistaClub(cont, token, ruta) {
         const t = tablasClub.get(f.grupo_id);
         const actual = t ? filaVigente(t.comp, t.oficial, f.nombre_en_fuente, f.equipo_id) : null;
         const ficha = f.temporada === enCurso ? {} : { ...f, goles_favor: f.goles_favor_reconstruidos, goles_contra: f.goles_contra_reconstruidos };
-        const v = actual || ficha;
+        const v = traeFilaVigente(f) ? f : (actual || ficha);
         return h('tr', null,
           h('td', { class: 'eq' }, f.temporada ?? '—'),
           h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' },
@@ -3453,5 +3457,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION };
+  module.exports = { finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION };
 }

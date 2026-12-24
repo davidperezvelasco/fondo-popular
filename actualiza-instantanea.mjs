@@ -11,7 +11,7 @@ const DIA = 86_400_000;
 const FED = ['castilla-leon', 'extremadura'];
 const comunes = 'grupo_id grupo edicion federacion temporada visibility_state';
 const cabecera = comunes + ' complete_through_matchday';
-const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion';
+const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion?';
 const destacado = partido + ' federacion_nombre local_id visitante_id campo estado';
 const pronostico = 'p_local p_empate p_visitante marcador_probable prob_marcador generado_en';
 const esquemas = {
@@ -60,7 +60,8 @@ function fila(obj, permitidas, anidadas = []) {
   }
   if ('goles_local' in obj) {
     exige([obj.goles_local, obj.goles_visitante].every(v => v === null || (Number.isInteger(v) && v >= 0))
-      && typeof obj.marcador_en_revision === 'boolean' && texto(obj.local) && texto(obj.visitante), 'Partido inválido');
+      && typeof obj.marcador_en_revision === 'boolean' && ['boolean', 'undefined'].includes(typeof obj.posible_resolucion)
+      && texto(obj.local) && texto(obj.visitante), 'Partido inválido');
   }
 }
 
@@ -99,7 +100,7 @@ async function descarga(url) {
   let r;
   for (let intento = 0; ; intento += 1) {
     r = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(25000) });
-    if (![429, 503].includes(r.status) || intento === 2) break;
+    if (![429, 502, 503, 504].includes(r.status) || intento === 2) break;
     await r.body?.cancel();
     await pausa(Math.min(60, Number(r.headers.get('retry-after')) || 10) * 1000);
   }
