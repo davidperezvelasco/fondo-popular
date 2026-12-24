@@ -16,7 +16,8 @@ no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica qu
 - Inicio (`#/`): elección de portal en la raíz; en cada portal, buscador, accesos por división y favoritos.
 - Competiciones (`#/competiciones`): filtros por federación, temporada, categoría, provincia y texto.
 - Competición (`#/competicion/{id}`): clasificación con forma, último y próximo partido, jornada,
-  estadísticas, clasificación final estimada y enlace a actas.
+  estadísticas, clasificación estimada y enlace a actas. Sólo se llama «final» si el calendario conocido
+  llega a las jornadas previstas; si no, dice «Estimación con las 18 jornadas publicadas de 27».
 - Partido (`#/partido/{id}`): marcador, predicción 1-X-2, cronología, alineaciones, árbitro y cuerpo técnico.
 - Equipo, jugador y club (`#/equipo/{id}`, `#/jugador/{id}`, `#/club/{id}`).
 - Próximos (`#/proximos`), Calendario (`#/calendario`), Buscar (`#/buscar?q=`), Guardados (`#/guardados`).
@@ -31,15 +32,32 @@ el servidor; el front solo lee `config.json`.
 
 1. Repositorio limpio y público: <https://github.com/davidperezvelasco/fondo-popular>.
 2. Copiar a su raíz los HTML (`index.html`, `404.html`, `castilla-y-leon/`, `extremadura/`), `sitemap.xml`,
-   `genera-html.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
+   `genera-html.mjs`, `actualiza-instantanea.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
+   Sin `actualiza-instantanea.mjs` el workflow falla y no publica nada.
 3. Variable `vars.API_ORIGIN=https://servidor.tail4263a0.ts.net`.
 4. Workflow manual `Fondo Popular` (rama `main`) que construye `_site` y despliega en Pages.
    El workflow sustituye `__VERSION__` por el id de la ejecución para evitar caché vieja de CSS/JS.
 
+## Copia de respaldo
+
+`instantanea/` es lo que enseña el front si la API no responde. El workflow la prepara siempre con
+`actualiza-instantanea.mjs` antes de subir nada:
+
+- **Sin la variable `RENOVAR_INSTANTANEA`** (estado actual) no lee la API: vuelve a subir la copia más reciente entre
+  la del repositorio y la publicada. Así un despliegue del front no hace retroceder los datos.
+- **Con `RENOVAR_INSTANTANEA=si`** lee sólo recursos públicos de la API, una petición cada 1,5 s, y valida el lote
+  entero: contrato exacto de campos, federaciones publicadas, fechas de generación, tablas completas y ningún retroceso
+  respecto a lo publicado. Si algo falla no se sube nada y Pages sigue sirviendo la última copia buena.
+
+Para activarla: crear la variable de repositorio `RENOVAR_INSTANTANEA` con valor `si`. Eso activa también la tarea
+programada (10:37, 15:37 y 19:37 UTC). Para probar antes una vez, ejecutar el workflow a mano con la variable puesta. No
+necesita secretos. GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin actividad.
+Para desactivarla, borrar la variable.
+
 ## Pruebas
 
 ```powershell
-node --test pruebas-node.test.mjs
+node --test pruebas-node.test.mjs actualiza-instantanea.test.mjs
 ```
 
 Comprobado también en navegador real contra la API (portada, competición 2939, acta 2273690, equipo

@@ -3,11 +3,13 @@
 # front.js, config.json generado e instantanea/ si el repo la trae.
 # Sin muestra de laboratorio, sin scripts locales y sin capturas.
 # Aislamiento: este workflow vive en el repo público de Pages. El repo
-# privado de facylf no se toca; las instantáneas llegan aquí copiadas
-# y ya escaneadas por scripts/genera-instantanea-publica.mjs.
+# privado de facylf no se toca. La renovación opcional lee sólo la API pública.
 name: Fondo Popular
 on:
   workflow_dispatch:
+  # Sin la variable explícita, el cron no ejecuta ningún trabajo.
+  schedule:
+    - cron: '37 10,15,19 * * *'
 permissions: {}
 concurrency:
   group: pages
@@ -15,7 +17,10 @@ concurrency:
 
 jobs:
   preparar:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.RENOVAR_INSTANTANEA == 'si')
+    timeout-minutes: 30
+    env:
+      RENOVAR: ${{ vars.RENOVAR_INSTANTANEA }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -59,10 +64,11 @@ jobs:
               ep = Path(extra)
               if ep.is_file():
                   shutil.copy2(ep, out / extra)
-          inst = Path("instantanea")
-          if inst.is_dir():
-              shutil.copytree(inst, out / "instantanea")
           PY
+      # Con RENOVAR=si lee la API y valida el lote entero; sin ella, sube la copia más reciente entre la del
+      # repositorio y la publicada. Si falla, no se sube nada y Pages sigue sirviendo la última copia buena.
+      - name: Copia de respaldo validada antes de subir nada
+        run: node actualiza-instantanea.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
