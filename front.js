@@ -2069,9 +2069,9 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'))));
 
   const hoyComp = diaMadrid();
-  const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp && esPartidoPendiente(p, contextoGrupo);
+  const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp && (sinResultadosCategoria ? !esJugado(p) : esPartidoPendiente(p, contextoGrupo));
   const ultimoRes = (jornadaDatos && jornadaDatos.partidos || []).filter((p) => p.goles_local !== null && p.goles_local !== undefined).slice(-1)[0];
-  const proximo = (sinResultadosCategoria || suspendidaCovid) ? null
+  const proximo = suspendidaCovid ? null
     : (jornadaDatos && jornadaDatos.partidos || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
     || (jornadaSiguiente && (jornadaSiguiente.partidos || []).find(esFuturoComp))
     || ((datosPron && datosPron.partidos) || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
@@ -2079,8 +2079,7 @@ async function vistaCompeticion(cont, token, ruta) {
     || crucesPorJugar((preds.cruces || []).filter((c) => Number(c.grupo_id) === id && fechaIsoCorta(c.fecha)), [], hoyComp)
       .sort((a, b) => fechaIsoCorta(a.fecha).localeCompare(fechaIsoCorta(b.fecha)))[0] || null;
   const textoSinProximo = errorJornada ? 'No disponible ahora'
-    : (sinResultadosCategoria ? TEXTO_CATEGORIA_SIN_RESULTADOS
-      : (suspendidaCovid ? 'Competición suspendida por la COVID-19' : 'Sin próximo partido en esta jornada'));
+    : (suspendidaCovid ? 'Competición suspendida por la COVID-19' : (sinResultadosCategoria ? 'No quedan partidos en el calendario' : 'Sin próximo partido en esta jornada'));
   const resumen = h('div', { class: 'resumen-cards' },
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
