@@ -10,9 +10,9 @@ const PUBLICADA = ORIGEN + '/fondo-popular/instantanea/';
 const DIA = 86_400_000;
 const FED = ['castilla-leon', 'extremadura'];
 const comunes = 'grupo_id grupo edicion federacion temporada visibility_state';
-const cabecera = comunes + ' complete_through_matchday';
-const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion?';
-const destacado = partido + ' federacion_nombre local_id visitante_id campo estado';
+const cabecera = comunes + ' complete_through_matchday resultados_no_publicados? suspendida_covid?';
+const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? estado? motivo_sin_resultado?';
+const destacado = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? motivo_sin_resultado? federacion_nombre local_id visitante_id campo estado';
 const pronostico = 'p_local p_empate p_visitante marcador_probable prob_marcador generado_en';
 const esquemas = {
   catalogo: {
@@ -53,6 +53,8 @@ function fila(obj, permitidas, anidadas = []) {
     const v = obj[k];
     if (k === 'provincias') exige(Array.isArray(v) && v.every(texto), 'Provincias inválidas');
     else if (k === 'prob_posiciones') exige(Array.isArray(v) && v.every(Number.isFinite), 'Probabilidades inválidas');
+    else if (k === 'resultados_no_publicados' || k === 'suspendida_covid') exige(typeof v === 'boolean', 'Marca booleana inválida');
+    else if (k === 'motivo_sin_resultado') exige(v === null || ['suspendida_covid', 'categoria_sin_resultados'].includes(v), 'Motivo sin resultado inválido');
     else exige(v === null || typeof v === 'boolean' || Number.isFinite(v) || texto(v), 'Valor no publicable');
     if (k === 'federacion') exige(FED.includes(v), 'Federación no publicada');
     if (k === 'grupo_id' || k === 'partido_id') exige(id(v), 'Identificador inválido');
@@ -61,6 +63,8 @@ function fila(obj, permitidas, anidadas = []) {
   if ('goles_local' in obj) {
     exige([obj.goles_local, obj.goles_visitante].every(v => v === null || (Number.isInteger(v) && v >= 0))
       && typeof obj.marcador_en_revision === 'boolean' && ['boolean', 'undefined'].includes(typeof obj.posible_resolucion)
+      && (!(obj.motivo_sin_resultado === 'suspendida_covid' || obj.motivo_sin_resultado === 'categoria_sin_resultados')
+        || (obj.goles_local === null && obj.goles_visitante === null))
       && texto(obj.local) && texto(obj.visitante), 'Partido inválido');
   }
 }

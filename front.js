@@ -92,6 +92,7 @@ const PROVINCIAS_NOMBRES = {
   segovia: 'Segovia', soria: 'Soria', valladolid: 'Valladolid', zamora: 'Zamora',
   badajoz: 'Badajoz', caceres: 'Cáceres',
 };
+const COMARCAS_PROVINCIA = { bierzo: 'León', ponferrada: 'León', benavente: 'Zamora' };
 function normalizaFiltro(v) {
   return normaliza(v)
     .replace(/(\d+)\s*[ªº]/g, '$1')
@@ -108,6 +109,11 @@ function provinciasDe(g) {
   const salida = [];
   for (const [clave, nombre] of Object.entries(PROVINCIAS_NOMBRES)) {
     if (texto.includes(' ' + clave + ' ')) salida.push(nombre);
+  }
+  if (!salida.length) {
+    const grupo = ' ' + normaliza(g.grupo).replace(/[^a-z]+/g, ' ') + ' ';
+    const comarca = Object.keys(COMARCAS_PROVINCIA).find((c) => grupo.includes(' ' + c + ' '));
+    if (comarca) salida.push(COMARCAS_PROVINCIA[comarca]);
   }
   if (!salida.length && g.provincia) salida.push(g.provincia);
   return salida;
@@ -183,7 +189,69 @@ function nivelCoincide(nivel, pedido) {
 /* El catálogo marca las competiciones de las que no se tiene todo. */
 const COBERTURA_COMPLETA = ['completa', 'completo', 'verificada', 'verificada_hasta_jornada'];
 const TEXTO_PARCIAL = 'No tenemos todos los datos de esta competición: puede faltar algún resultado y la clasificación puede no estar completa.';
+const FECHA_SUSPENSION_COVID = '2020-03-12';
+const TEXTO_NO_DISPUTADO_COVID = 'No disputado · competición suspendida por la COVID-19';
+const TEXTO_CATEGORIA_SIN_RESULTADOS = 'La federación no publica resultados de esta categoría';
+const PALABRA_ZAGALIN = /(^|[^a-z])zagalin(es)?([^a-z]|$)/;
+const PLAYOFF_O_ASCENSO = /(play[- ]?off|fase (final )?(de )?ascenso|promocion (de )?ascenso)/;
+function esEdicionZagalin(categoria, edicion) {
+  if (normaliza(categoria) === 'zagalin') return true;
+  return PALABRA_ZAGALIN.test(normaliza(edicion));
+}
+function esCategoriaSinResultadosGrupo(g) {
+  if (!g || typeof g !== 'object') return false;
+  if (g.resultados_no_publicados === true) return true;
+  if (g.resultados_no_publicados === false) return false;
+  if (!esEdicionZagalin(g.categoria, g.edicion)) return false;
+  if (g.partidos_con_resultado !== null && g.partidos_con_resultado !== undefined) {
+    return Number(g.partidos_con_resultado) === 0;
+  }
+  return true;
+}
+function esCompeticionSuspendidaCovid(ctx) {
+  if (!ctx || typeof ctx !== 'object') return false;
+  if (ctx.suspendida_covid === false) return false;
+  if (ctx.temporada !== '2019-20') return false;
+  if (normaliza(ctx.ambito) === 'ascenso') return false;
+  if (PLAYOFF_O_ASCENSO.test(normaliza(ctx.edicion))) return false;
+  if (ctx.tiene_resultados_post_suspension === true) return false;
+  return true;
+}
+function motivoSinResultado(p, ctx) {
+  if (!p || typeof p !== 'object') return null;
+  if (esJugado(p)) return null;
+  if (p.goles_propios !== null && p.goles_propios !== undefined && p.goles_rival !== null && p.goles_rival !== undefined) return null;
+  if (p.motivo_sin_resultado === 'categoria_sin_resultados') return 'categoria_sin_resultados';
+  if (p.motivo_sin_resultado === 'suspendida_covid') {
+    if (p.estado === 'played' || p.estado === 'administrative') return null;
+    return 'suspendida_covid';
+  }
+  const c = { ...(ctx || {}), ...p };
+  if (ctx && ctx.resultados_no_publicados === false && p.resultados_no_publicados == null) c.resultados_no_publicados = false;
+  if (ctx && ctx.suspendida_covid === false && p.suspendida_covid == null) c.suspendida_covid = false;
+  if (ctx && ctx.partidos_con_resultado !== undefined && ctx.partidos_con_resultado !== null && p.partidos_con_resultado == null) {
+    c.partidos_con_resultado = ctx.partidos_con_resultado;
+  }
+  if (esCategoriaSinResultadosGrupo(c)) return 'categoria_sin_resultados';
+  if (p.estado === 'played' || p.estado === 'administrative') return null;
+  const f = fechaIsoCorta(p.fecha_prevista || p.fecha);
+  if (!f || f < FECHA_SUSPENSION_COVID) return null;
+  return esCompeticionSuspendidaCovid(c) ? 'suspendida_covid' : null;
+}
+function textoMotivoSinResultado(p, ctx) {
+  const m = motivoSinResultado(p, ctx);
+  if (m === 'suspendida_covid') return TEXTO_NO_DISPUTADO_COVID;
+  if (m === 'categoria_sin_resultados') return TEXTO_CATEGORIA_SIN_RESULTADOS;
+  return null;
+}
+function esPartidoPendiente(p, ctx) {
+  if (!p || typeof p !== 'object') return false;
+  if (esJugado(p)) return false;
+  if (p.goles_propios !== null && p.goles_propios !== undefined && p.goles_rival !== null && p.goles_rival !== undefined) return false;
+  return motivoSinResultado(p, ctx) === null;
+}
 function esParcial(g) {
+  if (esCategoriaSinResultadosGrupo(g)) return false;
   return [g && g.visibilidad, g && g.estado_cobertura, g && g.visibility_state]
     .some((v) => typeof v === 'string' && v !== '' && !COBERTURA_COMPLETA.includes(v));
 }
@@ -390,16 +458,16 @@ function jornadaPorFecha(candidatos, hoy) {
 }
 /* La jornada de los pronósticos. Sin datos de pendientes (copia antigua): la siguiente a la última
  * terminada; está terminada cuando no le queda ningún partido por jugar (hoy, más adelante o sin fecha). */
-function jornadaDePronostico(actual, partidos, hoy, pendientes) {
+function jornadaDePronostico(actual, partidos, hoy, pendientes, ctx) {
   if (pendientes && pendientes.length) {
     /* Lo que aún no tiene pronóstico en la jornada actual también cuenta, si tiene fecha por delante. */
-    const sinPron = (partidos || []).filter((p) => !esJugado(p) && fechaIsoCorta(p.fecha)
+    const sinPron = (partidos || []).filter((p) => esPartidoPendiente(p, ctx) && fechaIsoCorta(p.fecha)
       && !pendientes.some((c) => c.partido_id && Number(c.partido_id) === Number(p.partido_id)))
       .map((p) => ({ jornada: actual, fecha: p.fecha }));
     const porFecha = jornadaPorFecha([...pendientes, ...sinPron], hoy);
     if (porFecha) return porFecha;
   }
-  const quedan = (partidos || []).some((p) => !esJugado(p) && (!fechaIsoCorta(p.fecha) || fechaIsoCorta(p.fecha) >= hoy));
+  const quedan = (partidos || []).some((p) => esPartidoPendiente(p, ctx) && (!fechaIsoCorta(p.fecha) || fechaIsoCorta(p.fecha) >= hoy));
   return quedan ? actual : actual + 1;
 }
 const TEXTO_RESOLUCION = 'El marcador publicado no coincide con los goles del acta; puede deberse a una resolución de la federación.';
@@ -1247,32 +1315,39 @@ function etiquetaTerritorioPartido(m) {
   if (esNacional) return nombreBonito(m.edicion || 'Ámbito nacional');
   return m.federacion_nombre || FED[m.federacion] || '';
 }
-function estadoPartido(m) {
+function estadoPartido(m, ctx) {
   if (m.estado === 'postponed') return 'Aplazado';
   if (m.estado === 'cancelled') return 'Cancelado';
   if (m.estado === 'administrative') return 'Resolución administrativa';
   if (esJugado(m)) return 'Final';
+  const motivo = textoMotivoSinResultado(m, ctx);
+  if (motivo) return motivo;
   if (m.estado === 'played' || empezado(m)) return 'Sin resultado publicado';
   return fechaIsoCorta(m.fecha || m.fecha_prevista) ? 'Por jugar' : 'Fecha por confirmar';
 }
-function tarjetaResumenPartido(m, pred) {
+function tarjetaResumenPartido(m, pred, ctx) {
   const conRes = esJugado(m);
-  const estado = estadoPartido(m);
-  const pendiente = estado === 'Por jugar' ? horaValida(m.hora) || 'Hora sin confirmar' : estado;
+  const motivo = conRes ? null : textoMotivoSinResultado(m, ctx);
+  const codigoMotivo = motivo ? motivoSinResultado(m, ctx) : null;
+  const estado = estadoPartido(m, ctx);
+  const pendiente = motivo ? (codigoMotivo === 'suspendida_covid' ? 'No disputado' : 'Sin marcador')
+    : (estado === 'Por jugar' ? horaValida(m.hora) || 'Hora sin confirmar' : estado);
   const meta = [fechaIsoCorta(m.fecha) ? fechaCorta(m.fecha) : null, m.jornada ? 'Jornada ' + m.jornada : null, etiquetaTerritorioPartido(m)].filter(Boolean).join(' · ');
   const contenido = [
     h('span', { class: 'partido-mini-meta' }, meta),
-    h('span', { class: 'partido-mini-linea' }, h('span', null, m.local), h('span', { class: 'marcador' }, conRes ? m.goles_local + ' - ' + m.goles_visitante : pendiente)),
+    h('span', { class: 'partido-mini-linea' }, h('span', null, m.local), h('span', { class: motivo ? 'marcador muted' : 'marcador' }, conRes ? m.goles_local + ' - ' + m.goles_visitante : pendiente)),
     h('span', { class: 'partido-mini-linea' }, h('span', null, m.visitante)),
     conRes && estado !== 'Final' ? h('span', { class: 'sub' }, estado) : null,
+    motivo ? h('span', { class: 'sub nota-motivo' }, motivo) : null,
     avisosMarcador(m),
-    prediccionMini(pred),
+    prediccionMini(motivo ? null : pred),
   ];
   if (m.partido_id) return enlace('/partido/' + m.partido_id, { class: 'partido-mini' }, contenido);
   const destino = m.grupo_id ? '/competicion/' + m.grupo_id + qs({ tab: 'jornada', jornada: m.jornada || '' }) : '/competiciones';
   return enlace(destino, { class: 'partido-mini' }, contenido);
 }
 function coberturaGrupo(g, larga = false) {
+  if (esCategoriaSinResultadosGrupo(g)) return TEXTO_CATEGORIA_SIN_RESULTADOS;
   const con = numeroFinito(g.partidos_con_resultado);
   const tot = numeroFinito(g.partidos_conocidos);
   if (con === null || tot === null) return 'Recuento no disponible';
@@ -1302,7 +1377,7 @@ function tarjetaCompeticion(g) {
     h('span', { class: 'edicion' }, nombreBonito(g.edicion) || 'Competición'),
     h('span', { class: 'contexto' }, [nombreGrupo(g.grupo, g), cat, etiquetaAmbito(ambitoDe(g))].filter(Boolean).join(' · ')),
     etiquetaParcial(g),
-    h('span', { class: 'cobertura' }, cobertura + (g.complete_through_matchday ? ' · cobertura hasta J' + g.complete_through_matchday : '')));
+    h('span', { class: 'cobertura' }, cobertura + (!esCategoriaSinResultadosGrupo(g) && g.complete_through_matchday ? ' · cobertura hasta J' + g.complete_through_matchday : '')));
 }
 function escudoEquipoGrande(nombre, clase = '') {
   return escudo(nombre, 'escudo-grande ' + clase);
@@ -1318,7 +1393,7 @@ function filaCompeticion(g) {
       contexto ? h('span', { class: 'sub' }, contexto) : null,
       etiquetaParcial(g)),
     h('span', { class: 'fila-comp-cob' }, cobertura
-      + (g.complete_through_matchday ? ' · cobertura hasta J' + g.complete_through_matchday : '')));
+      + (!esCategoriaSinResultadosGrupo(g) && g.complete_through_matchday ? ' · cobertura hasta J' + g.complete_through_matchday : '')));
 }
 /* `todos` son los resultados sin paginar: el recuento de grupos no depende de la página. */
 function cuentaGrupos(todos) {
@@ -1341,12 +1416,12 @@ function seccionesCompeticiones(grupos, todos = grupos) {
 /* ---------- vistas ---------- */
 
 /* Lo que la portada cuenta de un equipo guardado: último resultado y próximo partido. */
-function resumenEquipo(partidos, hoy) {
+function resumenEquipo(partidos, hoy, ctx) {
   const lista = Array.isArray(partidos) ? partidos : [];
   const fecha = (p) => fechaIsoCorta(p.fecha_prevista || p.fecha) || '';
   const tieneRes = (p) => p.goles_propios !== null && p.goles_propios !== undefined && p.goles_rival !== null && p.goles_rival !== undefined;
   const orden = lista.filter(fecha).sort((a, b) => fecha(a).localeCompare(fecha(b)));
-  return { ultimo: orden.filter(tieneRes).pop() || null, proximo: orden.find((p) => !tieneRes(p) && fecha(p) >= hoy) || null };
+  return { ultimo: orden.filter(tieneRes).pop() || null, proximo: orden.find((p) => esPartidoPendiente(p, ctx) && fecha(p) >= hoy) || null };
 }
 /* Tarjeta de favorito. Si no se puede leer, se dice: un favorito nunca desaparece en silencio. */
 function tarjetaFavorito({ ruta, nombre, detalle, icono, lineas, error, fed }) {
@@ -1928,6 +2003,17 @@ async function vistaCompeticion(cont, token, ruta) {
         + (coberturaDistinta ? ' · cobertura verificada hasta J' + completaHasta : '')),
       h('span', null, finDeLiga(base.fecha_fin, jornadaActual, jornadas, diaMadrid()))));
 
+  const contextoGrupo = {
+    ...base,
+    ...comp,
+    categoria: (gCat && gCat.categoria) || comp.categoria || base.categoria,
+    partidos_con_resultado: gCat && gCat.partidos_con_resultado !== undefined ? gCat.partidos_con_resultado : comp.partidos_con_resultado,
+    resultados_no_publicados: comp.resultados_no_publicados ?? (gCat && gCat.resultados_no_publicados),
+    suspendida_covid: comp.suspendida_covid ?? (gCat && gCat.suspendida_covid),
+  };
+  const sinResultadosCategoria = esCategoriaSinResultadosGrupo(contextoGrupo);
+  const suspendidaCovid = esCompeticionSuspendidaCovid(contextoGrupo);
+
   const cabeceraCard = h('section', { class: 'tarjeta cabecera-comp' },
     migas(enlace('/', null, 'Inicio'), enlace('/competiciones' + qs({ fed, temp: temporada }), null, fedNombre), h('span', { 'aria-current': 'page' }, edicion + ' · ' + grupoNombre)),
     h('div', { class: 'comp-titulo' },
@@ -1935,8 +2021,9 @@ async function vistaCompeticion(cont, token, ruta) {
       h('div', { class: 'comp-titulo-texto' },
         h('h1', { title: [comp.edicion || base.edicion, comp.grupo || base.grupo].filter(Boolean).join(' · ') }, sinRepetidos(edicion, grupoNombre)),
         h('span', { class: 'comp-meta' }, [textoCategoria(categoriaDe({ ...base, ...comp, categoria: gCat?.categoria || comp.categoria || base.categoria })), etiquetaAmbito(ambitoDe(base)), etiquetaDivision(nivelDe(base)), temporada, fedNombre].filter(Boolean).join(' · ')),
-        etiquetaParcial({ ...base, ...comp }),
-        esParcial({ ...base, ...comp }) ? h('span', { class: 'sub' }, TEXTO_PARCIAL) : null),
+        sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null,
+        etiquetaParcial(contextoGrupo),
+        esParcial(contextoGrupo) ? h('span', { class: 'sub' }, TEXTO_PARCIAL) : null),
       botonGuardar),
     progreso, tabs);
 
@@ -1946,22 +2033,27 @@ async function vistaCompeticion(cont, token, ruta) {
   };
   const filaPartido = (p) => {
     const conRes = p.goles_local !== null && p.goles_local !== undefined && p.goles_visitante !== null && p.goles_visitante !== undefined;
+    const motivo = conRes ? null : textoMotivoSinResultado(p, contextoGrupo);
     const tieneActa = p.calidad_acta && p.calidad_acta !== 'unavailable';
-    const pred = p.cruce ? p.pred : preds.get(Number(p.partido_id));
+    const pred = motivo ? null : (p.cruce ? p.pred : preds.get(Number(p.partido_id)));
     const eqL = eqDe(p.local) || (p.cruce ? { club_id: p.local_club_id, tiene_escudo: p.local_tiene_escudo } : null);
     const eqV = eqDe(p.visitante) || (p.cruce ? { club_id: p.visitante_club_id, tiene_escudo: p.visitante_tiene_escudo } : null);
+    const textoPie = conRes
+      ? fechaCorta(p.fecha) + (horaValida(p.hora) ? ' · ' + horaValida(p.hora) : '')
+      : (motivo
+        ? [fechaIsoCorta(p.fecha) ? fechaCorta(p.fecha) : null, motivo].filter(Boolean).join(' · ')
+        : cuandoJuega(p) + (empezado(p) ? ' · sin resultado publicado' : ''));
     const contenido = [
       h('div', { class: 'equipo-jornada' }, escudo(p.local, '', eqL), nombreEquipo(p.local), conRes ? h('span', { class: 'marcador' }, String(p.goles_local)) : null),
       h('div', { class: 'equipo-jornada' }, escudo(p.visitante, '', eqV), nombreEquipo(p.visitante), conRes ? h('span', { class: 'marcador' }, String(p.goles_visitante)) : null),
       h('div', { class: 'jornada-pie' },
-        h('span', null, conRes ? fechaCorta(p.fecha) + (horaValida(p.hora) ? ' · ' + horaValida(p.hora) : '')
-          : cuandoJuega(p) + (empezado(p) ? ' · sin resultado publicado' : '')),
+        h('span', motivo ? { class: 'nota-motivo' } : null, textoPie),
         p.partido_id && (tieneActa || pred)
           ? enlace('/partido/' + p.partido_id, { class: 'enlace-ver' }, tieneActa ? 'Ver acta' : 'Ver partido')
           : h('span', null)),
       avisosMarcador(p),
       prediccionMini(pred),
-      tab === 'pronosticos' && !pred && !conRes ? h('span', { class: 'sub' }, 'Pronóstico pendiente de calcular') : null,
+      tab === 'pronosticos' && !pred && !conRes && !motivo ? h('span', { class: 'sub' }, 'Pronóstico pendiente de calcular') : null,
     ];
     return h('div', { class: 'partido-jornada' }, contenido);
   };
@@ -1977,22 +2069,26 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'))));
 
   const hoyComp = diaMadrid();
-  const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp;
+  const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp && esPartidoPendiente(p, contextoGrupo);
   const ultimoRes = (jornadaDatos && jornadaDatos.partidos || []).filter((p) => p.goles_local !== null && p.goles_local !== undefined).slice(-1)[0];
-  const proximo = (jornadaDatos && jornadaDatos.partidos || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
+  const proximo = (sinResultadosCategoria || suspendidaCovid) ? null
+    : (jornadaDatos && jornadaDatos.partidos || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
     || (jornadaSiguiente && (jornadaSiguiente.partidos || []).find(esFuturoComp))
     || ((datosPron && datosPron.partidos) || []).find((p) => (p.goles_local === null || p.goles_local === undefined) && esFuturoComp(p))
     /* Sin partido publicado todavía: el primer cruce del calendario que falta por jugar. */
     || crucesPorJugar((preds.cruces || []).filter((c) => Number(c.grupo_id) === id && fechaIsoCorta(c.fecha)), [], hoyComp)
       .sort((a, b) => fechaIsoCorta(a.fecha).localeCompare(fechaIsoCorta(b.fecha)))[0] || null;
+  const textoSinProximo = errorJornada ? 'No disponible ahora'
+    : (sinResultadosCategoria ? TEXTO_CATEGORIA_SIN_RESULTADOS
+      : (suspendidaCovid ? 'Competición suspendida por la COVID-19' : 'Sin próximo partido en esta jornada'));
   const resumen = h('div', { class: 'resumen-cards' },
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Último resultado'),
-      ultimoRes ? h('strong', null, ultimoRes.local + ' ' + ultimoRes.goles_local + ' - ' + ultimoRes.goles_visitante + ' ' + ultimoRes.visitante) : h('span', { class: 'muted' }, errorJornada ? 'No disponible ahora' : 'Sin resultados en esta jornada'),
+      ultimoRes ? h('strong', null, ultimoRes.local + ' ' + ultimoRes.goles_local + ' - ' + ultimoRes.goles_visitante + ' ' + ultimoRes.visitante) : h('span', { class: 'muted' }, errorJornada ? 'No disponible ahora' : (sinResultadosCategoria ? TEXTO_CATEGORIA_SIN_RESULTADOS : 'Sin resultados en esta jornada')),
       ultimoRes ? h('span', { class: 'sub' }, fechaCorta(ultimoRes.fecha) + (horaValida(ultimoRes.hora) ? ' · ' + horaValida(ultimoRes.hora) : '') + ' · J' + jSel) : null),
     h('div', { class: 'tarjeta resumen-card' },
       h('span', { class: 'etiqueta' }, 'Próximo partido'),
-      proximo ? h('strong', null, proximo.local + ' — ' + proximo.visitante) : h('span', { class: 'muted' }, errorJornada ? 'No disponible ahora' : 'Sin próximo partido en esta jornada'),
+      proximo ? h('strong', null, proximo.local + ' — ' + proximo.visitante) : h('span', { class: 'muted' }, textoSinProximo),
       proximo ? h('span', { class: 'sub' }, cuandoJuega(proximo) + ' · J' + (proximo.jornada || (jornadaSiguiente ? jSel + 1 : jSel))
         + (empezado(proximo) ? ' · sin resultado publicado' : '')) : null,
       proximo && proximo.partido_id ? enlace('/partido/' + proximo.partido_id, { class: 'enlace-ver' }, 'Ver partido') : null));
@@ -2001,8 +2097,10 @@ async function vistaCompeticion(cont, token, ruta) {
   const futura = Number(jSel) > Number(jornadaActual);
   const jTabla = futura ? jornadaActual : jSel;
   const oficialJornada = oficial[String(jTabla)] || (Number(jTabla) === jornadaActual && comp.origen === 'Oficial' ? tabla : null);
-  const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0;
-  const tablaActual = !usandoOficial && Number(jTabla) === Number(jornadaActual);
+  const oficialSoloCeros = Array.isArray(oficialJornada) && oficialJornada.length > 0
+    && oficialJornada.every((f) => Number(f.jugados ?? 0) === 0 && Number(f.puntos ?? 0) === 0);
+  const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0 && !(sinResultadosCategoria && oficialSoloCeros);
+  const tablaActual = !usandoOficial && !sinResultadosCategoria && Number(jTabla) === Number(jornadaActual);
   const filasTabla = usandoOficial
     ? oficialJornada.map((f) => ({
         ...f,
@@ -2014,10 +2112,17 @@ async function vistaCompeticion(cont, token, ruta) {
   const cabeceraTabla = h('div', { class: 'tarjeta-cabecera' },
     h('h2', null, usandoOficial ? 'Clasificación oficial' : 'Clasificación'));
   const golesReconstruidos = usandoOficial && oficialJornada.some((f) => f.goles_reconstruidos);
-  const notaBase = usandoOficial
+  /* Temporadas de las que la federación sólo conserva la tabla (Castilla y León 2012-13). */
+  const soloTabla = usandoOficial && base.partidos_conocidos !== undefined && base.partidos_conocidos !== null
+    && Number(base.partidos_conocidos) === 0;
+  const notaBase = sinResultadosCategoria && !filasTabla.length
+    ? TEXTO_CATEGORIA_SIN_RESULTADOS + '.'
+    : soloTabla
+    ? 'Clasificación final publicada por la federación, que no conserva los resultados ni los goles de esta competición.'
+    : usandoOficial
     ? 'Clasificación oficial publicada por la federación' + (jTabla ? ' para la jornada ' + jTabla : '')
       + (golesReconstruidos ? '. Los goles mostrados se reconstruyen desde los resultados porque la tabla oficial no los publica.' : '.')
-    : (tablaActual && !filasTabla.length ? 'Todavía no hay resultados publicados con los que calcular la clasificación.'
+    : (tablaActual && !filasTabla.length ? (suspendidaCovid ? 'Competición suspendida en marzo de 2020 por la COVID-19.' : 'Todavía no hay resultados publicados con los que calcular la clasificación.')
       : tablaActual ? 'Clasificación reconstruida con los resultados publicados; no es la oficial.'
       + (coberturaDistinta ? ' Cobertura verificada hasta la jornada ' + completaHasta + '; hay resultados publicados hasta la jornada ' + jornadaActual + '.' : '')
       : 'No hay clasificación publicada para la jornada ' + jTabla + '.');
@@ -2082,14 +2187,20 @@ async function vistaCompeticion(cont, token, ruta) {
     cuerpo = h('div', { class: 'pila' }, picker, lista);
   } else if (tab === 'pronosticos') {
     const publicados = (datosPron && datosPron.partidos) || [];
-    const partidosPron = [...publicados, ...crucesPorJugar((preds.cruces || []).filter((c) => Number(c.grupo_id) === id && Number(c.jornada) === jPron),
-      publicados, diaMadrid())];
-    cuerpo = h('section', { class: 'tarjeta' },
-      h('div', { class: 'tarjeta-cabecera' }, h('h2', null, jPron ? 'Pronósticos de la jornada ' + jPron : 'Pronósticos')),
-      errorPron ? h('div', { class: 'tarjeta-pad' }, cajaError(errorPron, 'No se pudo cargar la jornada.'))
-        : (jornadas && jPron > jornadas ? h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'La competición no tiene más jornadas por jugar.'))
-          : (partidosPron.length ? [h('p', { class: 'sub u-nota-pad' }, 'Estimaciones de un modelo, no resultados. 1: gana el local · X: empate · 2: gana el visitante.'), partidosPron.map(filaPartido)]
-            : h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'Los partidos de esta jornada todavía no están publicados. Fecha por confirmar.')))));
+    const crucesDisp = (sinResultadosCategoria || suspendidaCovid) ? []
+      : crucesPorJugar((preds.cruces || []).filter((c) => Number(c.grupo_id) === id && Number(c.jornada) === jPron),
+        publicados, diaMadrid());
+    const partidosPron = [...publicados, ...crucesDisp];
+    cuerpo = sinResultadosCategoria
+      ? aviso(TEXTO_CATEGORIA_SIN_RESULTADOS + '. No se generan pronósticos para esta categoría.', 'info')
+      : (suspendidaCovid
+        ? aviso(TEXTO_NO_DISPUTADO_COVID + '. No se generan pronósticos.', 'info')
+        : h('section', { class: 'tarjeta' },
+          h('div', { class: 'tarjeta-cabecera' }, h('h2', null, jPron ? 'Pronósticos de la jornada ' + jPron : 'Pronósticos')),
+          errorPron ? h('div', { class: 'tarjeta-pad' }, cajaError(errorPron, 'No se pudo cargar la jornada.'))
+            : (jornadas && jPron > jornadas ? h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'La competición no tiene más jornadas por jugar.'))
+              : (partidosPron.length ? [h('p', { class: 'sub u-nota-pad' }, 'Estimaciones de un modelo, no resultados. 1: gana el local · X: empate · 2: gana el visitante.'), partidosPron.map(filaPartido)]
+                : h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'Los partidos de esta jornada todavía no están publicados. Fecha por confirmar.'))))));
   } else if (tab === 'estadisticas') {
     if (!stats || stats.error) {
       cuerpo = cajaError(stats && stats.error, 'No se pudieron cargar las estadísticas.');
@@ -2138,8 +2249,10 @@ async function vistaCompeticion(cont, token, ruta) {
     const filasSim = (simMap && simMap.get(id)) || [];
     if (errorSim) {
       cuerpo = cajaError(errorSim, 'No se pudo cargar la clasificación estimada.');
+    } else if (sinResultadosCategoria) {
+      cuerpo = aviso(TEXTO_CATEGORIA_SIN_RESULTADOS + '. No se calcula clasificación estimada.', 'info');
     } else if (!filasSim.length) {
-      cuerpo = aviso('Todavía no hay una clasificación estimada publicada para este grupo.', 'info');
+      cuerpo = aviso(suspendidaCovid ? 'Competición suspendida en marzo de 2020 por la COVID-19. No tiene clasificación estimada.' : 'Todavía no hay una clasificación estimada publicada para este grupo.', 'info');
     } else {
       const filas = filasSim.slice().sort((a, b) => a.posicion_esperada - b.posicion_esperada);
       const alcance = alcanceEstimacion(filas[0]);
@@ -2249,17 +2362,25 @@ async function vistaPartido(cont, token, ruta) {
     return;
   }
   const base = { ...(pred || {}), ...(basico || {}), ...(acta || {}) };
-  if (!base.federacion && base.grupo_id) {
+  if ((!base.federacion || base.categoria == null || base.ambito == null) && base.grupo_id) {
     const cat = await cargaCatalogoEntero().catch(() => null);
     if (token !== tokenRender) return;
     const g = ((cat && cat.grupos) || []).find((x) => Number(x.grupo_id) === Number(base.grupo_id));
-    if (g) base.federacion = g.federacion;
+    if (g) {
+      base.federacion = base.federacion || g.federacion;
+      base.categoria = base.categoria ?? g.categoria;
+      base.ambito = base.ambito ?? g.ambito;
+      base.partidos_con_resultado = base.partidos_con_resultado ?? g.partidos_con_resultado;
+      base.resultados_no_publicados = base.resultados_no_publicados ?? g.resultados_no_publicados;
+      base.suspendida_covid = base.suspendida_covid ?? g.suspendida_covid;
+    }
   }
   if (situaEnPortal(base.federacion)) return;
   const soloMarcador = Boolean(basico && !acta && !pred);
   ponTitulo((base.local || 'Partido') + ' - ' + (base.visitante || '') + ' — Fondo Popular');
   if (base.grupo_id && !FASES.size) { await cargaCatalogo().catch(() => null); if (token !== tokenRender) return; }
   const conRes = base.goles_local !== null && base.goles_local !== undefined && base.goles_visitante !== null && base.goles_visitante !== undefined;
+  const motivoPartido = conRes ? null : textoMotivoSinResultado(base);
   const [p1, px, p2] = normalizaTerna(pred ? pred.p_local : acta && acta.pred_local,
     pred ? pred.p_empate : acta && acta.pred_empate,
     pred ? pred.p_visitante : acta && acta.pred_visitante);
@@ -2298,7 +2419,7 @@ async function vistaPartido(cont, token, ruta) {
       : (diaGenPred > diaPartidoPred ? 'Cálculo posterior al partido: no es una previsión previa'
         : 'Estimación del modelo del mismo día: no es una previsión previa'));
   const [wp1, wpx, wp2] = reparteAnchos(p1, px, p2);
-  const tarjetaPred = hayPred ? h('section', { class: 'tarjeta tarjeta-pred' },
+  const tarjetaPred = (hayPred && !motivoPartido) ? h('section', { class: 'tarjeta tarjeta-pred' },
     h('div', { class: 'fila-titulo' }, h('h2', null, 'Predicción'), h('span', { class: 'sub' }, '1 · X · 2')),
     h('div', { class: 'pred-barra', 'aria-hidden': 'true' },
       h('div', { class: 'pred-seg-1 u-w-' + wp1 }),
@@ -2431,15 +2552,19 @@ async function vistaProximos(cont, token, ruta) {
   const hoy = diaMadrid();
   const hasta = sumaDias(hoy, dias);
   const gruposCat = new Map(((cat && cat.grupos) || []).map((g) => [Number(g.grupo_id), g]));
-  const cruces = crucesPorJugar(preds.cruces, dest.proximos, hoy).filter((c) => gruposCat.has(Number(c.grupo_id))).map((c) => {
+  const cruces = crucesPorJugar(preds.cruces, dest.proximos, hoy).filter((c) => {
     const g = gruposCat.get(Number(c.grupo_id));
-    return { ...c, edicion: g.edicion, grupo: g.grupo, temporada: g.temporada, ambito: g.ambito, federacion: g.federacion, federacion_nombre: g.federacion_nombre };
+    return g && !esCategoriaSinResultadosGrupo(g) && !esCompeticionSuspendidaCovid(g);
+  }).map((c) => {
+    const g = gruposCat.get(Number(c.grupo_id));
+    return { ...c, edicion: g.edicion, categoria: g.categoria, grupo: g.grupo, temporada: g.temporada, ambito: g.ambito, partidos_con_resultado: g.partidos_con_resultado, resultados_no_publicados: g.resultados_no_publicados, suspendida_covid: g.suspendida_covid, federacion: g.federacion, federacion_nombre: g.federacion_nombre };
   });
   const partidos = [...(dest.proximos || []), ...cruces].sort((a, b) => fechaIsoCorta(a.fecha).localeCompare(fechaIsoCorta(b.fecha))).filter((m) => {
     const fecha = fechaIsoCorta(m.fecha);
     if (fecha < hoy || fecha > hasta) return false;
     if (fed && m.federacion !== fed) return false;
-    return !esJugado(m);
+    const g = gruposCat.get(Number(m.grupo_id));
+    return esPartidoPendiente(m, g);
   });
   const grupos = new Map();
   for (const m of partidos) {
@@ -2598,10 +2723,11 @@ async function vistaCalendario(cont, token, ruta) {
     if (!porDia.has(f)) porDia.set(f, []);
     porDia.get(f).push(m);
   }
+  const gruposCal = new Map(((cat && cat.grupos) || []).map((g) => [Number(g.grupo_id), g]));
   const fechas = [...porDia.keys()].sort();
   const lista = fechas.length ? h('div', { class: 'lista-fechas' }, fechas.map((f) => h('section', null,
     h('div', { class: 'cabecera-fecha' }, h('h2', { class: 'titulo-dia' }, f ? fechaLarga(f) : 'Fecha por confirmar'), h('span', { class: 'sub' }, plural(porDia.get(f).length, 'partido', 'partidos'))),
-    h('div', { class: 'tarjeta' }, porDia.get(f).map((m) => tarjetaResumenPartido(m, preds.get(Number(m.partido_id)))))))) :
+    h('div', { class: 'tarjeta' }, porDia.get(f).map((m) => tarjetaResumenPartido(m, preds.get(Number(m.partido_id)), gruposCal.get(Number(m.grupo_id)))))))) :
     (diasParciales.length
       ? cajaError(errorDia || { status: 503 }, 'Faltan días por cargar: no se sabe si hay partidos en ellos.')
       : aviso('No hay partidos para esos filtros y fechas.', 'info'));
@@ -2884,13 +3010,17 @@ async function vistaEquipo(cont, token, ruta) {
     const res = gp > gr ? 'V' : gp === gr ? 'E' : 'D';
     return { r: res, title: [p.rival, gp + '-' + gr, fechaIsoCorta(p.fecha) ? fechaCorta(fechaIsoCorta(p.fecha)) : ''].filter(Boolean).join(' · ') };
   });
-  const proximoEquipo = resumenEquipo(partidosBase, diaMadrid()).proximo;
+  const ctxEq = { ...e };
+  const sinResultadosCatEq = esCategoriaSinResultadosGrupo(ctxEq);
+  const proximoEquipo = resumenEquipo(partidosBase, diaMadrid(), ctxEq).proximo;
   cont.appendChild(h('div', { class: 'pila' },
     cabecera,
     h('section', { class: 'tarjeta tarjeta-pad' }, h('h2', null, 'Temporada'),
       !filaActual && enCurso && errorTabla ? cajaError(errorTabla, 'No se pudo consultar la clasificación vigente.') : null,
-      !filaActual && enCurso && !errorTabla ? h('p', { class: 'sub u-mt-4' }, 'Este equipo no figura todavía en una clasificación vigente publicada.') : null,
-      e._cuadroComp
+      sinResultadosCatEq ? h('p', { class: 'sub u-mt-4' }, TEXTO_CATEGORIA_SIN_RESULTADOS + '.') : null,
+      !sinResultadosCatEq && !filaActual && enCurso && !errorTabla ? h('p', { class: 'sub u-mt-4' }, 'Este equipo no figura todavía en una clasificación vigente publicada.') : null,
+      sinResultadosCatEq ? null
+        : e._cuadroComp
         ? h('p', { class: 'sub u-mt-4' }, 'Puesto, puntos y jugados de la clasificación publicada en la competición.')
         : (usaOficial && !esReconstruida
         ? h('p', { class: 'sub u-mt-4' }, 'Puesto, puntos y jugados de la clasificación oficial publicada; si hay empate, manda la oficial.')
@@ -2913,13 +3043,16 @@ async function vistaEquipo(cont, token, ruta) {
         h('div', { class: 'tarjeta-cabecera' }, h('h2', null, 'Partidos'), h('span', { class: 'sub' }, plural(partidos.length, 'partido', 'partidos'))),
         h('div', null, partidos.slice(0, 40).map((p) => {
           const conRes = p.goles_propios !== null && p.goles_propios !== undefined && p.goles_rival !== null && p.goles_rival !== undefined;
+          const motivo = conRes ? null : textoMotivoSinResultado(p, ctxEq);
+          const codigoMotivo = motivo ? motivoSinResultado(p, ctxEq) : null;
           const dia = fechaIsoCorta(p.fecha_prevista || p.fecha);
           const contenido = [
             h('span', { class: 'partido-mini-meta' }, [dia ? fechaCorta(dia) : 'Fecha por confirmar', horaValida(p.hora), p.jornada_numero ? 'J' + p.jornada_numero : null, p.condicion === 'casa' ? 'Local' : 'Visitante'].filter(Boolean).join(' · ')),
             h('span', { class: 'partido-mini-linea' },
               h('span', null, p.rival || '—'),
               conRes ? h('span', { class: 'marcador' }, p.goles_propios + ' - ' + p.goles_rival)
-                : h('span', { class: 'muted' }, empezado(p) ? 'Sin resultado todavía' : 'Por jugar')),
+                : h('span', { class: 'muted' }, motivo ? (codigoMotivo === 'suspendida_covid' ? 'No disputado' : 'Sin marcador') : (empezado(p) ? 'Sin resultado todavía' : 'Por jugar'))),
+            motivo ? h('span', { class: 'sub nota-motivo' }, motivo) : null,
             avisosMarcador(p),
           ];
           if (p.partido_id && p.calidad_acta && p.calidad_acta !== 'unavailable') return enlace('/partido/' + p.partido_id, { class: 'partido-mini' }, contenido);
@@ -3457,5 +3590,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION };
+  module.exports = { finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente };
 }
