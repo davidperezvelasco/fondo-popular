@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qVGrCcJvMz0gdV1raI8NisNtJpE3a0F1vNsupDrSrfk='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- La primera consulta no espera a abrir la conexión con el servidor de datos. -->
+  <link rel="preconnect" href="https://api.example.invalid" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://davidperezvelasco.github.io/fondo-popular/castilla-y-leon/">
   <meta name="theme-color" content="#11181F">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Fondo Popular">
   <meta property="og:title" content="Fútbol de Castilla y León — Fondo Popular Castilla y León">
   <meta property="og:description" content="Resultados, clasificaciones, actas y calendario de las nueve provincias, de prebenjamín a aficionados.">

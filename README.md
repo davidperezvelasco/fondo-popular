@@ -13,7 +13,8 @@ no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica qu
 
 ## Pantallas
 
-- Inicio (`#/`): elección de portal en la raíz; en cada portal, buscador, accesos por división y favoritos.
+- Inicio (`#/`): elección de portal en la raíz; en cada portal, buscador, atajo a los resultados del fin de
+  semana, accesos por división y favoritos. Al pie, cifras de lo publicado contadas del catálogo (sin porcentajes).
 - Competiciones (`#/competiciones`): filtros por federación, temporada, categoría, provincia y texto.
 - Competición (`#/competicion/{id}`): clasificación con forma, último y próximo partido, jornada,
   estadísticas, clasificación estimada y enlace a actas. Sólo se llama «final» si el calendario conocido
@@ -21,6 +22,11 @@ no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica qu
 - Partido (`#/partido/{id}`): marcador, predicción 1-X-2, cronología, alineaciones, árbitro y cuerpo técnico.
 - Equipo, jugador y club (`#/equipo/{id}`, `#/jugador/{id}`, `#/club/{id}`).
 - Próximos (`#/proximos`), Calendario (`#/calendario`), Buscar (`#/buscar?q=`), Guardados (`#/guardados`).
+  El calendario agrupa por competición y pliega los grupos cuando hay más de 40 partidos.
+
+Los nombres que la fuente escribe enteros en mayúsculas se presentan en tipo título (sin añadir tildes a
+personas ni equipos). En móvil las tablas enseñan puesto, equipo, partidos, diferencia y puntos; el resto va
+bajo el nombre.
 
 Consume la API de lectura del servidor a través de `facylf-api-gate`:
 `/api/v1/publico/{catalogo,predicciones,simulacion,destacados,...}`, `/api/v1/calendario`,

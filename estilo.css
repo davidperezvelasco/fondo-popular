@@ -21,7 +21,7 @@
   --empate-suave: #EEF1F4;
   --rojo: #C0453B;
   --rojo-suave: #FBECEA;
-  --aviso: #9A6A00;
+  --aviso: #7F5700;
   --aviso-suave: #FFF4DC;
   --radio: 14px;
   --radio-lg: 10px;
@@ -195,14 +195,20 @@ p.sub a { text-decoration: underline; text-underline-offset: 2px; }
 .partido-mini:first-of-type { border-top: 0; }
 a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; color: var(--texto); }
 .partido-mini-meta { font-size: 12px; color: var(--texto-suave); }
-.partido-mini-linea { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 14px; }
-.partido-mini-linea span:first-child { min-width: 0; }
+.partido-mini-cab { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 2px; }
+.partido-mini-estado { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--fondo-sutil); color: var(--texto-medio); font-variant-numeric: tabular-nums; }
+.partido-mini-linea { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; min-height: 26px; }
+.partido-mini-nombre { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.partido-mini-linea .marcador { font-size: 16px; min-width: 22px; text-align: right; }
+.partido-mini-linea.gana .partido-mini-nombre { font-weight: 800; }
+.escudo.escudo-mini { width: 22px; height: 22px; border-radius: 6px; font-size: 9px; flex: none; }
+.escudo-mini.con-escudo { padding: 1px; }
 .marcador { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pred-mini { display: flex; flex-direction: column; gap: 4px; margin-top: 5px; }
 .pred-mini-titulo { font-size: 11px; color: var(--texto-suave); }
 .partido-mini-comp { font-size: 13px; font-weight: 700; color: var(--texto-medio); }
 .u-sin-partir { white-space: nowrap; }
-.pred-mini-barra { display: flex; height: 5px; border-radius: 999px; overflow: hidden; background: var(--fondo-sutil); }
+.pred-mini-barra { display: flex; gap: 2px; height: 7px; border-radius: 999px; overflow: hidden; background: var(--fondo-sutil); }
 .pred-mini-barra .pm-1 { background: var(--accion); }
 .pred-mini-barra .pm-x { background: var(--empate); }
 .pred-mini-barra .pm-2 { background: var(--fondo-fuerte); }
@@ -478,12 +484,12 @@ a.seguimiento-valor:hover { color: var(--accion); }
   .marcador-equipo strong { font-size: 13px; }
   .marcador-numero { font-size: 30px; }
   .evento { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); padding: 8px 10px; }
-  .tabla { font-size: 12px; min-width: 500px; }
+  .tabla { font-size: 12px; }
   .tabla th, .tabla td { padding-left: 4px; padding-right: 4px; }
   .tabla-scroll { margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; box-shadow: inset -16px 0 14px -16px var(--sombra-tabla, rgba(0,0,0,.4)); }
   html[data-tema="oscuro"] .tabla-scroll { --sombra-tabla: rgba(255,255,255,.55); }
   /* La tabla se desliza; su título se queda a la vista y parte en líneas. */
-  .tabla caption { position: sticky; left: 0; max-width: calc(100vw - 44px); white-space: normal; }
+  .tabla caption:not(.solo-lector) { position: sticky; left: 0; max-width: calc(100vw - 44px); white-space: normal; }
   .tabla-scroll caption { font-size: 11px; padding: 8px 10px 6px; }
   .comp-titulo { padding: 14px 14px 10px; }
   .comp-progreso { padding: 0 14px 10px; }
@@ -750,3 +756,59 @@ html[data-federacion] .cabecera { border-bottom: 3px solid var(--accion); }
   .atajos.atajos-largos li:nth-child(2) { border-top: 0; }
   .buscador-portada .boton { flex: 1 1 100%; }
 }
+
+/* ---------- revisión de interfaz 26/12 ---------- */
+.pred-mini-labels > span.favorito { color: var(--texto); font-weight: 800; }
+.pred-mini-labels > span.favorito b { color: var(--accion); }
+.equipo-pila { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow-wrap: break-word; }
+.detalle-movil { display: none; }
+.tabla caption.solo-lector { position: absolute; padding: 0; }
+@media (max-width: 700px) {
+  /* En el móvil cabe lo esencial sin deslizar: puesto, equipo, partidos, diferencia y puntos. */
+  .tabla .col-ancha { display: none; }
+  .detalle-movil { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; font-size: 11px; font-weight: 400; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+  .detalle-movil .forma-badge { width: 15px; height: 15px; font-size: 9px; }
+  .detalle-movil a { display: inline-block; min-height: 24px; line-height: 24px; }
+  .tabla-clasificacion .equipo-celda { gap: 7px; }
+}
+.marcador-goleadores { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 12px; color: #DCE7EF; }
+.marcador-goles { list-style: none; margin: 0; padding: 0; overflow-wrap: break-word; }
+.marcador-goles-local { text-align: right; }
+.marcador-balon { opacity: .75; }
+.evento-cambios { display: inline-flex; flex-direction: column; gap: 3px; }
+.evento-cambio { display: block; }
+.evento-badge.gol:not(.penalti):not(.propia) { background: transparent; font-size: 16px; }
+.pred-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin: 10px 0 0; }
+.pred-cifras div { background: var(--fondo-sutil); border-radius: var(--radio-sm); padding: 7px 8px; text-align: center; }
+.pred-cifras dt { font-size: 11px; color: var(--texto-suave); }
+.pred-cifras dd { margin: 0; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cruce-previo { display: block; padding: 9px 16px; border-top: 1px solid var(--borde); color: var(--texto); }
+.cruce-previo:first-of-type { border-top: 0; }
+a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; color: var(--texto); }
+.cruce-previo-linea { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; font-size: 14px; }
+.cruce-previo-linea > span:first-child { text-align: right; }
+.cruce-previo-linea strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.comp-dia > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; cursor: pointer; min-height: 44px; list-style: none; }
+.comp-dia > summary::-webkit-details-marker { display: none; }
+.comp-dia > summary::after { content: '›'; font-size: 20px; line-height: 1; color: var(--texto-suave); transform: rotate(90deg); }
+.comp-dia[open] > summary::after { transform: rotate(-90deg); }
+.comp-dia > summary .resumen-grupo { flex: 1; min-width: 0; font-size: 14px; }
+.comp-dia > summary .resumen-grupo > span { display: block; font-size: 12px; color: var(--texto-suave); }
+.comp-dia > summary .sub { white-space: nowrap; }
+.contenido-comp > .partido-mini:first-of-type { border-top: 1px solid var(--borde); }
+.cab-grupo-prox { align-items: center; }
+.grupo-prox .cab-grupo-prox h2 { font-size: 13px; }
+.grupo-prox .cab-grupo-prox .boton-secundario { min-height: 32px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 420px) {
+  .matriz-celda { width: 29px; }
+  .matriz th { padding: 3px 2px; }
+}
+.partido-mini-linea .forma-badge { flex: none; }
+.ver-resto > summary { padding: 11px 16px; border-top: 1px solid var(--borde); cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accion); min-height: 44px; }
+.ver-resto .partido-mini:first-of-type { border-top: 1px solid var(--borde); }
+.paso-num { display: none; }
+.icono-comp { background: var(--fondo-sutil); font-size: 22px; }
+.panel-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0; }
+.panel-datos div { display: flex; flex-direction: column-reverse; gap: 1px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo-elevado); text-align: center; }
+.panel-datos dt { font-size: 12px; color: var(--texto-suave); }
+.panel-datos dd { margin: 0; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }

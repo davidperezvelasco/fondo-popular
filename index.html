@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qHY4YO3bBJq97pgCLMAZjd8ObbtIHjYGTKi1NHzThb4='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- La primera consulta no espera a abrir la conexión con el servidor de datos. -->
+  <link rel="preconnect" href="https://api.example.invalid" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://davidperezvelasco.github.io/fondo-popular/">
   <meta name="theme-color" content="#11181F">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Fondo Popular">
   <meta property="og:title" content="Fondo Popular — Fútbol federado de Castilla y León y Extremadura">
   <meta property="og:description" content="Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.">
