@@ -139,7 +139,7 @@ p.sub a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Migas y botones */
 .migas { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--texto-suave); }
-.migas span[aria-hidden] { color: var(--borde-fuerte); }
+.migas span[aria-hidden] { color: var(--texto-suave); }
 .boton, .boton-secundario, .boton-fantasma {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 40px; padding: 0 14px; border-radius: var(--radio-sm);
@@ -199,6 +199,9 @@ a.partido-mini:hover { background: var(--fondo-sutil); text-decoration: none; co
 .partido-mini-linea span:first-child { min-width: 0; }
 .marcador { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pred-mini { display: flex; flex-direction: column; gap: 4px; margin-top: 5px; }
+.pred-mini-titulo { font-size: 11px; color: var(--texto-suave); }
+.partido-mini-comp { font-size: 13px; font-weight: 700; color: var(--texto-medio); }
+.u-sin-partir { white-space: nowrap; }
 .pred-mini-barra { display: flex; height: 5px; border-radius: 999px; overflow: hidden; background: var(--fondo-sutil); }
 .pred-mini-barra .pm-1 { background: var(--accion); }
 .pred-mini-barra .pm-x { background: var(--empate); }
@@ -477,7 +480,10 @@ a.seguimiento-valor:hover { color: var(--accion); }
   .evento { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); padding: 8px 10px; }
   .tabla { font-size: 12px; min-width: 500px; }
   .tabla th, .tabla td { padding-left: 4px; padding-right: 4px; }
-  .tabla-scroll { margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; box-shadow: inset -16px 0 14px -16px rgba(0,0,0,.28); }
+  .tabla-scroll { margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; box-shadow: inset -16px 0 14px -16px var(--sombra-tabla, rgba(0,0,0,.4)); }
+  html[data-tema="oscuro"] .tabla-scroll { --sombra-tabla: rgba(255,255,255,.55); }
+  /* La tabla se desliza; su título se queda a la vista y parte en líneas. */
+  .tabla caption { position: sticky; left: 0; max-width: calc(100vw - 44px); white-space: normal; }
   .tabla-scroll caption { font-size: 11px; padding: 8px 10px 6px; }
   .comp-titulo { padding: 14px 14px 10px; }
   .comp-progreso { padding: 0 14px 10px; }
