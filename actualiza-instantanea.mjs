@@ -27,13 +27,13 @@ const esquemas = {
     pendientes: 'partido_id grupo_id jornada fecha aplazado',
   },
   simulacion: { filas: 'grupo_id equipo_id equipo equipo_corto posicion_esperada puntos_medios prob_posiciones p_campeon p_ascenso p_descenso jornadas_jugadas jornadas_conocidas? jornadas_previstas? modelo_version equipos simulaciones partidos_pendientes partidos_deducidos visibility_state calculado_en' },
-  competicion: { tabla: 'posicion equipo jugados ganados empatados perdidos goles_favor goles_contra puntos' },
+  competicion: { tabla: 'posicion equipo jugados ganados empatados perdidos goles_favor goles_contra puntos sancion? ajuste? goles_reconstruidos? goles_ajustados?' },
   jornada: { partidos: partido },
   calendario: { partidos: partido },
   estadisticas: { resumen: 'partidos con_resultado goles local empate visitante con_cero actas actas_correctas', tramos: 'orden goles' },
 };
 const campos = {
-  competicion: cabecera + ' jornada_actual origen', jornada: cabecera + ' jornada',
+  competicion: cabecera + ' jornada_actual origen jornada_oficial?', jornada: cabecera + ' jornada',
   calendario: 'hayMas', estadisticas: cabecera,
 };
 function exige(ok, motivo) {
