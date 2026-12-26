@@ -453,7 +453,7 @@ a.seguimiento-valor:hover { color: var(--accion); }
 .equipo-nombre { color: inherit; font-weight: 600; }
 .equipo-nombre:hover { color: var(--accion); }
 
-.ajuste-puntos { font-size: 10px; font-weight: 700; color: var(--rojo); white-space: nowrap; }
+.ajuste-puntos { display: block; font-size: 10px; font-weight: 700; color: var(--rojo); white-space: nowrap; }
 
 /* Pie */
 .pie { border-top: 1px solid var(--borde); background: var(--fondo-elevado); margin-top: 28px; }

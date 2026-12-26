@@ -186,9 +186,6 @@ function nivelDe(g) {
 function nivelCoincide(nivel, pedido) {
   return nivel === pedido || (['primera', 'segunda', 'tercera', 'cuarta'].includes(pedido) && nivel.startsWith(pedido + '-'));
 }
-/* El catálogo marca las competiciones de las que no se tiene todo. */
-const COBERTURA_COMPLETA = ['completa', 'completo', 'verificada', 'verificada_hasta_jornada'];
-const TEXTO_PARCIAL = 'No tenemos todos los datos de esta competición: puede faltar algún resultado y la clasificación puede no estar completa.';
 const FECHA_SUSPENSION_COVID = '2020-03-12';
 const TEXTO_NO_DISPUTADO_COVID = 'No disputado · competición suspendida por la COVID-19';
 const TEXTO_CATEGORIA_SIN_RESULTADOS = 'La federación no publica resultados de esta categoría';
@@ -249,19 +246,6 @@ function esPartidoPendiente(p, ctx) {
   if (esJugado(p)) return false;
   if (p.goles_propios !== null && p.goles_propios !== undefined && p.goles_rival !== null && p.goles_rival !== undefined) return false;
   return motivoSinResultado(p, ctx) === null;
-}
-/* Todos los partidos que caben en el calendario (jornadas × parejas de equipos) están y tienen marcador. */
-function tieneTodosLosResultados(g) {
-  const con = numeroFinito(g && g.partidos_con_resultado);
-  const conocidos = numeroFinito(g && g.partidos_conocidos);
-  const jornadas = numeroFinito(g && g.jornadas_previstas);
-  const equipos = numeroFinito(g && g.equipos);
-  return Boolean(con && jornadas && equipos > 1) && con === conocidos && con >= jornadas * Math.floor(equipos / 2);
-}
-function esParcial(g) {
-  if (esCategoriaSinResultadosGrupo(g) || tieneTodosLosResultados(g)) return false;
-  return [g && g.visibilidad, g && g.estado_cobertura, g && g.visibility_state]
-    .some((v) => typeof v === 'string' && v !== '' && !COBERTURA_COMPLETA.includes(v));
 }
 const SIGLAS = ['judex', 'gonalpi', 'cf', 'cd', 'cdf', 'ud', 'uds', 'ad', 'sd', 'fc', 'ed', 'emf', 'cp', 'ce', 'ue', 'ef', 'ucd', 'udc', 'rsd', 'scd', 'rfef', 'fcylf', 'rfcylf', 'fs', 'sad'];
 const CONECTORES = ['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'a', 'al', 'para', 'por', 'con', 'sin', 'o', 'u'];
@@ -498,9 +482,6 @@ function avisosMarcador(p) {
     p && p.posible_resolucion === true ? h('span', { class: 'sub nota-marcador' }, TEXTO_RESOLUCION) : null,
   ];
 }
-function etiquetaParcial(g) {
-  return esParcial(g) ? h('span', { class: 'etiqueta-aviso', title: TEXTO_PARCIAL }, 'Datos incompletos') : null;
-}
 function parseHash(hash) {
   const fuente = hash === undefined ? (typeof location !== 'undefined' ? location.hash : '') : hash;
   const bruto = String(fuente || '').replace(/^#\/?/, '');
@@ -730,14 +711,20 @@ function filaVigente(comp, oficial, nombre, equipoId = null) {
 /* La fila de la ficha de club que ya viene con la clasificación vigente: trae sus goles, aunque sean
  * desconocidos (null). Sin la propiedad es una respuesta antigua. */
 function traeFilaVigente(f) { return f.goles_favor !== undefined; }
-/* Goles «a:b»; un 0:0 con victorias o derrotas es un dato ausente, no un cero. */
+/* Goles «a:b», o «—» si no constan; un 0:0 con victorias o derrotas es un dato ausente, no un cero. */
 function golesTexto(favor, contra, ganados, perdidos) {
-  if ((Number(ganados) > 0 || Number(perdidos) > 0) && Number(favor) === 0 && Number(contra) === 0) return '—:—';
+  const sinDato = (x) => x === null || x === undefined;
+  if (sinDato(favor) && sinDato(contra)) return '—';
+  if ((Number(ganados) > 0 || Number(perdidos) > 0) && Number(favor) === 0 && Number(contra) === 0) return '—';
   return (favor ?? '—') + ':' + (contra ?? '—');
+}
+/* La tabla publicada de una jornada sólo es oficial si nada en sus filas dice que se ha reconstruido. */
+function tablaOficial(filas) {
+  return Array.isArray(filas) && filas.length > 0 && !filas.some((f) => /reconstru/i.test(f.origen || '')) ? filas : null;
 }
 function diferenciaTexto(favor, contra, ganados, perdidos) {
   const f = numeroFinito(favor), c = numeroFinito(contra);
-  if (f === null || c === null || golesTexto(favor, contra, ganados, perdidos) === '—:—') return '—';
+  if (f === null || c === null || golesTexto(favor, contra, ganados, perdidos) === '—') return '—';
   return (f > c ? '+' : f < c ? '−' : '') + Math.abs(f - c);
 }
 /* Participación en un partido: 'si', 'no' o 'sin-dato'. Manda `entro` (true/false/null); las copias
@@ -1011,9 +998,10 @@ async function obtenerConfig() {
   return promesaConfig;
 }
 /* Desde Pages, un equipo que esté en la red privada del servidor (Tailscale) lo ve en una dirección local y Chrome
- * retiene la petición hasta que se acepta un permiso: sin límite, la página se quedaría cargando para siempre. */
+ * retiene la petición hasta que se acepta un permiso: sin límite, la página se quedaría cargando para siempre.
+ * El límite es holgado (red móvil, servidor recién despertado) y tras un corte se vuelve a probar. */
 let HAY_CONTACTO = false;
-const ESPERA_PRIMER_CONTACTO = 8000;
+const ESPERA_PRIMER_CONTACTO = 10000;
 function enDirecto() { return typeof location !== 'undefined' && Boolean(ORIGIN) && new URL(ORIGIN, location.href).origin === location.origin; }
 async function fetchConLimite(url, opciones) {
   if (HAY_CONTACTO || enDirecto()) return fetch(url, opciones);
@@ -1025,7 +1013,9 @@ async function fetchConLimite(url, opciones) {
     HAY_CONTACTO = true;
     return r;
   } catch (e) {
-    if (corte.signal.aborted && !(opciones.signal && opciones.signal.aborted)) throw new TypeError('sin respuesta');
+    if (corte.signal.aborted && !(opciones.signal && opciones.signal.aborted)) {
+      throw Object.assign(new TypeError('sin respuesta'), { sinRespuesta: true });
+    }
     throw e;
   } finally { clearTimeout(reloj); }
 }
@@ -1035,22 +1025,40 @@ function enlaceDirecto() {
   return h('a', { class: 'boton-secundario aviso-boton', href: ORIGIN + '/' + (PORTAL ? PORTAL.slug + '/' : '') + location.hash }, 'Abrir la versión en directo');
 }
 const pausa = (ms) => new Promise((res) => setTimeout(res, ms));
-/* Un fallo pasajero se reintenta una sola vez y pronto, con algo de azar para no volver todos a la vez.
- * Si el servidor dice cuánto esperar (429 o 503), se le hace caso cuando es poco; si pide más, no se insiste:
- * se dice y se deja el botón con su cuenta atrás. Un 429 sin ese dato no se reintenta. */
+/* Un fallo pasajero se reintenta pronto y pocas veces, con algo de azar para no volver todos a la vez: una vez,
+ * o dos mientras aún no se ha hablado con el servidor. Si éste dice cuánto esperar (429 o 503), se le hace caso
+ * cuando es poco; si pide más, no se insiste. Un 429 sin ese dato no se reintenta. Con el servidor ya dado por
+ * caído no se insiste: de volver a probar se encarga `compruebaDirecto`. */
 const ESPERA_PEDIDA_MAXIMA = 3;
+let CAIDO = false;
+const transitorio = (estado) => estado === 502 || estado === 503 || estado === 504;
+const sinInternet = () => typeof navigator !== 'undefined' && navigator.onLine === false;
 function esperaDeReintento(estado, reintentarEn, azar = Math.random()) {
-  const transitorio = estado === 502 || estado === 503 || estado === 504;
-  if (!transitorio && estado !== 429) return null;
+  if (!transitorio(estado) && estado !== 429) return null;
   if (reintentarEn > 0) return reintentarEn <= ESPERA_PEDIDA_MAXIMA ? reintentarEn * 1000 + 100 : null;
-  return transitorio ? 500 + Math.round(azar * 600) : null;
+  return transitorio(estado) ? 500 + Math.round(azar * 600) : null;
 }
-async function pide(url, signal = undefined) {
+/* Corte de red. Si ya se ha esperado el límite entero, sólo un intento más. */
+function esperaDeRed(e, intento, primerContacto, azar = Math.random()) {
+  if (sinInternet()) return null;
+  const maximo = primerContacto && !(e && e.sinRespuesta) ? 2 : 1;
+  return intento < maximo ? 700 * (intento * 2 + 1) + Math.round(azar * 300) : null;
+}
+async function pide(url, signal = undefined, insiste = !CAIDO) {
   let r;
-  for (let intento = 0; intento < 2; intento += 1) {
+  for (let intento = 0; ; intento += 1) {
+    let espera = null;
     try { r = await fetchConLimite(url, { credentials: 'omit', headers: { Accept: 'application/json' }, signal }); }
-    catch (e) { throw marcaRed(e); }
-    const espera = intento ? null : esperaDeReintento(r.status, numeroFinito(r.headers && r.headers.get('Retry-After')));
+    catch (e) {
+      if (insiste && !(signal && signal.aborted)) espera = esperaDeRed(e, intento, !HAY_CONTACTO);
+      if (espera === null) throw marcaRed(e);
+      await pausa(espera);
+      continue;
+    }
+    const pedida = numeroFinito(r.headers && r.headers.get('Retry-After'));
+    /* El segundo reintento es sólo para arrancar: un 502-504 sin plazo antes de la primera respuesta buena. */
+    if (insiste && intento === 0) espera = esperaDeReintento(r.status, pedida);
+    else if (insiste && intento === 1 && !CONTESTA && transitorio(r.status) && !(pedida > 0)) espera = 2000;
     if (espera === null) break;
     await pausa(espera);
   }
@@ -1063,7 +1071,51 @@ async function pide(url, signal = undefined) {
     err.reintentarEn = numeroFinito(r.headers && r.headers.get('Retry-After'));
     throw err;
   }
+  CONTESTA = true;
+  CAIDO = false;
   return objeto;
+}
+let CONTESTA = false;
+/* Vuelta a los datos en directo: mientras se ve una copia se prueba en segundo plano, cada vez más espaciado, el
+ * recurso que falló. Cuando responde se olvidan las copias y se repinta la pantalla. */
+const ESPERAS_VUELTA = [5000, 10000, 20000, 40000, 60000];
+const PLAZO_COMPROBACION = 15000;
+let vuelta = null;
+/* Si el directo vuelve a caer al poco de recuperarse, se sigue espaciando en vez de empezar de cero. */
+let recuperado = { cuando: 0, intentos: 0 };
+let alVolver = null;
+function programaVuelta(recurso, minimo = 0) {
+  if (!vuelta) vuelta = { recurso, intentos: Date.now() - recuperado.cuando < 60_000 ? recuperado.intentos + 1 : 0, reloj: null };
+  if (vuelta.reloj !== null) return;
+  const espera = Math.max(minimo, ESPERAS_VUELTA[Math.min(vuelta.intentos, ESPERAS_VUELTA.length - 1)]);
+  vuelta.reloj = setTimeout(compruebaDirecto, espera);
+  /* En las pruebas (Node) el reloj no retiene el proceso. */
+  if (vuelta.reloj && vuelta.reloj.unref) vuelta.reloj.unref();
+}
+async function compruebaDirecto() {
+  const actual = vuelta;
+  if (!actual) return false;
+  clearTimeout(actual.reloj);
+  actual.reloj = null;
+  /* Con la pestaña oculta no se pide nada: al volver a ella se prueba (ver init). */
+  if (typeof document !== 'undefined' && document.hidden) return false;
+  const corte = new AbortController();
+  const limite = setTimeout(() => corte.abort(), PLAZO_COMPROBACION);
+  try { await pide(API + actual.recurso, corte.signal, false); }
+  catch (e) {
+    /* Un 404 es una respuesta: el servidor está. */
+    if (!e.status || e.status >= 500 || e.status === 429) {
+      if (vuelta === actual) { actual.intentos += 1; programaVuelta(actual.recurso, (e.reintentarEn || 0) * 1000); }
+      return false;
+    }
+  } finally { clearTimeout(limite); }
+  if (vuelta !== actual) return false;
+  recuperado = { cuando: Date.now(), intentos: actual.intentos };
+  vuelta = null;
+  CAIDO = false;
+  for (const [clave, guardado] of memoria) if (guardado.copia) memoria.delete(clave);
+  if (alVolver) alVolver();
+  return true;
 }
 let MODO_INSTANTANEA = null;
 let alMarcarCopia = null;
@@ -1103,6 +1155,7 @@ async function leeInstantanea(recurso) {
     const objeto = await r.json();
     if (objeto?.datos == null) return null;
     marcaCopia(objeto.datosEn);
+    programaVuelta(recurso);
     return objeto;
   } catch { return null; }
 }
@@ -1154,6 +1207,7 @@ async function apiGet(recurso, ttl = TTL_DEFECTO) {
       if (e && e.status && e.status < 500) throw e;
       const copia = await leeInstantanea(recurso);
       if (copia === null) throw e;
+      if (e && (e.red || transitorio(e.status))) CAIDO = true;
       datos = copia.datos;
       sello = copia.datosEn || true;
     }
@@ -1519,7 +1573,6 @@ function tarjetaCompeticion(g) {
     h('span', { class: 'etiqueta' }, g.temporada + ' · ' + (g.federacion_nombre || FED[g.federacion] || '')),
     h('span', { class: 'edicion' }, nombreBonito(g.edicion) || 'Competición'),
     h('span', { class: 'contexto' }, [nombreGrupo(g.grupo, g), cat, etiquetaAmbito(ambitoDe(g))].filter(Boolean).join(' · ')),
-    etiquetaParcial(g),
     h('span', { class: 'cobertura' }, cobertura + (!esCategoriaSinResultadosGrupo(g) && g.complete_through_matchday ? ' · completa hasta la J' + g.complete_through_matchday : '')));
 }
 function escudoEquipoGrande(nombre, clase = '') {
@@ -1534,8 +1587,7 @@ function filaCompeticion(g) {
   return enlace('/competicion/' + g.grupo_id, { class: 'fila-comp' },
     h('span', { class: 'fila-comp-nombre' },
       h('strong', null, (g.grupo ? nombreGrupo(g.grupo, g) : nombreBonito(g.edicion)) || 'Grupo'),
-      contexto ? h('span', { class: 'sub' }, contexto) : null,
-      etiquetaParcial(g)),
+      contexto ? h('span', { class: 'sub' }, contexto) : null),
     h('span', { class: 'fila-comp-cob' }, cobertura
       + (!esCategoriaSinResultadosGrupo(g) && g.complete_through_matchday ? ' · completa hasta la J' + g.complete_through_matchday : '')));
 }
@@ -2011,7 +2063,6 @@ async function vistaCompeticiones(cont, token, ruta) {
       h('aside', { class: 'comp-lateral', 'aria-label': 'Filtros de competiciones' }, form),
       h('div', { class: 'comp-resultados' },
         h('h2', { class: 'solo-lector' }, 'Resultados'),
-        resultados.some(esParcial) ? h('p', { class: 'sub' }, '«Datos incompletos»: ' + TEXTO_PARCIAL) : null,
         resultados.length ? seccionesCompeticiones(visibles, resultados) :
           aviso('No hay competiciones con estos filtros. Prueba a ampliar la categoría, el ámbito o la provincia.', 'info'),
         paginas > 1 ? paginacion : null))));
@@ -2136,9 +2187,7 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'comp-titulo-texto' },
           h('h1', { title: [comp.edicion || base.edicion, comp.grupo || base.grupo].filter(Boolean).join(' · ') }, sinRepetidos(edicion, grupoNombre)),
           h('span', { class: 'comp-meta' }, [textoCategoria(categoriaDe({ ...base, ...comp, categoria: gCat?.categoria || comp.categoria || base.categoria })), etiquetaAmbito(ambitoDe(base)), etiquetaDivision(nivelDe(base)), temporada, fedNombre].filter(Boolean).join(' · ')),
-          sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null,
-          etiquetaParcial(contextoGrupo),
-          esParcial(contextoGrupo) ? h('span', { class: 'sub' }, TEXTO_PARCIAL) : null),
+          sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null),
         botonGuardar),
       progreso, tabs);
 
@@ -2216,10 +2265,12 @@ async function vistaCompeticion(cont, token, ruta) {
     /* Una jornada posterior a la actual no se ha jugado: su «oficial» no vale y se enseña la última real. */
     const futura = Number(jSel) > Number(jornadaActual);
     const jTabla = futura ? jornadaActual : jSel;
-    const oficialJornada = oficial[String(jTabla)] || (Number(jTabla) === jornadaActual && comp.origen === 'Oficial' ? tabla : null);
-    const oficialSoloCeros = Array.isArray(oficialJornada) && oficialJornada.length > 0
+    /* La copia de respaldo rotula «Oficial (copia)»: vale el comienzo. */
+    const oficialJornada = tablaOficial(oficial[String(jTabla)]
+      || (Number(jTabla) === jornadaActual && /^oficial/i.test(comp.origen || '') ? tabla : null));
+    const oficialSoloCeros = Boolean(oficialJornada)
       && oficialJornada.every((f) => Number(f.jugados ?? 0) === 0 && Number(f.puntos ?? 0) === 0);
-    const usandoOficial = Array.isArray(oficialJornada) && oficialJornada.length > 0 && !(sinResultadosCategoria && oficialSoloCeros);
+    const usandoOficial = Boolean(oficialJornada) && !(sinResultadosCategoria && oficialSoloCeros);
     const tablaActual = !usandoOficial && !sinResultadosCategoria && Number(jTabla) === Number(jornadaActual);
     const filasTabla = usandoOficial
       ? oficialJornada.map((f) => ({
@@ -2283,13 +2334,13 @@ async function vistaCompeticion(cont, token, ruta) {
               puntos.appendChild(h('span', { class: 'ajuste-puntos', title: 'Puntos restados respecto a victorias y empates' }, ' −' + Math.abs(f.ajuste) + ' pts'));
             }
             if (Number(f.sancion) > 0) {
-              puntos.appendChild(h('span', { class: 'ajuste-puntos', title: 'Sanción' }, ' · Sanción ' + f.sancion));
+              puntos.appendChild(h('span', { class: 'ajuste-puntos', title: 'Sanción declarada por la federación' }, ' Sanción ' + f.sancion));
             }
             return h('tr', null,
               h('td', null, f.posicion ?? '—'),
               h('td', { class: 'eq' }, h('div', { class: 'equipo-celda' }, escudo(f.equipo, '', eq),
                 h('div', { class: 'equipo-pila' }, nombre,
-                  h('span', { class: 'detalle-movil' }, h('span', null, balance(f) + (sinGoles ? '' : ' · ' + golesTexto(f.goles_favor, f.goles_contra, f.ganados, f.perdidos))), conForma ? formaDe(f) : null)))),
+                  h('span', { class: 'detalle-movil' }, h('span', null, [balance(f), golesTexto(f.goles_favor, f.goles_contra, f.ganados, f.perdidos)].filter((x) => x !== '—').join(' · ')), conForma ? formaDe(f) : null)))),
               h('td', null, f.jugados ?? '—'),
               h('td', { class: 'u-sin-partir col-ancha' }, balance(f)),
               sinGoles ? null : h('td', { class: 'col-ancha' }, golesTexto(f.goles_favor, f.goles_contra, f.ganados, f.perdidos)),
@@ -3625,7 +3676,7 @@ function filaHistorialMovil(f, v, conCompeticion = true) {
   return [conCompeticion ? nombreBonito(f.edicion) : '', nombreGrupo(f.grupo, f),
     jugados === null ? '' : jugados + ' PJ',
     [v.ganados, v.empatados, v.perdidos].every((x) => x !== null && x !== undefined) ? v.ganados + '-' + v.empatados + '-' + v.perdidos : '',
-    goles === '—' || goles === '—:—' ? '' : 'goles ' + goles].filter(Boolean).join(' · ');
+    goles === '—' ? '' : 'goles ' + goles].filter(Boolean).join(' · ');
 }
 async function vistaClub(cont, token, ruta) {
   cont.appendChild(cargando('Cargando club…'));
@@ -4058,6 +4109,15 @@ function repinta(cont, pinta) {
   if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
   if (foco) ponFoco(foco);
 }
+/* Sólo sale cuando de verdad no llegan los datos en directo; se quita sola al volver (ver `compruebaDirecto`). */
+function bandaCopia(sello) {
+  const sinRed = sinInternet();
+  return h('div', { class: 'aviso aviso-info u-mb-12', role: 'status' },
+    h('span', null, (sinRed ? 'Parece que no tienes conexión.' : 'Ahora mismo no llegan los datos en directo.')
+      + ' Te enseñamos los datos guardados' + sello + '; la página se actualizará sola.'),
+    h('button', { type: 'button', class: 'boton-secundario aviso-boton', onclick: () => compruebaDirecto() }, 'Reintentar ahora'),
+    sinRed ? null : enlaceDirecto());
+}
 /* La posición de «Atrás» se pone en cuanto hay contenido y una sola vez. Si la página aún era corta se
  * vuelve a intentar, pero en cuanto el lector se mueve por su cuenta ya no se le corrige. */
 function restauraScroll(objetivo, ventana) {
@@ -4115,16 +4175,14 @@ async function render() {
   /* Al cambiar de filtro se sigue viendo lo anterior hasta que la vista avisa de que ya hay algo que leer. */
   let enPantalla = !conserva;
   const restaura = restauraScroll(restaurar, window);
-  /* «Ves una copia» se dice en cuanto se sabe, sin esperar a las peticiones que aún falten. */
+  /* Que se ven datos guardados se dice en cuanto se sabe, sin esperar a las peticiones que aún falten. */
   let banda = null;
   const avisoCopia = () => {
     if (token !== tokenRender || !MODO_INSTANTANEA) return;
     const sello = typeof MODO_INSTANTANEA === 'string' ? ' del ' + (fechaHora(MODO_INSTANTANEA) || MODO_INSTANTANEA) : '';
     if (banda && banda.sello === sello && banda.nodo.parentNode === main) return;
     if (banda) banda.nodo.remove();
-    banda = { sello, nodo: h('div', { class: 'aviso u-mb-12', role: 'status' },
-      h('span', null, enDirecto() ? 'El servidor no responde ahora mismo. Ves una copia' + sello + '.'
-        : 'Este navegador no ha podido conectar con los datos en directo. Ves una copia' + sello + '.'), enlaceDirecto()) };
+    banda = { sello, nodo: bandaCopia(sello) };
     main.prepend(banda.nodo);
   };
   let anunciado = null;
@@ -4208,6 +4266,15 @@ function init() {
   if (history.state && history.state.fp) entrada = history.state.fp; else nuevaEntrada();
   window.addEventListener('popstate', cambiaDeEntrada);
   window.addEventListener('hashchange', render);
+  /* Al recuperar el directo no se le quita de las manos un campo a quien está escribiendo. */
+  const repintaEnDirecto = () => {
+    const foco = document.activeElement;
+    if (foco && /^(INPUT|SELECT|TEXTAREA)$/.test(foco.tagName)) setTimeout(repintaEnDirecto, 5000);
+    else render();
+  };
+  alVolver = repintaEnDirecto;
+  window.addEventListener('online', compruebaDirecto);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) compruebaDirecto(); });
   render();
 }
 
@@ -4216,5 +4283,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { esperaDeReintento, apiGet, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, esParcial, tieneTodosLosResultados, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente };
+  module.exports = { esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente };
 }
