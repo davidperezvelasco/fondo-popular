@@ -11,8 +11,8 @@ const DIA = 86_400_000;
 const FED = ['castilla-leon', 'extremadura'];
 const comunes = 'grupo_id grupo edicion federacion temporada visibility_state';
 const cabecera = comunes + ' complete_through_matchday resultados_no_publicados? suspendida_covid?';
-const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? estado? motivo_sin_resultado?';
-const destacado = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? motivo_sin_resultado? federacion_nombre local_id visitante_id campo estado';
+const partido = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? estado? motivo_sin_resultado? resultados_no_publicados? suspendida_covid?';
+const destacado = comunes + ' partido_id jornada fecha hora local visitante goles_local goles_visitante calidad_acta marcador_en_revision posible_resolucion? motivo_sin_resultado? resultados_no_publicados? suspendida_covid? federacion_nombre local_id visitante_id campo estado';
 const pronostico = 'p_local p_empate p_visitante marcador_probable prob_marcador generado_en';
 const esquemas = {
   catalogo: {
