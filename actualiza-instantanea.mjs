@@ -18,7 +18,7 @@ const esquemas = {
   catalogo: {
     temporadas: String, federaciones: 'codigo nombre',
     resumen: 'federaciones competiciones partidos con_resultado pct_resultado',
-    grupos: cabecera + ' federacion_nombre categoria division modalidad genero ambito provincia nivel temporada_orden jornadas_previstas grupo_codigo partidos_conocidos partidos_con_resultado calculado_en equipos provincias',
+    grupos: cabecera + ' federacion_nombre categoria division modalidad genero ambito provincia nivel temporada_orden jornadas_previstas grupo_codigo partidos_conocidos partidos_con_resultado calculado_en equipos provincias tabla_oficial_estado?',
   },
   destacados: { proximos: destacado, ultimos: destacado },
   predicciones: {
