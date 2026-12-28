@@ -3011,7 +3011,13 @@ async function vistaPartido(cont, token, ruta) {
           h('div', { class: 'evento-visitante' }, lado === 'visitante' ? bloque : null));
       }) : h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, conRes ? 'Sin eventos publicados.' : 'Sin eventos todavía.'))) : null;
 
-    const oficiales = (acta && Array.isArray(acta.oficiales) ? acta.oficiales : []).filter((o) => o && !esPendienteDesignacion(o.persona));
+    const arbitroPrincipalId = parseId(base.arbitro_id);
+    const oficiales = (acta && Array.isArray(acta.oficiales) ? acta.oficiales : [])
+      .filter((o) => o && !esPendienteDesignacion(o.persona))
+      .map((o) => {
+        if (parseId(o.persona_id ?? o.arbitro_id ?? o.id)) return o;
+        return arbitroPrincipalId && /principal|rbitro/i.test(o.rol || '') ? { ...o, arbitro_id: arbitroPrincipalId } : o;
+      });
     const arbitro = oficiales.find((o) => /principal|rbitro/i.test(o.rol || '')) || oficiales[0];
     const rolOficial = (rol) => ({ principal: 'Árbitro principal', asistente1: 'Árbitro asistente 1', asistente2: 'Árbitro asistente 2', cuarto: 'Cuarto árbitro' }[rol] || rol || 'Árbitro');
     const nombreOficial = (o) => {
