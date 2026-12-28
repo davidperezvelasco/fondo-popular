@@ -1205,6 +1205,17 @@ async function apiGet(recurso, ttl = TTL_DEFECTO) {
       datos = objeto && objeto.datos !== undefined ? objeto.datos : objeto;
     } catch (e) {
       if (e && e.status && e.status < 500) throw e;
+      /* En un dispositivo dentro de la tailnet, el nombre del servidor resuelve a una IP local y
+       * Chrome pide permiso de red local para esta página pública. Si el navegador lo niega o lo
+       * deja sin contestar, la versión servida por el propio servidor (mismo origen) funciona sin
+       * ese salto: se abre sola en vez de dejar una copia parada. */
+      if (e && (e.red || !e.status || transitorio(e.status)) && !enDirecto() && ORIGIN && typeof location !== 'undefined') {
+        const permiso = await estadoPermisoRed();
+        if (permiso && permiso !== 'granted') {
+          location.replace(ORIGIN + (PORTAL ? '/' + PORTAL.slug + '/' : '/') + (location.hash || ''));
+          return new Promise(() => {});
+        }
+      }
       const copia = await leeInstantanea(recurso);
       if (copia === null) throw e;
       if (e && (e.red || transitorio(e.status))) CAIDO = true;
