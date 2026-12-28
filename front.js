@@ -1001,7 +1001,7 @@ async function obtenerConfig() {
  * retiene la petición hasta que se acepta un permiso: sin límite, la página se quedaría cargando para siempre.
  * El límite es holgado (red móvil, servidor recién despertado) y tras un corte se vuelve a probar. */
 let HAY_CONTACTO = false;
-const ESPERA_PRIMER_CONTACTO = 10000;
+const ESPERA_PRIMER_CONTACTO = 15000;
 function enDirecto() { return typeof location !== 'undefined' && Boolean(ORIGIN) && new URL(ORIGIN, location.href).origin === location.origin; }
 async function fetchConLimite(url, opciones) {
   if (HAY_CONTACTO || enDirecto()) return fetch(url, opciones);
@@ -1041,7 +1041,7 @@ function esperaDeReintento(estado, reintentarEn, azar = Math.random()) {
 /* Corte de red. Si ya se ha esperado el límite entero, sólo un intento más. */
 function esperaDeRed(e, intento, primerContacto, azar = Math.random()) {
   if (sinInternet()) return null;
-  const maximo = primerContacto && !(e && e.sinRespuesta) ? 2 : 1;
+  const maximo = primerContacto ? 2 : 1;
   return intento < maximo ? 700 * (intento * 2 + 1) + Math.round(azar * 300) : null;
 }
 async function pide(url, signal = undefined, insiste = !CAIDO) {
@@ -1078,8 +1078,8 @@ async function pide(url, signal = undefined, insiste = !CAIDO) {
 let CONTESTA = false;
 /* Vuelta a los datos en directo: mientras se ve una copia se prueba en segundo plano, cada vez más espaciado, el
  * recurso que falló. Cuando responde se olvidan las copias y se repinta la pantalla. */
-const ESPERAS_VUELTA = [5000, 10000, 20000, 40000, 60000];
-const PLAZO_COMPROBACION = 15000;
+const ESPERAS_VUELTA = [3000, 6000, 12000, 30000, 60000];
+const PLAZO_COMPROBACION = 20000;
 let vuelta = null;
 /* Si el directo vuelve a caer al poco de recuperarse, se sigue espaciando en vez de empezar de cero. */
 let recuperado = { cuando: 0, intentos: 0 };
