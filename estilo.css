@@ -565,7 +565,7 @@ a.fed-acceso:hover { border-color: var(--accion); text-decoration: none; color: 
   padding: 13px 16px; border-bottom: 1px solid var(--borde);
 }
 .grupo-comp-cab h3 { overflow-wrap: anywhere; }
-.grupo-comp-cab .enlace-ver { white-space: nowrap; flex: none; }
+.grupo-comp-cab .enlace-ver { white-space: nowrap; flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
 .fila-comp {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 16px; border-top: 1px solid var(--borde); color: var(--texto);
@@ -711,7 +711,6 @@ html[data-tema="oscuro"] .saltar, html[data-tema="oscuro"] .evento-badge.tarjeta
 .pasos-portada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .pasos-portada h3 { font-size: 15px; }
 @media (max-width: 700px) { .pasos-portada { grid-template-columns: 1fr; gap: 10px; } }
-.paso-num { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: var(--accion-suave); color: var(--accion); font-size: 12px; font-weight: 800; flex: none; }
 
 /* Avisos cortos: marcador en revisión y datos incompletos. */
 .etiqueta-aviso { align-self: flex-start; display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--aviso-suave); color: var(--texto); border: 1px solid var(--aviso); font-size: 12px; font-weight: 700; }
@@ -814,8 +813,8 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
 .partido-mini-linea .forma-badge { flex: none; }
 .ver-resto > summary { padding: 11px 16px; border-top: 1px solid var(--borde); cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accion); min-height: 44px; }
 .ver-resto .partido-mini:first-of-type { border-top: 1px solid var(--borde); }
-.paso-num { display: none; }
 .icono-comp { background: var(--fondo-sutil); font-size: 22px; }
+.icono-campo { background: var(--accion-suave); color: var(--accion); border: 1px solid var(--borde); }
 .panel-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0; }
 .panel-datos div { display: flex; flex-direction: column-reverse; gap: 1px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo-elevado); text-align: center; }
 .panel-datos dt { font-size: 12px; color: var(--texto-suave); }
@@ -842,15 +841,15 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
 .acotar-caja > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accion); min-height: 36px; display: inline-flex; align-items: center; }
 
 @media (max-width: 1080px) and (min-width: 701px) {
-  .cabecera-fila { padding: 8px 14px; gap: 8px; }
-  .marca { min-height: 38px; gap: 7px; }
-  .marca-icono { width: 30px; height: 30px; font-size: 12px; }
-  .marca-nombre { font-size: 16px; }
-  .marca-lema.marca-portal { font-size: 11px; }
+  .cabecera-fila { padding: 8px 12px; gap: 6px; }
+  .marca { min-height: 36px; gap: 6px; }
+  .marca-icono { width: 28px; height: 28px; font-size: 11.5px; }
+  .marca-nombre { font-size: 15px; }
+  .marca-lema.marca-portal { font-size: 10.5px; }
   html[data-federacion] .nav-principal a[href="#/"] { display: none; }
-  .nav-principal a { padding: 0 8px; font-size: 13px; min-height: 38px; }
-  .boton-entrar { min-height: 38px; padding: 0 9px; font-size: 12.5px; }
-  .boton-tema, .boton-buscar-movil { width: 38px; height: 38px; }
+  .nav-principal a { padding: 0 7px; font-size: 12.5px; min-height: 36px; }
+  .boton-entrar { min-height: 36px; padding: 0 8px; font-size: 12px; }
+  .boton-tema, .boton-buscar-movil { width: 36px; height: 36px; }
 }
 @media (max-width: 980px) {
   .boton-buscar-movil { display: inline-flex; }
@@ -880,8 +879,8 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
   .hero-compacto .hero-desc { display: none; }
   .hero-compacto .hero-pastillas { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .hero-compacto .hero-pastillas .pastilla { min-height: 36px; padding: 6px 8px; font-size: 12.5px; justify-content: center; text-align: center; }
-  .form-busqueda:not(.buscador-portada) { flex-wrap: nowrap; }
-  .form-busqueda:not(.buscador-portada) .boton { flex: none; }
+  .form-busqueda { flex-wrap: nowrap; }
+  .form-busqueda .boton { flex: none; padding: 0 12px; }
   .club-temporada > summary { padding: 10px 12px; }
   .club-filtro-temp { padding: 0 12px 10px; }
 }
@@ -893,8 +892,12 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
   .marca-lema.marca-portal { font-size: 11px; }
   .boton-entrar { min-height: 34px; height: 34px; padding: 0 8px; font-size: 12px; }
   .boton-tema, .boton-buscar-movil { width: 34px; height: 34px; min-height: 34px; font-size: 14px; }
-  html[data-federacion] .nav-principal { justify-content: space-between; gap: 2px; overflow-x: auto; }
-  html[data-federacion] .nav-principal a { padding: 0 5px; font-size: 12px; min-height: 36px; }
+  html:not([data-federacion]) .marca { order: 1; }
+  html:not([data-federacion]) .boton-tema { order: 2; margin-left: auto; }
+  html:not([data-federacion]) .nav-principal { order: 3; width: 100%; justify-content: flex-start; gap: 4px; }
+  html:not([data-federacion]) .boton-entrar { order: 4; margin-left: 0; min-height: 32px; height: 32px; padding: 0 10px; font-size: 12px; }
+  html[data-federacion] .nav-principal { justify-content: space-between; gap: 1px; overflow-x: auto; }
+  html[data-federacion] .nav-principal a { padding: 0 4px; font-size: 11.5px; min-height: 36px; letter-spacing: -.01em; }
   .comp-lateral-der .resumen-cards { grid-template-columns: 1fr; }
 }
 
@@ -970,6 +973,9 @@ a.agenda-equipo:hover { color: var(--accion); }
 .agenda-pie {
   display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
 }
+.agenda-pie .enlace-ver, .campo-fila .enlace-ver, .campos-panel-acciones .enlace-ver {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px;
+}
 .agenda-detalle-item { overflow-wrap: anywhere; }
 .agenda-arb-item { display: inline; }
 .agenda-vacio { display: flex; flex-direction: column; align-items: flex-start; }
@@ -999,6 +1005,24 @@ a.agenda-equipo:hover { color: var(--accion); }
 .campos-panel-acciones {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
+.campos-ubicacion {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px;
+  border: 1px solid var(--borde); border-radius: var(--radio-sm); background: var(--fondo-sutil);
+}
+.campos-ubicacion-lista {
+  display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto;
+}
+.campo-ubicacion-item { display: flex; }
+.campo-chip {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; min-height: 36px; border-radius: var(--radio-sm);
+  border: 1px solid var(--borde-fuerte); background: var(--fondo-elevado); color: var(--texto);
+  font-size: 12.5px; font-weight: 600; text-align: left;
+}
+.campo-chip:hover { border-color: var(--accion); color: var(--accion); }
+.campo-chip.activo { background: var(--accion); border-color: var(--accion); color: var(--texto-inverso); }
+html[data-tema="oscuro"] .campo-chip.activo { color: #0E1318; }
+.campo-chip-n { font-size: 11px; font-weight: 500; opacity: .82; white-space: nowrap; flex: none; }
 .campos-lista { display: flex; flex-direction: column; }
 .campo-fila {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1044,6 +1068,9 @@ html[data-tema="oscuro"] .leaflet-control-attribution a { color: var(--accion); 
   .campos-barra select { flex: 1 1 100%; }
   .campos-barra .boton { flex: 1 1 auto; }
   .campos-mapa-lienzo { height: 320px; }
+  .agenda-controles { gap: 8px; }
+  .agenda-controles .pastillas { gap: 5px; width: 100%; }
+  .agenda-controles .pastilla { padding: 0 9px; min-height: 36px; font-size: 12px; flex: 1 1 auto; justify-content: center; text-align: center; }
   .agenda-partido { padding: 10px 12px; }
   .agenda-salto { width: 100%; }
   .agenda-salto input[type="date"] { flex: 1 1 auto; }

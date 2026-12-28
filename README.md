@@ -21,6 +21,7 @@ no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica qu
   llega a las jornadas previstas; si no, dice «Estimación con las 18 jornadas publicadas de 27».
 - Partido (`#/partido/{id}`): marcador, predicción 1-X-2, cronología, alineaciones, árbitro y cuerpo técnico.
 - Equipo, jugador y club (`#/equipo/{id}`, `#/jugador/{id}`, `#/club/{id}`).
+- Árbitro (`#/arbitro/{id}`), Campo (`#/campo/{id}`) y Mapa de campos (`#/campos`, agrupando marcadores por ubicación con Leaflet vendorizado y OpenStreetMap).
 - Próximos (`#/proximos`), Calendario (`#/calendario`), Buscar (`#/buscar?q=`), Guardados (`#/guardados`).
   El calendario agrupa por competición y pliega los grupos cuando hay más de 40 partidos.
 

@@ -620,6 +620,60 @@ function campoEnPortal(campo, portalCodigo) {
   if (!prov) return true;
   return PROVINCIAS_PORTAL[portalCodigo].has(prov);
 }
+function claveUbicacionCampo(campo) {
+  if (!campo || typeof campo !== 'object') return '';
+  const lat = numeroFinito(campo.lat);
+  const lon = numeroFinito(campo.lon ?? campo.lng);
+  if (lat === null || lon === null || lat < -90 || lat > 90 || lon < -180 || lon > 180) return '';
+  return lat.toFixed(5) + ',' + lon.toFixed(5);
+}
+function agrupaCamposPorUbicacion(campos) {
+  const mapa = new Map();
+  for (const c of Array.isArray(campos) ? campos : []) {
+    const clave = claveUbicacionCampo(c);
+    if (!clave) continue;
+    if (!mapa.has(clave)) {
+      mapa.set(clave, {
+        clave,
+        lat: numeroFinito(c.lat),
+        lon: numeroFinito(c.lon ?? c.lng),
+        campos: [],
+      });
+    }
+    mapa.get(clave).campos.push(c);
+  }
+  const grupos = [];
+  for (const g of mapa.values()) {
+    g.campos.sort((a, b) => (numeroFinito(b.partidos) ?? -1) - (numeroFinito(a.partidos) ?? -1)
+      || String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'));
+    const lider = g.campos[0];
+    let partidosTotal = 0;
+    let conDatoPartidos = 0;
+    let aproximada = false;
+    for (const c of g.campos) {
+      const p = numeroFinito(c.partidos);
+      if (p !== null) { partidosTotal += p; conDatoPartidos += 1; }
+      if (c.aproximada) aproximada = true;
+    }
+    const municipio = g.campos.map((c) => c.municipio).find(Boolean) || '';
+    const provincia = g.campos.map((c) => c.provincia).find(Boolean) || '';
+    const ubicacion = sinRepetidos(municipio, provincia);
+    g.lat = numeroFinito(lider.lat);
+    g.lon = numeroFinito(lider.lon ?? lider.lng);
+    g.partidosTotal = conDatoPartidos ? partidosTotal : null;
+    g.municipio = municipio;
+    g.provincia = provincia;
+    g.aproximada = aproximada;
+    g.etiqueta = g.campos.length === 1
+      ? lider.nombre + (ubicacion ? ' (' + ubicacion + ')' : '')
+      : plural(g.campos.length, 'campo', 'campos') + (ubicacion ? ' en ' + ubicacion : '') + ' · ' + lider.nombre;
+    grupos.push(g);
+  }
+  grupos.sort((a, b) => (b.partidosTotal ?? -1) - (a.partidosTotal ?? -1)
+    || b.campos.length - a.campos.length
+    || a.clave.localeCompare(b.clave));
+  return grupos;
+}
 function filtraCamposMapa(campos, consulta = '', { provincia = '', portalCodigo = '' } = {}) {
   const tokens = normalizaFiltro(consulta).split(/\s+/).filter(Boolean);
   const provNorm = normaliza(provincia);
@@ -1425,17 +1479,39 @@ function enTandas(lista, n, tarea) {
   for (let t = 0; t < Math.min(n, lista.length); t += 1) turno();
   return huecos.map((x) => x.promesa);
 }
+function conSignal(promesa, signal) {
+  if (!signal) return promesa;
+  if (signal.aborted) {
+    const err = new Error('Petición cancelada');
+    err.name = 'AbortError';
+    return Promise.reject(err);
+  }
+  return new Promise((resolve, reject) => {
+    const alCancelar = () => {
+      const err = new Error('Petición cancelada');
+      err.name = 'AbortError';
+      reject(err);
+    };
+    signal.addEventListener('abort', alCancelar, { once: true });
+    promesa.then(
+      (v) => { signal.removeEventListener('abort', alCancelar); resolve(v); },
+      (e) => { signal.removeEventListener('abort', alCancelar); reject(e); },
+    );
+  });
+}
 async function apiRaiz(ruta, ttl = TTL_DEFECTO, signal = undefined) {
   await obtenerConfig();
   const clave = 'r:' + ruta;
   const ahora = Date.now();
   const guardado = memoria.get(clave);
   if (guardado && ahora - guardado.t < ttl) return guardado.v;
-  const leido = await compartida(clave, async () => {
+  /* La promesa compartida no se liga a un solo signal: si un llamador cancela, no corta a los demás. */
+  const compartiendo = compartida(clave, async () => {
     const t = Date.now();
-    const v = await pide(ORIGIN + ruta, signal);
+    const v = await pide(ORIGIN + ruta);
     return recuerda(clave, { t, v });
   });
+  const leido = await conSignal(compartiendo, signal);
   return leido.v;
 }
 async function cargaCatalogoEntero() {
@@ -4585,6 +4661,37 @@ async function vistaArbitro(cont, token, ruta) {
     resumenHistoricoArbitro(ficha)));
 }
 
+function iconoCampo() {
+  const caja = h('span', { class: 'escudo escudo-grande-xl icono-comp icono-campo', 'aria-hidden': 'true' });
+  if (typeof document !== 'undefined' && document.createElementNS) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '28');
+    svg.setAttribute('height', '28');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    const campoRect = document.createElementNS(ns, 'rect');
+    campoRect.setAttribute('x', '2.5'); campoRect.setAttribute('y', '5');
+    campoRect.setAttribute('width', '19'); campoRect.setAttribute('height', '14'); campoRect.setAttribute('rx', '2');
+    const linea = document.createElementNS(ns, 'line');
+    linea.setAttribute('x1', '12'); linea.setAttribute('y1', '5'); linea.setAttribute('x2', '12'); linea.setAttribute('y2', '19');
+    const circulo = document.createElementNS(ns, 'circle');
+    circulo.setAttribute('cx', '12'); circulo.setAttribute('cy', '12'); circulo.setAttribute('r', '2.6');
+    const areaI = document.createElementNS(ns, 'rect');
+    areaI.setAttribute('x', '2.5'); areaI.setAttribute('y', '9'); areaI.setAttribute('width', '3.5'); areaI.setAttribute('height', '6');
+    const areaD = document.createElementNS(ns, 'rect');
+    areaD.setAttribute('x', '18'); areaD.setAttribute('y', '9'); areaD.setAttribute('width', '3.5'); areaD.setAttribute('height', '6');
+    svg.appendChild(campoRect); svg.appendChild(linea); svg.appendChild(circulo); svg.appendChild(areaI); svg.appendChild(areaD);
+    caja.appendChild(svg);
+  } else {
+    caja.textContent = 'C';
+  }
+  return caja;
+}
 async function vistaCampo(cont, token, ruta) {
   cont.appendChild(cargando('Cargando horarios del campo…'));
   const id = ruta.id;
@@ -4610,7 +4717,7 @@ async function vistaCampo(cont, token, ruta) {
     return;
   }
   const nombre = nombreBonito(String(agenda.nombre || 'Campo').trim());
-  const ubicacion = [agenda.municipio, agenda.provincia].filter(Boolean).join(' · ');
+  const ubicacion = sinRepetidos(agenda.municipio, agenda.provincia);
   const semanaEfectiva = agenda.semana && esFechaIsoValida(agenda.semana.lunes)
     ? normalizaSemana(agenda.semana.lunes, hoy) : sem;
   const partidosSemana = Array.isArray(agenda.partidos) ? agenda.partidos : [];
@@ -4623,7 +4730,7 @@ async function vistaCampo(cont, token, ruta) {
   const cabecera = h('section', { class: 'tarjeta' },
     migas(enlace('/', null, 'Inicio'), enlace('/campos', null, 'Campos'), h('span', { 'aria-current': 'page' }, nombre)),
     h('div', { class: 'equipo-cabecera' },
-      h('span', { class: 'escudo escudo-grande-xl icono-comp', 'aria-hidden': 'true' }, '🏟'),
+      iconoCampo(),
       h('div', { class: 'u-flex-grow' },
         h('span', { class: 'etiqueta' }, 'Campo'),
         h('h1', null, nombre),
@@ -4776,13 +4883,28 @@ async function vistaCampos(cont, token, ruta) {
 
   let mapa = null;
   let capaMarcadores = null;
-  const marcadoresPorId = new Map();
+  const marcadoresPorClave = new Map();
+  const ubicacionesPorClave = new Map();
+  const claveUbicacionPorCampo = new Map();
+  for (const c of camposPortal) {
+    const k = claveUbicacionCampo(c);
+    if (k) claveUbicacionPorCampo.set(c.id, k);
+  }
+  const camposPorUbicacionGlobal = new Map();
+  for (const g of agrupaCamposPorUbicacion(camposPortal)) camposPorUbicacionGlobal.set(g.clave, g.campos);
+  let claveMarcadorActivo = '';
+  let claveFiltroMapa = null;
   let tokenPanel = 0;
+  let tokenApiCampos = 0;
 
   const colorNormal = portalCodigo === 'castilla-leon' ? '#84244A' : (portalCodigo === 'extremadura' ? '#00664F' : '#0B7285');
-  const opcionesMarcador = (seleccionado) => (seleccionado
-    ? { radius: 9, color: '#11181F', fillColor: '#E3B34E', fillOpacity: 0.95, weight: 2.5 }
-    : { radius: 6, color: colorNormal, fillColor: colorNormal, fillOpacity: 0.72, weight: 1.5 });
+  const radioUbicacion = (cantidad) => (cantidad > 1 ? Math.min(12, 7 + Math.floor(Math.log2(cantidad) * 2)) : 6);
+  const opcionesMarcador = (seleccionado, cantidad = 1) => {
+    const base = radioUbicacion(cantidad);
+    return seleccionado
+      ? { radius: base + 2, color: '#11181F', fillColor: '#E3B34E', fillOpacity: 0.96, weight: 2.5 }
+      : { radius: base, color: cantidad > 1 ? '#FFFFFF' : colorNormal, fillColor: colorNormal, fillOpacity: cantidad > 1 ? 0.88 : 0.74, weight: cantidad > 1 ? 2 : 1.5 };
+  };
 
   if (L) {
     const centroInicial = portalCodigo === 'castilla-leon' ? [41.65, -4.72]
@@ -4801,12 +4923,18 @@ async function vistaCampos(cont, token, ruta) {
     }
   }
 
+  const camposDeUbicacion = (campoMeta) => {
+    const k = claveUbicacionCampo(campoMeta) || claveUbicacionPorCampo.get(campoMeta && campoMeta.id) || '';
+    if (!k) return [];
+    return (ubicacionesPorClave.get(k) && ubicacionesPorClave.get(k).campos) || camposPorUbicacionGlobal.get(k) || [];
+  };
+
   const pintaPanelVacio = () => {
     vacia(panel);
     const destacados = camposPortal.slice(0, 8);
     panel.appendChild(h('div', { class: 'tarjeta-pad pila u-gap-12' },
       h('h2', null, 'Horarios del campo'),
-      h('p', { class: 'sub' }, 'Pulsa un marcador en el mapa o elige un campo de la lista para ver sus partidos del fin de semana o de toda la semana.'),
+      h('p', { class: 'sub' }, 'Pulsa un marcador en el mapa o elige un campo de la lista para ver sus partidos del fin de semana o de toda la semana. Los complejos con varios terrenos se agrupan en un único punto.'),
       destacados.length ? h('div', { class: 'pila u-gap-8' },
         h('span', { class: 'etiqueta' }, 'Campos con más partidos'),
         h('div', { class: 'campos-rapidos' }, destacados.map((c) => h('button', {
@@ -4814,7 +4942,24 @@ async function vistaCampos(cont, token, ruta) {
           onclick: () => seleccionaCampo(c, true),
         },
         h('strong', null, c.nombre),
-        h('span', { class: 'sub' }, [c.municipio, c.provincia].filter(Boolean).join(' · ')))))) : null));
+        h('span', { class: 'sub' }, sinRepetidos(c.municipio, c.provincia)))))) : null));
+  };
+
+  const bloqueHermanosUbicacion = (campoActivo) => {
+    const hermanos = camposDeUbicacion(campoActivo);
+    if (hermanos.length <= 1) return null;
+    return h('div', { class: 'campos-ubicacion', role: 'group', 'aria-label': 'Campos en esta ubicación' },
+      h('span', { class: 'etiqueta' }, plural(hermanos.length, 'campo', 'campos') + ' en esta ubicación'),
+      h('div', { class: 'campos-ubicacion-lista' }, hermanos.map((c) =>
+        h('div', { class: 'campo-ubicacion-item' + (c.id === campoActivo.id ? ' activo' : '') },
+          h('button', {
+            type: 'button',
+            class: 'campo-chip' + (c.id === campoActivo.id ? ' activo' : ''),
+            'aria-pressed': c.id === campoActivo.id ? 'true' : 'false',
+            onclick: () => seleccionaCampo(c, false),
+          },
+          h('span', null, c.nombre),
+          c.partidos ? h('span', { class: 'campo-chip-n' }, plural(c.partidos, 'partido', 'partidos')) : null)))));
   };
 
   const cargaPanelCampo = async (campoMeta) => {
@@ -4823,14 +4968,17 @@ async function vistaCampos(cont, token, ruta) {
     if (!id) { pintaPanelVacio(); return; }
     const sem = normalizaSemana(semanaSel, hoy);
     const soloFinde = vistaSel === 'finde';
+    const nombreMeta = nombreBonito(String((campoMeta && campoMeta.nombre) || 'Campo #' + id).trim());
+    const ubicacionMeta = sinRepetidos(campoMeta && campoMeta.municipio, campoMeta && campoMeta.provincia);
+    const bloqueUbicacion = bloqueHermanosUbicacion(campoMeta);
     vacia(panel);
     panel.appendChild(h('div', { class: 'tarjeta-pad pila u-gap-10' },
       h('div', { class: 'campos-panel-cab' },
         h('div', null,
-          h('h2', null, campoMeta.nombre || 'Campo #' + id),
-          campoMeta.municipio || campoMeta.provincia
-            ? h('p', { class: 'sub u-mt-3' }, [campoMeta.municipio, campoMeta.provincia].filter(Boolean).join(' · ')) : null),
+          h('h2', null, nombreMeta),
+          ubicacionMeta ? h('p', { class: 'sub u-mt-3' }, ubicacionMeta) : null),
         h('button', { type: 'button', class: 'boton-fantasma', 'aria-label': 'Cerrar panel de campo', onclick: () => { campoSelId = null; refrescaEstilosMarcadores(); actualizaHashSilencioso(); pintaPanelVacio(); } }, '✕')),
+      bloqueUbicacion,
       cargando('Cargando horarios de la semana…')));
 
     let agenda = null;
@@ -4840,11 +4988,11 @@ async function vistaCampos(cont, token, ruta) {
     } catch (e) { error = e; }
     if (!vivo() || miToken !== tokenPanel) return;
 
-    const nombre = (agenda && agenda.nombre) || campoMeta.nombre || 'Campo #' + id;
-    const ubicacion = [
-      (agenda && agenda.municipio) || campoMeta.municipio,
-      (agenda && agenda.provincia) || campoMeta.provincia,
-    ].filter(Boolean).join(' · ');
+    const nombre = nombreBonito(String((agenda && agenda.nombre) || nombreMeta).trim());
+    const ubicacion = sinRepetidos(
+      (agenda && agenda.municipio) || (campoMeta && campoMeta.municipio),
+      (agenda && agenda.provincia) || (campoMeta && campoMeta.provincia),
+    );
     const semanaEfectiva = agenda && agenda.semana && esFechaIsoValida(agenda.semana.lunes)
       ? normalizaSemana(agenda.semana.lunes, hoy) : sem;
     const partidosSemana = Array.isArray(agenda && agenda.partidos) ? agenda.partidos : [];
@@ -4889,11 +5037,12 @@ async function vistaCampos(cont, token, ruta) {
         h('div', null,
           h('h2', null, nombre),
           ubicacion ? h('p', { class: 'sub u-mt-3' }, ubicacion) : null,
-          campoMeta.aproximada ? h('span', { class: 'etiqueta-neutra u-mt-4' }, 'Ubicación aproximada') : null),
+          campoMeta && campoMeta.aproximada ? h('span', { class: 'etiqueta-neutra u-mt-4' }, 'Ubicación aproximada') : null),
         h('button', {
           type: 'button', class: 'boton-fantasma', 'aria-label': 'Cerrar panel de campo',
           onclick: () => { campoSelId = null; refrescaEstilosMarcadores(); actualizaHashSilencioso(); pintaPanelVacio(); },
         }, '✕')),
+      bloqueUbicacion,
       h('div', { class: 'campos-panel-acciones' },
         h('span', { class: 'sub' }, rangoSemanaTexto(semanaEfectiva) + ' · ' + plural(visibles.length, 'partido', 'partidos')),
         enlace('/campo/' + id + qs({ semana: semanaEfectiva.lunes, vista: soloFinde ? 'finde' : '' }), { class: 'enlace-ver' }, 'Ficha completa ›')),
@@ -4902,11 +5051,27 @@ async function vistaCampos(cont, token, ruta) {
       cuerpo));
   };
 
+  /* Actualización O(1): sólo repinta el marcador anterior y el nuevo. */
   const refrescaEstilosMarcadores = () => {
-    for (const [id, m] of marcadoresPorId) {
-      const sel = id === campoSelId;
-      if (m.setStyle) m.setStyle(opcionesMarcador(sel));
-      if (sel && m.bringToFront) m.bringToFront();
+    const nuevaClave = campoSelId ? (claveUbicacionPorCampo.get(campoSelId) || '') : '';
+    if (claveMarcadorActivo && claveMarcadorActivo !== nuevaClave) {
+      const prevM = marcadoresPorClave.get(claveMarcadorActivo);
+      const prevG = ubicacionesPorClave.get(claveMarcadorActivo);
+      if (prevM && prevM.setStyle) prevM.setStyle(opcionesMarcador(false, prevG ? prevG.campos.length : 1));
+    }
+    if (nuevaClave) {
+      const actM = marcadoresPorClave.get(nuevaClave);
+      const actG = ubicacionesPorClave.get(nuevaClave);
+      if (actM && actM.setStyle) actM.setStyle(opcionesMarcador(true, actG ? actG.campos.length : 1));
+      if (actM && actM.bringToFront) actM.bringToFront();
+    }
+    claveMarcadorActivo = nuevaClave;
+    const filas = listaCaja.querySelectorAll('.campo-fila[data-campo-id]');
+    for (const fila of filas) {
+      const activo = Number(fila.getAttribute('data-campo-id')) === campoSelId;
+      fila.classList.toggle('seleccionado', activo);
+      const btn = fila.querySelector('.campo-fila-principal');
+      if (btn) btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
     }
   };
 
@@ -4925,6 +5090,7 @@ async function vistaCampos(cont, token, ruta) {
   };
 
   const buscaCamposEnApi = async (qTexto) => {
+    const miToken = ++tokenApiCampos;
     const texto = qTexto.trim();
     if (texto.length < 2) { cajaResultadosApi.hidden = true; vacia(cajaResultadosApi); return; }
     cajaResultadosApi.hidden = false;
@@ -4932,7 +5098,7 @@ async function vistaCampos(cont, token, ruta) {
     cajaResultadosApi.appendChild(cargando('Buscando campos en la base…'));
     try {
       const res = await apiRaiz('/api/buscar' + qs({ q: texto, fed: portalCodigo, tipo: 'campo' }), 60_000, controlPeticiones && controlPeticiones.signal);
-      if (!vivo()) return;
+      if (!vivo() || miToken !== tokenApiCampos) return;
       const filas = (res && Array.isArray(res.resultados) ? res.resultados : []).filter((r) => r.tipo === 'campo');
       vacia(cajaResultadosApi);
       if (!filas.length) {
@@ -4946,14 +5112,14 @@ async function vistaCampos(cont, token, ruta) {
           const id = parseId(r.entidad_id ?? r.id ?? (m && m[1]));
           return h('div', { class: 'resultado-busqueda' },
             h('span', { class: 'resultado-titulo' },
-              h('strong', null, r.titulo),
+              h('strong', null, nombreBonito(r.titulo)),
               r.subtitulo ? h('span', { class: 'sub u-block-wrap' }, limpiaSubtitulo(r.subtitulo)) : null),
             id ? h('div', { class: 'pastillas' },
-              h('button', { type: 'button', class: 'boton-secundario', onclick: () => seleccionaCampo({ id, nombre: r.titulo, municipio: '', provincia: '', lat: null, lon: null }, true) }, 'Ver horarios'),
+              h('button', { type: 'button', class: 'boton-secundario', onclick: () => seleccionaCampo({ id, nombre: nombreBonito(r.titulo), municipio: '', provincia: '', lat: null, lon: null }, true) }, 'Ver horarios'),
               enlace('/campo/' + id, { class: 'enlace-ver' }, 'Ficha ›')) : null);
         })));
     } catch (e) {
-      if (!vivo()) return;
+      if (!vivo() || miToken !== tokenApiCampos || (e && e.name === 'AbortError')) return;
       vacia(cajaResultadosApi);
       cajaResultadosApi.appendChild(cajaError(e, 'No se pudo consultar el buscador de campos.'));
     }
@@ -4961,28 +5127,44 @@ async function vistaCampos(cont, token, ruta) {
 
   const actualizaListaYMapa = (ajustarVista = false) => {
     const filtrados = filtraCamposMapa(camposBase, consulta, { provincia: provinciaSel, portalCodigo });
-    const conCoord = filtrados.filter((c) => c.lat !== null && c.lon !== null);
+    const ubicaciones = agrupaCamposPorUbicacion(filtrados);
+    const situados = ubicaciones.reduce((n, g) => n + g.campos.length, 0);
     estadoMapa.textContent = datosMapa.ok
-      ? plural(filtrados.length, 'campo encontrado', 'campos encontrados')
-        + (conCoord.length !== filtrados.length ? ' · ' + plural(conCoord.length, 'ubicado en el mapa', 'ubicados en el mapa') : ' en el mapa')
+      ? plural(filtrados.length, 'campo', 'campos')
+        + ' · ' + plural(ubicaciones.length, 'ubicación', 'ubicaciones') + ' en el mapa'
+        + (situados !== filtrados.length ? ' (' + plural(situados, 'situado', 'situados') + ')' : '')
       : 'Búsqueda de campos por nombre';
 
-    if (capaMarcadores) {
+    const nuevaClaveFiltro = provinciaSel + '|' + consulta;
+    if (capaMarcadores && nuevaClaveFiltro !== claveFiltroMapa) {
+      claveFiltroMapa = nuevaClaveFiltro;
       capaMarcadores.clearLayers();
-      marcadoresPorId.clear();
+      marcadoresPorClave.clear();
+      ubicacionesPorClave.clear();
       const puntos = [];
-      for (const c of conCoord) {
-        const m = L.circleMarker([c.lat, c.lon], opcionesMarcador(c.id === campoSelId));
-        m.bindTooltip(c.nombre + (c.municipio ? ' (' + c.municipio + ')' : ''), { direction: 'top' });
-        m.on('click', () => seleccionaCampo(c, true));
+      for (const g of ubicaciones) {
+        ubicacionesPorClave.set(g.clave, g);
+        const activo = Boolean(campoSelId && g.campos.some((c) => c.id === campoSelId));
+        if (activo) claveMarcadorActivo = g.clave;
+        const m = L.circleMarker([g.lat, g.lon], opcionesMarcador(activo, g.campos.length));
+        m.bindTooltip(g.etiqueta, { direction: 'top' });
+        m.on('click', () => {
+          const elegido = g.campos.find((c) => c.id === campoSelId) || g.campos[0];
+          seleccionaCampo(elegido, true);
+        });
         m.addTo(capaMarcadores);
-        marcadoresPorId.set(c.id, m);
-        puntos.push([c.lat, c.lon]);
+        marcadoresPorClave.set(g.clave, m);
+        puntos.push([g.lat, g.lon]);
       }
       if (ajustarVista && mapa && puntos.length && !campoSelId) {
         try { mapa.fitBounds(puntos, { maxZoom: 12, padding: [24, 24] }); } catch { /* límites triviales */ }
       }
+    } else if (ajustarVista && mapa && ubicaciones.length && !campoSelId) {
+      try { mapa.fitBounds(ubicaciones.map((g) => [g.lat, g.lon]), { maxZoom: 12, padding: [24, 24] }); } catch { /* límites triviales */ }
     }
+
+    const totalPorUbicacion = new Map();
+    for (const g of ubicaciones) totalPorUbicacion.set(g.clave, g.campos.length);
 
     vacia(listaCaja);
     if (!datosMapa.ok) {
@@ -5000,14 +5182,24 @@ async function vistaCampos(cont, token, ruta) {
         consulta.length >= 2 ? h('button', { type: 'button', class: 'boton-secundario u-self-start', onclick: () => buscaCamposEnApi(consulta) }, 'Buscar «' + consulta + '» en todos los campos') : null));
       return;
     }
-    listaCaja.appendChild(h('div', { class: 'campos-lista' }, visibles.map((c) => h('div', { class: 'campo-fila' + (c.id === campoSelId ? ' seleccionado' : '') },
-      h('button', {
-        type: 'button', class: 'campo-fila-principal',
-        onclick: () => seleccionaCampo(c, true),
-      },
-      h('strong', null, c.nombre),
-      h('span', { class: 'sub' }, [c.municipio, c.provincia, c.partidos ? plural(c.partidos, 'partido', 'partidos') : ''].filter(Boolean).join(' · '))),
-      enlace('/campo/' + c.id + qs({ semana: semanaSel }), { class: 'enlace-ver' }, 'Ficha')))));
+    listaCaja.appendChild(h('div', { class: 'campos-lista' }, visibles.map((c) => {
+      const k = claveUbicacionCampo(c);
+      const nUbic = k ? (totalPorUbicacion.get(k) || 1) : 1;
+      const detalle = [
+        sinRepetidos(c.municipio, c.provincia),
+        c.partidos ? plural(c.partidos, 'partido', 'partidos') : '',
+        nUbic > 1 ? 'ubicación compartida (' + nUbic + ')' : '',
+      ].filter(Boolean).join(' · ');
+      return h('div', { class: 'campo-fila' + (c.id === campoSelId ? ' seleccionado' : ''), 'data-campo-id': String(c.id) },
+        h('button', {
+          type: 'button', class: 'campo-fila-principal',
+          'aria-pressed': c.id === campoSelId ? 'true' : 'false',
+          onclick: () => seleccionaCampo(c, true),
+        },
+        h('strong', null, c.nombre),
+        h('span', { class: 'sub' }, detalle)),
+        enlace('/campo/' + c.id + qs({ semana: semanaSel }), { class: 'enlace-ver', 'aria-label': 'Ficha de ' + c.nombre }, 'Ficha'));
+    })));
     if (filtrados.length > visibles.length) {
       listaCaja.appendChild(h('div', { class: 'tarjeta-pad' },
         h('button', {
@@ -5336,5 +5528,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, mediaPorActa, rangoSemanaTexto, listaResultados, vistaArbitro, vistaCampo, vistaCampos };
+  module.exports = { esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, listaResultados, vistaArbitro, vistaCampo, vistaCampos };
 }
