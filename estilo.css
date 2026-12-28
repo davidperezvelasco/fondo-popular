@@ -121,6 +121,12 @@ button { cursor: pointer; }
   background: var(--fondo-fuerte-2); color: var(--texto-fuerte-suave); font-size: 17px;
 }
 .boton-tema:hover { color: #fff; }
+.boton-buscar-movil {
+  display: none; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: var(--radio-lg); border: 0; flex: none;
+  background: var(--fondo-fuerte-2); color: var(--texto-fuerte-suave); font-size: 16px;
+}
+.boton-buscar-movil:hover, .boton-buscar-movil[aria-expanded="true"] { color: #fff; background: var(--accion); }
 
 /* Contenedor y tipografía */
 .pagina { max-width: var(--ancho); margin: 0 auto; padding: 24px 20px 56px; }
@@ -139,6 +145,7 @@ p.sub a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Migas y botones */
 .migas { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--texto-suave); }
+.migas a { display: inline-flex; align-items: center; min-height: 36px; }
 .migas span[aria-hidden] { color: var(--texto-suave); }
 .boton, .boton-secundario, .boton-fantasma {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -558,6 +565,7 @@ a.fed-acceso:hover { border-color: var(--accion); text-decoration: none; color: 
   padding: 13px 16px; border-bottom: 1px solid var(--borde);
 }
 .grupo-comp-cab h3 { overflow-wrap: anywhere; }
+.grupo-comp-cab .enlace-ver { white-space: nowrap; flex: none; }
 .fila-comp {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 16px; border-top: 1px solid var(--borde); color: var(--texto);
@@ -812,3 +820,80 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
 .panel-datos div { display: flex; flex-direction: column-reverse; gap: 1px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo-elevado); text-align: center; }
 .panel-datos dt { font-size: 12px; color: var(--texto-suave); }
 .panel-datos dd { margin: 0; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- mejoras UI/UX móvil y tablet (28/12) ---------- */
+.pie a { display: inline-flex; align-items: center; min-height: 36px; align-self: flex-start; }
+.boton-filtros-cal { display: none; }
+.comp-lateral-der .resumen-cards { grid-template-columns: 1fr; }
+.club-temporada { border-top: 1px solid var(--borde); }
+.club-temporada > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 16px; cursor: pointer; min-height: 44px; list-style: none;
+  font-weight: 700; font-size: 14px; color: var(--texto);
+}
+.club-temporada > summary::-webkit-details-marker { display: none; }
+.club-temporada > summary::after { content: '›'; font-size: 18px; line-height: 1; color: var(--texto-suave); transform: rotate(90deg); flex: none; }
+.club-temporada[open] > summary { border-bottom: 1px solid var(--borde); background: var(--fondo-sutil); }
+.club-temporada[open] > summary::after { transform: rotate(-90deg); }
+.club-temporada-cab { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.club-filtro-temp { display: flex; align-items: center; gap: 8px; padding: 0 16px 12px; flex-wrap: wrap; }
+.club-filtro-temp select { min-height: 36px; height: 36px; }
+.acotar-caja { margin-top: 10px; }
+.acotar-caja > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accion); min-height: 36px; display: inline-flex; align-items: center; }
+
+@media (max-width: 1080px) and (min-width: 701px) {
+  .cabecera-fila { padding: 8px 14px; gap: 8px; }
+  .marca { min-height: 38px; gap: 7px; }
+  .marca-icono { width: 30px; height: 30px; font-size: 12px; }
+  .marca-nombre { font-size: 16px; }
+  .marca-lema.marca-portal { font-size: 11px; }
+  html[data-federacion] .nav-principal a[href="#/"] { display: none; }
+  .nav-principal a { padding: 0 8px; font-size: 13px; min-height: 38px; }
+  .boton-entrar { min-height: 38px; padding: 0 9px; font-size: 12.5px; }
+  .boton-tema, .boton-buscar-movil { width: 38px; height: 38px; }
+}
+@media (max-width: 980px) {
+  .boton-buscar-movil { display: inline-flex; }
+  .cabecera .buscador:not(.abierto) { display: none; }
+  .cabecera .buscador.abierto { display: flex; order: 4; flex: 1 1 100%; max-width: none; margin-left: 0; }
+  .comp-lateral-der .resumen-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .pila { gap: 14px; }
+  .cabecera-comp > .migas, .tarjeta > .migas { padding: 8px 14px 0; }
+  .comp-titulo { padding: 8px 14px 8px; gap: 8px; align-items: flex-start; }
+  .comp-titulo-texto { flex: 1 1 180px; }
+  .comp-titulo .boton-secundario { min-height: 34px; padding: 0 10px; font-size: 13px; }
+  .comp-progreso { padding: 0 14px 8px; gap: 3px; }
+  .pestanas { padding: 0 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pestanas::-webkit-scrollbar { display: none; }
+  .pestana { min-height: 38px; padding: 0 10px; font-size: 13px; flex: none; }
+  .boton-filtros-cal { display: inline-flex; align-self: flex-start; }
+  .filtros-cal { display: none; }
+  .filtros-cal.abierto { display: grid; }
+  .accesos-rapidos-carril { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .accesos-rapidos-carril::-webkit-scrollbar { display: none; }
+  .accesos-rapidos-carril > * { flex: none; }
+  .accesos-rapidos-carril .pastilla { white-space: nowrap; }
+  .hero-compacto { padding: 16px 14px; }
+  .hero-compacto h1 { font-size: 24px; }
+  .hero-compacto .hero-desc { display: none; }
+  .hero-compacto .hero-pastillas { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .hero-compacto .hero-pastillas .pastilla { min-height: 36px; padding: 6px 8px; font-size: 12.5px; justify-content: center; text-align: center; }
+  .form-busqueda:not(.buscador-portada) { flex-wrap: nowrap; }
+  .form-busqueda:not(.buscador-portada) .boton { flex: none; }
+  .club-temporada > summary { padding: 10px 12px; }
+  .club-filtro-temp { padding: 0 12px 10px; }
+}
+@media (max-width: 420px) {
+  .cabecera-fila { padding: 7px 10px; gap: 5px; }
+  .marca { gap: 6px; min-height: 34px; }
+  .marca-icono { width: 26px; height: 26px; font-size: 11px; border-radius: 7px; }
+  .marca-nombre { font-size: 15px; }
+  .marca-lema.marca-portal { font-size: 11px; }
+  .boton-entrar { min-height: 34px; height: 34px; padding: 0 8px; font-size: 12px; }
+  .boton-tema, .boton-buscar-movil { width: 34px; height: 34px; min-height: 34px; font-size: 14px; }
+  html[data-federacion] .nav-principal { justify-content: space-between; gap: 2px; overflow-x: visible; }
+  html[data-federacion] .nav-principal a { padding: 0 6px; font-size: 12.5px; min-height: 36px; }
+  .comp-lateral-der .resumen-cards { grid-template-columns: 1fr; }
+}
