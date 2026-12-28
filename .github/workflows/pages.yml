@@ -60,10 +60,13 @@ jobs:
           (out / "config.json").write_text(
               json.dumps({"api": api + "/api/v1", "instantanea": "./instantanea"}),
               encoding="utf-8")
-          for extra in ("robots.txt", "sitemap.xml", "favicon.svg"):
+          for extra in ("robots.txt", "sitemap.xml", "favicon.svg", "campos-mapa.json"):
               ep = Path(extra)
               if ep.is_file():
                   shutil.copy2(ep, out / extra)
+          vendor = Path("vendor/leaflet")
+          if vendor.is_dir():
+              shutil.copytree(vendor, out / "vendor/leaflet", dirs_exist_ok=True)
           PY
       # Con RENOVAR=si lee la API y valida el lote entero; sin ella, sube la copia más reciente entre la del
       # repositorio y la publicada. Si falla, no se sube nada y Pages sigue sirviendo la última copia buena.

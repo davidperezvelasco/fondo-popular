@@ -25,7 +25,7 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1, enlaces })
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API}; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <!-- La primera consulta no espera a abrir la conexión con el servidor de datos. -->
   <link rel="preconnect" href="${API}" crossorigin>
   <meta name="robots" content="index,follow">

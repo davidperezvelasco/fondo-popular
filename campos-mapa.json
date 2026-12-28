@@ -1,0 +1,4502 @@
+[
+  {
+    "id": 3174,
+    "nombre": "C.M. Jose Luis Saso 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6406146,
+    "lon": -4.7689167,
+    "partidos": 231,
+    "aproximada": true
+  },
+  {
+    "id": 3141,
+    "nombre": "C.M. Mariano Gutiérrez Chocolate",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9328453,
+    "lon": -4.0965765,
+    "partidos": 196,
+    "aproximada": true
+  },
+  {
+    "id": 3856,
+    "nombre": "ANEXO ESTADIO VILLANOVENSE",
+    "municipio": "Villanueva de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.9747629,
+    "lon": -5.786288,
+    "partidos": 188,
+    "aproximada": true
+  },
+  {
+    "id": 1042,
+    "nombre": "C.M. Justo Sánchez Paraíso",
+    "municipio": "Carbajosa de la Sagrada",
+    "provincia": "Salamanca",
+    "lat": 40.9313397,
+    "lon": -5.6466544,
+    "partidos": 178,
+    "aproximada": true
+  },
+  {
+    "id": 3384,
+    "nombre": "C.M. El Palero 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6338873,
+    "lon": -4.7454845,
+    "partidos": 177,
+    "aproximada": true
+  },
+  {
+    "id": 5771,
+    "nombre": "COLEGIO SALESIANOS DE BADAJOZ",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.868864,
+    "lon": -6.9811391,
+    "partidos": 176,
+    "aproximada": true
+  },
+  {
+    "id": 1046,
+    "nombre": "C.M. Vicente del Bosque de Salamanca",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9782453,
+    "lon": -5.6474969,
+    "partidos": 171,
+    "aproximada": true
+  },
+  {
+    "id": 1051,
+    "nombre": "C.M. Anexos Reina Sofía",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9467135,
+    "lon": -5.6660959,
+    "partidos": 170,
+    "aproximada": true
+  },
+  {
+    "id": 1086,
+    "nombre": "C.M. Felicísimo de la Fuente",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6288847,
+    "lon": -4.7394045,
+    "partidos": 163,
+    "aproximada": true
+  },
+  {
+    "id": 2,
+    "nombre": "C.M. Alfonso San Casto",
+    "municipio": "Santa Marta de Tormes",
+    "provincia": "Salamanca",
+    "lat": 40.9455702,
+    "lon": -5.6249794,
+    "partidos": 159,
+    "aproximada": true
+  },
+  {
+    "id": 1039,
+    "nombre": "C.M. La Salud 2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 152,
+    "aproximada": true
+  },
+  {
+    "id": 1054,
+    "nombre": "C.M. Ángel Pérez Huerta 1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 151,
+    "aproximada": true
+  },
+  {
+    "id": 1070,
+    "nombre": "Anexos E.M. Ruta de la Plata 1",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.4866798,
+    "lon": -5.7477956,
+    "partidos": 145,
+    "aproximada": true
+  },
+  {
+    "id": 3126,
+    "nombre": "C.M. Valorio 1",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 144,
+    "aproximada": true
+  },
+  {
+    "id": 3172,
+    "nombre": "C.M. La Palomera 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 141,
+    "aproximada": true
+  },
+  {
+    "id": 5774,
+    "nombre": "MUNICIPAL DE DON BENITO CELESTINO MERA",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9639861,
+    "lon": -5.8659059,
+    "partidos": 138,
+    "aproximada": true
+  },
+  {
+    "id": 1059,
+    "nombre": "C.M. José Manuel Sedano",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3639315,
+    "lon": -3.649211,
+    "partidos": 136,
+    "aproximada": true
+  },
+  {
+    "id": 1087,
+    "nombre": "C.M. Hermanos Lesmes",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6133739,
+    "lon": -4.7569511,
+    "partidos": 133,
+    "aproximada": true
+  },
+  {
+    "id": 3096,
+    "nombre": "C.M. El Palero",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6338873,
+    "lon": -4.7454845,
+    "partidos": 133,
+    "aproximada": true
+  },
+  {
+    "id": 1053,
+    "nombre": "C.M. El Zurguén",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9493403,
+    "lon": -5.6728792,
+    "partidos": 130,
+    "aproximada": true
+  },
+  {
+    "id": 8403,
+    "nombre": "MUNICIPAL DE MONTIJO EL VALLE",
+    "municipio": "Montijo",
+    "provincia": "Badajoz",
+    "lat": 38.9090939,
+    "lon": -6.628146,
+    "partidos": 130,
+    "aproximada": true
+  },
+  {
+    "id": 5160,
+    "nombre": "CAMPO MUNICIPAL NAVALMORAL DE LA MATA",
+    "municipio": "Navalmoral de la Mata",
+    "provincia": "Cáceres",
+    "lat": 39.8980124,
+    "lon": -5.5435463,
+    "partidos": 127,
+    "aproximada": true
+  },
+  {
+    "id": 3236,
+    "nombre": "C.M. Camaretas",
+    "municipio": "Golmayo",
+    "provincia": "Soria",
+    "lat": 41.7734582,
+    "lon": -2.5012833,
+    "partidos": 125,
+    "aproximada": true
+  },
+  {
+    "id": 3379,
+    "nombre": "C.M. Miguel Martín Luquero 1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6195922,
+    "lon": -4.7424354,
+    "partidos": 125,
+    "aproximada": true
+  },
+  {
+    "id": 5157,
+    "nombre": "MUNICIPAL DE CASTUERA MANUEL RUIZ",
+    "municipio": "Castuera",
+    "provincia": "Badajoz",
+    "lat": 38.7358144,
+    "lon": -5.5515885,
+    "partidos": 125,
+    "aproximada": true
+  },
+  {
+    "id": 1083,
+    "nombre": "C.M. Jose Luis Saso",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6406146,
+    "lon": -4.7689167,
+    "partidos": 122,
+    "aproximada": true
+  },
+  {
+    "id": 3310,
+    "nombre": "C.M. Justo Sánchez Paraíso 1.1",
+    "municipio": "Carbajosa de la Sagrada",
+    "provincia": "Salamanca",
+    "lat": 40.9313397,
+    "lon": -5.6466544,
+    "partidos": 120,
+    "aproximada": true
+  },
+  {
+    "id": 3313,
+    "nombre": "C.M. Anexos Reina Sofía 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9467135,
+    "lon": -5.6660959,
+    "partidos": 119,
+    "aproximada": true
+  },
+  {
+    "id": 5772,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 118,
+    "aproximada": true
+  },
+  {
+    "id": 1045,
+    "nombre": "C.M. Rosa Colorado",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9818408,
+    "lon": -5.6622818,
+    "partidos": 117,
+    "aproximada": true
+  },
+  {
+    "id": 3255,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 1.A",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 117,
+    "aproximada": true
+  },
+  {
+    "id": 3110,
+    "nombre": "C.M. Pallafría 1",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3679227,
+    "lon": -3.6239102,
+    "partidos": 115,
+    "aproximada": true
+  },
+  {
+    "id": 3307,
+    "nombre": "C.M. Vicente del Bosque de Salamanca 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9782453,
+    "lon": -5.6474969,
+    "partidos": 113,
+    "aproximada": true
+  },
+  {
+    "id": 1047,
+    "nombre": "C.M. Tori",
+    "municipio": "Villares de la Reina",
+    "provincia": "Salamanca",
+    "lat": 40.9965065,
+    "lon": -5.6618809,
+    "partidos": 112,
+    "aproximada": true
+  },
+  {
+    "id": 3293,
+    "nombre": "C.M. Sergio Asenjo 1.1",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0147223,
+    "lon": -4.5251094,
+    "partidos": 112,
+    "aproximada": true
+  },
+  {
+    "id": 8351,
+    "nombre": "CAMPO LA VEGA (MORALEJA)",
+    "municipio": "Moraleja",
+    "provincia": "Cáceres",
+    "lat": 40.0530122,
+    "lon": -6.6666974,
+    "partidos": 112,
+    "aproximada": true
+  },
+  {
+    "id": 8386,
+    "nombre": "MUNICIPAL DE ALBURQUERQUE JUAN JOSE MARMELO",
+    "municipio": "Alburquerque",
+    "provincia": "Badajoz",
+    "lat": 39.2199705,
+    "lon": -6.9951462,
+    "partidos": 110,
+    "aproximada": true
+  },
+  {
+    "id": 3388,
+    "nombre": "C.M. Hermanos Lesmes 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6133739,
+    "lon": -4.7569511,
+    "partidos": 108,
+    "aproximada": true
+  },
+  {
+    "id": 3170,
+    "nombre": "C.M. Jose Luis Saso 3",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6406146,
+    "lon": -4.7689167,
+    "partidos": 107,
+    "aproximada": true
+  },
+  {
+    "id": 3477,
+    "nombre": "C.M. La Ribera 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6664893,
+    "lon": -4.7191915,
+    "partidos": 106,
+    "aproximada": true
+  },
+  {
+    "id": 3157,
+    "nombre": "Salesianos Don Bosco",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6459496,
+    "lon": -4.7033594,
+    "partidos": 105,
+    "aproximada": true
+  },
+  {
+    "id": 3278,
+    "nombre": "C.M. La Palomera 1.1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 105,
+    "aproximada": true
+  },
+  {
+    "id": 6513,
+    "nombre": "CAMPO FEDERATIVO DE SAN ROQUE",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8782454,
+    "lon": -6.9472081,
+    "partidos": 105,
+    "aproximada": true
+  },
+  {
+    "id": 1049,
+    "nombre": "C.M. El Salinar",
+    "municipio": "Villamayor",
+    "provincia": "Salamanca",
+    "lat": 41.0065623,
+    "lon": -5.6945282,
+    "partidos": 103,
+    "aproximada": true
+  },
+  {
+    "id": 3118,
+    "nombre": "C.M. Alonso Pimentel",
+    "municipio": "Benavente",
+    "provincia": "Zamora",
+    "lat": 42.016047,
+    "lon": -5.675563,
+    "partidos": 103,
+    "aproximada": true
+  },
+  {
+    "id": 3312,
+    "nombre": "C.M. El Zurguén 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9493403,
+    "lon": -5.6728792,
+    "partidos": 102,
+    "aproximada": true
+  },
+  {
+    "id": 77,
+    "nombre": "C.M. Puente Castro 2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 101,
+    "aproximada": true
+  },
+  {
+    "id": 1048,
+    "nombre": "C.M. La Salud 1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 101,
+    "aproximada": true
+  },
+  {
+    "id": 8398,
+    "nombre": "MUNICIPAL DE DON BENITO CELESTINO MERA",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9639861,
+    "lon": -5.8659059,
+    "partidos": 100,
+    "aproximada": true
+  },
+  {
+    "id": 72,
+    "nombre": "Area D. de Puente Castro 3",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 99,
+    "aproximada": true
+  },
+  {
+    "id": 3250,
+    "nombre": "Anexo C.M. Jose Manuel Sedano",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3639315,
+    "lon": -3.649211,
+    "partidos": 99,
+    "aproximada": true
+  },
+  {
+    "id": 3474,
+    "nombre": "C.M. El Tomillo 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.659785,
+    "lon": -4.7005972,
+    "partidos": 99,
+    "aproximada": true
+  },
+  {
+    "id": 1077,
+    "nombre": "C.M. Compostilla Vicente del Bosque",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5636486,
+    "lon": -6.5966946,
+    "partidos": 97,
+    "aproximada": true
+  },
+  {
+    "id": 3099,
+    "nombre": "C.M. La Ribera",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6664893,
+    "lon": -4.7191915,
+    "partidos": 97,
+    "aproximada": true
+  },
+  {
+    "id": 3185,
+    "nombre": "Olímpico de León",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6356442,
+    "lon": -5.6011696,
+    "partidos": 96,
+    "aproximada": true
+  },
+  {
+    "id": 1069,
+    "nombre": "C.M. San Andrés",
+    "municipio": "Soria",
+    "provincia": "Soria",
+    "lat": 41.7627763,
+    "lon": -2.477349,
+    "partidos": 95,
+    "aproximada": true
+  },
+  {
+    "id": 3062,
+    "nombre": "C.M. Pan y Guindas",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0102722,
+    "lon": -4.5138957,
+    "partidos": 95,
+    "aproximada": true
+  },
+  {
+    "id": 3107,
+    "nombre": "C.M. José María Santamaría Ausín",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3452904,
+    "lon": -3.722999,
+    "partidos": 94,
+    "aproximada": true
+  },
+  {
+    "id": 3317,
+    "nombre": "C.M. Alfonso San Casto 1.1",
+    "municipio": "Santa Marta de Tormes",
+    "provincia": "Salamanca",
+    "lat": 40.9455702,
+    "lon": -5.6249794,
+    "partidos": 94,
+    "aproximada": true
+  },
+  {
+    "id": 3044,
+    "nombre": "C.M. Arévalo",
+    "municipio": "Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0558185,
+    "lon": -4.7165222,
+    "partidos": 93,
+    "aproximada": true
+  },
+  {
+    "id": 3303,
+    "nombre": "C.M. Isla Dos Aguas A",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9998619,
+    "lon": -4.5343001,
+    "partidos": 92,
+    "aproximada": true
+  },
+  {
+    "id": 1058,
+    "nombre": "C.M. Los Llanos",
+    "municipio": "El Espinar",
+    "provincia": "Segovia",
+    "lat": 40.7221306,
+    "lon": -4.2566426,
+    "partidos": 91,
+    "aproximada": true
+  },
+  {
+    "id": 3177,
+    "nombre": "C.M. Valorio 2",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 90,
+    "aproximada": true
+  },
+  {
+    "id": 3276,
+    "nombre": "C.M. Ramón Martínez 2.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 89,
+    "aproximada": true
+  },
+  {
+    "id": 3316,
+    "nombre": "C.M. Rosa Colorado 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9818408,
+    "lon": -5.6622818,
+    "partidos": 89,
+    "aproximada": true
+  },
+  {
+    "id": 3534,
+    "nombre": "C.M.D. Los Cerros 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6560802,
+    "lon": -4.7440657,
+    "partidos": 89,
+    "aproximada": true
+  },
+  {
+    "id": 3510,
+    "nombre": "C.M. Esther San Miguel",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3584233,
+    "lon": -3.670264,
+    "partidos": 88,
+    "aproximada": true
+  },
+  {
+    "id": 3136,
+    "nombre": "C.M. La Mina",
+    "municipio": "Palazuelos de Eresma",
+    "provincia": "Segovia",
+    "lat": 40.927794,
+    "lon": -4.0555697,
+    "partidos": 87,
+    "aproximada": true
+  },
+  {
+    "id": 3223,
+    "nombre": "C.M.D. Los Cerros",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6560802,
+    "lon": -4.7440657,
+    "partidos": 87,
+    "aproximada": true
+  },
+  {
+    "id": 3188,
+    "nombre": "C.M. Cuatrovientos",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5569034,
+    "lon": -6.6241356,
+    "partidos": 85,
+    "aproximada": true
+  },
+  {
+    "id": 3309,
+    "nombre": "C.M. Ángel Pérez Huerta 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 85,
+    "aproximada": true
+  },
+  {
+    "id": 3422,
+    "nombre": "C.M. Valorio 1.1",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 85,
+    "aproximada": true
+  },
+  {
+    "id": 8372,
+    "nombre": "ANEXO MUNICIPAL DE MIAJADAS",
+    "municipio": "Miajadas",
+    "provincia": "Cáceres",
+    "lat": 39.1458344,
+    "lon": -5.8994579,
+    "partidos": 85,
+    "aproximada": true
+  },
+  {
+    "id": 16,
+    "nombre": "C.M. La Arboleda 2",
+    "municipio": "Almazán",
+    "provincia": "Soria",
+    "lat": 41.488433,
+    "lon": -2.5399442,
+    "partidos": 84,
+    "aproximada": true
+  },
+  {
+    "id": 3072,
+    "nombre": "C.M. Sergio Asenjo 2",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0147223,
+    "lon": -4.5251094,
+    "partidos": 84,
+    "aproximada": true
+  },
+  {
+    "id": 5165,
+    "nombre": "MUNICIPAL DE LLERENA FERNANDO ROBINA",
+    "municipio": "Llerena",
+    "provincia": "Badajoz",
+    "lat": 38.2363172,
+    "lon": -6.0218577,
+    "partidos": 84,
+    "aproximada": true
+  },
+  {
+    "id": 1040,
+    "nombre": "C.M. Neme",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9693555,
+    "lon": -5.6788649,
+    "partidos": 83,
+    "aproximada": true
+  },
+  {
+    "id": 3285,
+    "nombre": "C.M. Ramón Martínez 2.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 83,
+    "aproximada": true
+  },
+  {
+    "id": 3378,
+    "nombre": "C.M. El Plantío 2.1",
+    "municipio": "Zaratán",
+    "provincia": "Valladolid",
+    "lat": 41.6620521,
+    "lon": -4.7803211,
+    "partidos": 83,
+    "aproximada": true
+  },
+  {
+    "id": 3479,
+    "nombre": "Jesuitas 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6165797,
+    "lon": -5.5608353,
+    "partidos": 83,
+    "aproximada": true
+  },
+  {
+    "id": 3269,
+    "nombre": "C.M. Cuatrovientos 1.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5569034,
+    "lon": -6.6241356,
+    "partidos": 82,
+    "aproximada": true
+  },
+  {
+    "id": 3855,
+    "nombre": "CAMPO FEDERATIVO DE LA VINOSILLA",
+    "municipio": "Plasencia",
+    "provincia": "Cáceres",
+    "lat": 40.0473512,
+    "lon": -6.0570911,
+    "partidos": 82,
+    "aproximada": true
+  },
+  {
+    "id": 1055,
+    "nombre": "C.M. Vicente del Bosque de Cabrerizos",
+    "municipio": "Cabrerizos",
+    "provincia": "Salamanca",
+    "lat": 40.9802247,
+    "lon": -5.6023676,
+    "partidos": 81,
+    "aproximada": true
+  },
+  {
+    "id": 5775,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 3 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 80,
+    "aproximada": true
+  },
+  {
+    "id": 1056,
+    "nombre": "C.M. Toñete",
+    "municipio": "Ciudad Rodrigo",
+    "provincia": "Salamanca",
+    "lat": 40.6109488,
+    "lon": -6.5333564,
+    "partidos": 78,
+    "aproximada": true
+  },
+  {
+    "id": 3247,
+    "nombre": "C.M. Pallafría 7",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3679227,
+    "lon": -3.6239102,
+    "partidos": 78,
+    "aproximada": true
+  },
+  {
+    "id": 3450,
+    "nombre": "C.M. Parque de Canterac 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6337741,
+    "lon": -4.7166761,
+    "partidos": 78,
+    "aproximada": true
+  },
+  {
+    "id": 3487,
+    "nombre": "C.M. La Salud 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 78,
+    "aproximada": true
+  },
+  {
+    "id": 3274,
+    "nombre": "C.M.D. Bañeza 1",
+    "municipio": "La Bañeza",
+    "provincia": "León",
+    "lat": 42.3070591,
+    "lon": -5.8949836,
+    "partidos": 76,
+    "aproximada": true
+  },
+  {
+    "id": 3315,
+    "nombre": "C.M. Toñete 1.1",
+    "municipio": "Ciudad Rodrigo",
+    "provincia": "Salamanca",
+    "lat": 40.6109488,
+    "lon": -6.5333564,
+    "partidos": 76,
+    "aproximada": true
+  },
+  {
+    "id": 3194,
+    "nombre": "C.M. El Plantío 2",
+    "municipio": "Zaratán",
+    "provincia": "Valladolid",
+    "lat": 41.6620521,
+    "lon": -4.7803211,
+    "partidos": 74,
+    "aproximada": true
+  },
+  {
+    "id": 3441,
+    "nombre": "C.M. Vicente del Bosque de Cabrerizos 1.1",
+    "municipio": "Cabrerizos",
+    "provincia": "Salamanca",
+    "lat": 40.9802247,
+    "lon": -5.6023676,
+    "partidos": 74,
+    "aproximada": true
+  },
+  {
+    "id": 3235,
+    "nombre": "C.M. Los Palacios",
+    "municipio": "Tudela de Duero",
+    "provincia": "Valladolid",
+    "lat": 41.5804394,
+    "lon": -4.5850322,
+    "partidos": 73,
+    "aproximada": true
+  },
+  {
+    "id": 3275,
+    "nombre": "C.M. Puente Castro 2.1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 73,
+    "aproximada": true
+  },
+  {
+    "id": 5777,
+    "nombre": "MUNICIPAL DE DON BENITO PALOMA QUINTERO SILES",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9638373,
+    "lon": -5.8673825,
+    "partidos": 73,
+    "aproximada": true
+  },
+  {
+    "id": 13499,
+    "nombre": "P.M. Santa Clara",
+    "municipio": "Cuéllar",
+    "provincia": "Segovia",
+    "lat": 41.3941622,
+    "lon": -4.3094994,
+    "partidos": 73,
+    "aproximada": true
+  },
+  {
+    "id": 1050,
+    "nombre": "C.M. Ángel Pérez Huerta 2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 72,
+    "aproximada": true
+  },
+  {
+    "id": 3199,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 1",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 72,
+    "aproximada": true
+  },
+  {
+    "id": 8764,
+    "nombre": "CIUDAD DEPORTIVA DE JEREZ DE LOS CABALLEROS MANUEL CALZADO",
+    "municipio": "Jerez de los Caballeros",
+    "provincia": "Badajoz",
+    "lat": 38.3268274,
+    "lon": -6.7594664,
+    "partidos": 72,
+    "aproximada": true
+  },
+  {
+    "id": 3283,
+    "nombre": "Olímpico de León 2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6356442,
+    "lon": -5.6011696,
+    "partidos": 71,
+    "aproximada": true
+  },
+  {
+    "id": 8753,
+    "nombre": "MUNICIPAL DE CAMPANARIO EL EJIDO",
+    "municipio": "Campanario",
+    "provincia": "Badajoz",
+    "lat": 38.8594395,
+    "lon": -5.6321792,
+    "partidos": 71,
+    "aproximada": true
+  },
+  {
+    "id": 3189,
+    "nombre": "C.M. Ramón Martínez 1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 70,
+    "aproximada": true
+  },
+  {
+    "id": 3145,
+    "nombre": "Casa de Asturias",
+    "municipio": "Villaquilambre",
+    "provincia": "León",
+    "lat": 42.6369999,
+    "lon": -5.5636367,
+    "partidos": 69,
+    "aproximada": true
+  },
+  {
+    "id": 3473,
+    "nombre": "C.M. Cigales 2",
+    "municipio": "Cigales",
+    "provincia": "Valladolid",
+    "lat": 41.7585294,
+    "lon": -4.7084602,
+    "partidos": 69,
+    "aproximada": true
+  },
+  {
+    "id": 3314,
+    "nombre": "C.M. El Salinar 1.1",
+    "municipio": "Villamayor",
+    "provincia": "Salamanca",
+    "lat": 41.0065623,
+    "lon": -5.6945282,
+    "partidos": 68,
+    "aproximada": true
+  },
+  {
+    "id": 3429,
+    "nombre": "C.M. Valorio 1.2",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 68,
+    "aproximada": true
+  },
+  {
+    "id": 8674,
+    "nombre": "MUNICIPAL DE VALDIVIA PRIMERO DE MAYO",
+    "municipio": "Villanueva de la Serena",
+    "provincia": "Badajoz",
+    "lat": 39.0313812,
+    "lon": -5.7091364,
+    "partidos": 68,
+    "aproximada": true
+  },
+  {
+    "id": 3163,
+    "nombre": "C.M. San Telmo",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9983473,
+    "lon": -4.5176671,
+    "partidos": 67,
+    "aproximada": true
+  },
+  {
+    "id": 8360,
+    "nombre": "MUNICIPAL DE SAN VICENTE DE ALCÁNTARA",
+    "municipio": "San Vicente de Alcántara",
+    "provincia": "Badajoz",
+    "lat": 39.3694486,
+    "lon": -7.122912,
+    "partidos": 67,
+    "aproximada": true
+  },
+  {
+    "id": 9106,
+    "nombre": "MUNICIPAL DE ZALAMEA DE LA SERENA EUSEBIO MATA",
+    "municipio": "Zalamea de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.6575012,
+    "lon": -5.6623425,
+    "partidos": 67,
+    "aproximada": true
+  },
+  {
+    "id": 18,
+    "nombre": "C.M. Juan Carlos Higuero",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 66,
+    "aproximada": true
+  },
+  {
+    "id": 3320,
+    "nombre": "C.M. Tori 1.1",
+    "municipio": "Villares de la Reina",
+    "provincia": "Salamanca",
+    "lat": 40.9965065,
+    "lon": -5.6618809,
+    "partidos": 66,
+    "aproximada": true
+  },
+  {
+    "id": 3852,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 4 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 66,
+    "aproximada": true
+  },
+  {
+    "id": 3271,
+    "nombre": "C.M. Flores del Sil 2.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5417274,
+    "lon": -6.6185018,
+    "partidos": 65,
+    "aproximada": true
+  },
+  {
+    "id": 5273,
+    "nombre": "C.M. Los Palacios 1.1",
+    "municipio": "Tudela de Duero",
+    "provincia": "Valladolid",
+    "lat": 41.5804394,
+    "lon": -4.5850322,
+    "partidos": 65,
+    "aproximada": true
+  },
+  {
+    "id": 23255,
+    "nombre": "PABELLON MUNICIPAL DE CILLEROS",
+    "municipio": "Cilleros",
+    "provincia": "Cáceres",
+    "lat": 40.1238474,
+    "lon": -6.7716775,
+    "partidos": 64,
+    "aproximada": true
+  },
+  {
+    "id": 3231,
+    "nombre": "C.M. Compostilla Vicente del Bosque 1.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5636486,
+    "lon": -6.5966946,
+    "partidos": 63,
+    "aproximada": true
+  },
+  {
+    "id": 5767,
+    "nombre": "CIUDAD DEPORTIVA DE VILLAFRANCA DE LOS BARROS",
+    "municipio": "Villafranca de los Barros",
+    "provincia": "Badajoz",
+    "lat": 38.5612529,
+    "lon": -6.3264931,
+    "partidos": 62,
+    "aproximada": true
+  },
+  {
+    "id": 12892,
+    "nombre": "PABELLÓN MUNICIPAL DE MÉRIDA DIOCLES",
+    "municipio": "Mérida",
+    "provincia": "Badajoz",
+    "lat": 38.9094128,
+    "lon": -6.3332386,
+    "partidos": 61,
+    "aproximada": true
+  },
+  {
+    "id": 3083,
+    "nombre": "C.M. San Esteban de Gormaz",
+    "municipio": "San Esteban de Gormaz",
+    "provincia": "Soria",
+    "lat": 41.5701489,
+    "lon": -3.1990527,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3124,
+    "nombre": "C.M. El Pinar",
+    "municipio": "Puebla de Sanabria",
+    "provincia": "Zamora",
+    "lat": 42.0513209,
+    "lon": -6.6273212,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3175,
+    "nombre": "C.M. Jesús Esteban Rodríguez 2",
+    "municipio": "Bembibre",
+    "provincia": "León",
+    "lat": 42.6122418,
+    "lon": -6.4232344,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3234,
+    "nombre": "C.M. Finca Canterac",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6390689,
+    "lon": -4.7133876,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3270,
+    "nombre": "C.M. Jesús Esteban Rodríguez 2.1",
+    "municipio": "Bembibre",
+    "provincia": "León",
+    "lat": 42.6122418,
+    "lon": -6.4232344,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3306,
+    "nombre": "C.M. La Salud 2.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 60,
+    "aproximada": true
+  },
+  {
+    "id": 3056,
+    "nombre": "C.M. Valencia de Don Juan",
+    "municipio": "Valencia de Don Juan",
+    "provincia": "León",
+    "lat": 42.2936832,
+    "lon": -5.5317538,
+    "partidos": 59,
+    "aproximada": true
+  },
+  {
+    "id": 3113,
+    "nombre": "C.M. Jesús María Pereda",
+    "municipio": "Medina de Pomar",
+    "provincia": "Burgos",
+    "lat": 42.9228447,
+    "lon": -3.4849654,
+    "partidos": 59,
+    "aproximada": true
+  },
+  {
+    "id": 3153,
+    "nombre": "C.M. Los Pinos",
+    "municipio": "El Espinar",
+    "provincia": "Segovia",
+    "lat": 40.7096574,
+    "lon": -4.1858612,
+    "partidos": 59,
+    "aproximada": true
+  },
+  {
+    "id": 3272,
+    "nombre": "Area D. de Puente Castro 3.1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 59,
+    "aproximada": true
+  },
+  {
+    "id": 9091,
+    "nombre": "MUNICIPAL DE SAN ANDRES (HERVÁS)",
+    "municipio": "Hervás",
+    "provincia": "Cáceres",
+    "lat": 40.2695681,
+    "lon": -5.8676287,
+    "partidos": 58,
+    "aproximada": true
+  },
+  {
+    "id": 3476,
+    "nombre": "C.M. El Prado 2",
+    "municipio": "Santovenia de Pisuerga",
+    "provincia": "Valladolid",
+    "lat": 41.6873528,
+    "lon": -4.6904053,
+    "partidos": 57,
+    "aproximada": true
+  },
+  {
+    "id": 1089,
+    "nombre": "Anexos E.M. José Zorrilla 3",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6450907,
+    "lon": -4.7637779,
+    "partidos": 56,
+    "aproximada": true
+  },
+  {
+    "id": 3291,
+    "nombre": "C.M. Pan y Guindas 1.1",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0102722,
+    "lon": -4.5138957,
+    "partidos": 56,
+    "aproximada": true
+  },
+  {
+    "id": 3424,
+    "nombre": "C.M. Alonso Pimentel 1.1",
+    "municipio": "Benavente",
+    "provincia": "Zamora",
+    "lat": 42.016047,
+    "lon": -5.675563,
+    "partidos": 56,
+    "aproximada": true
+  },
+  {
+    "id": 3435,
+    "nombre": "C.M. Valencia de Don Juan 1.1",
+    "municipio": "Valencia de Don Juan",
+    "provincia": "León",
+    "lat": 42.2936832,
+    "lon": -5.5317538,
+    "partidos": 56,
+    "aproximada": true
+  },
+  {
+    "id": 3488,
+    "nombre": "C.M. Neme 1.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9693555,
+    "lon": -5.6788649,
+    "partidos": 56,
+    "aproximada": true
+  },
+  {
+    "id": 3032,
+    "nombre": "P.M. La Alamedilla",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9676845,
+    "lon": -5.6564223,
+    "partidos": 55,
+    "aproximada": true
+  },
+  {
+    "id": 3287,
+    "nombre": "Las Campas 1.1",
+    "municipio": "Aguilar de Campoo",
+    "provincia": "Palencia",
+    "lat": 42.786111,
+    "lon": -4.2564173,
+    "partidos": 55,
+    "aproximada": true
+  },
+  {
+    "id": 3027,
+    "nombre": "C.M. Veguellina",
+    "municipio": "Villarejo de Órbigo",
+    "provincia": "León",
+    "lat": 42.4378813,
+    "lon": -5.8773049,
+    "partidos": 54,
+    "aproximada": true
+  },
+  {
+    "id": 3368,
+    "nombre": "C.M. San Andrés 1.1",
+    "municipio": "Soria",
+    "provincia": "Soria",
+    "lat": 41.7627763,
+    "lon": -2.477349,
+    "partidos": 54,
+    "aproximada": true
+  },
+  {
+    "id": 8671,
+    "nombre": "POLIDEPORTIVO MUNICIPAL DE LOS SANTOS DE MAIMONA CIPRIANO TINOCO",
+    "municipio": "Los Santos de Maimona",
+    "provincia": "Badajoz",
+    "lat": 38.4461702,
+    "lon": -6.3809862,
+    "partidos": 54,
+    "aproximada": true
+  },
+  {
+    "id": 8749,
+    "nombre": "MUNICIPAL SERGIO TREJO (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4593467,
+    "lon": -6.3763697,
+    "partidos": 54,
+    "aproximada": true
+  },
+  {
+    "id": 3338,
+    "nombre": "C.M. Los Llanos 1.1",
+    "municipio": "El Espinar",
+    "provincia": "Segovia",
+    "lat": 40.7221306,
+    "lon": -4.2566426,
+    "partidos": 53,
+    "aproximada": true
+  },
+  {
+    "id": 12934,
+    "nombre": "PABELLON MUNICIPAL DE ALMARAZ",
+    "municipio": "Almaraz",
+    "provincia": "Cáceres",
+    "lat": 39.8109695,
+    "lon": -5.6745325,
+    "partidos": 53,
+    "aproximada": true
+  },
+  {
+    "id": 3257,
+    "nombre": "C.M. José María Santamaría Ausín 1.1",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3452904,
+    "lon": -3.722999,
+    "partidos": 52,
+    "aproximada": true
+  },
+  {
+    "id": 3541,
+    "nombre": "Nuevo Recreo Industrial 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6159149,
+    "lon": -5.5552072,
+    "partidos": 52,
+    "aproximada": true
+  },
+  {
+    "id": 5014,
+    "nombre": "Salesianos Don Bosco 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6459496,
+    "lon": -4.7033594,
+    "partidos": 52,
+    "aproximada": true
+  },
+  {
+    "id": 8401,
+    "nombre": "MUNICIPAL DE VALDELACALZADA",
+    "municipio": "Valdelacalzada",
+    "provincia": "Badajoz",
+    "lat": 38.890966,
+    "lon": -6.6963391,
+    "partidos": 52,
+    "aproximada": true
+  },
+  {
+    "id": 12831,
+    "nombre": "PABELLÓN MUNICIPAL DE GUAREÑA",
+    "municipio": "Guareña",
+    "provincia": "Badajoz",
+    "lat": 38.8576658,
+    "lon": -6.1107153,
+    "partidos": 52,
+    "aproximada": true
+  },
+  {
+    "id": 3058,
+    "nombre": "C.M. Villablino",
+    "municipio": "Villablino",
+    "provincia": "León",
+    "lat": 42.937926,
+    "lon": -6.324474,
+    "partidos": 51,
+    "aproximada": true
+  },
+  {
+    "id": 3430,
+    "nombre": "C.M. Valorio 2.1",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 51,
+    "aproximada": true
+  },
+  {
+    "id": 3204,
+    "nombre": "C.M. Parque de Canterac",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6337741,
+    "lon": -4.7166761,
+    "partidos": 50,
+    "aproximada": true
+  },
+  {
+    "id": 3451,
+    "nombre": "C.D. Colegio Nuestra Señora del Pilar 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6101715,
+    "lon": -4.7601559,
+    "partidos": 50,
+    "aproximada": true
+  },
+  {
+    "id": 3465,
+    "nombre": "Area D. de Puente Castro 3.2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 50,
+    "aproximada": true
+  },
+  {
+    "id": 70,
+    "nombre": "Anexos Estadio Helmántico - Pistas Municipales",
+    "municipio": "Villares de la Reina",
+    "provincia": "Salamanca",
+    "lat": 40.995508,
+    "lon": -5.6650365,
+    "partidos": 49,
+    "aproximada": true
+  },
+  {
+    "id": 3248,
+    "nombre": "C.M. Pallafría 8",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3679227,
+    "lon": -3.6239102,
+    "partidos": 49,
+    "aproximada": true
+  },
+  {
+    "id": 3426,
+    "nombre": "C.M. Valorio 2.2",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5088727,
+    "lon": -5.755959,
+    "partidos": 49,
+    "aproximada": true
+  },
+  {
+    "id": 8679,
+    "nombre": "COLEGIO TOMILLAR DE BADAJOZ",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8501358,
+    "lon": -6.9763378,
+    "partidos": 49,
+    "aproximada": true
+  },
+  {
+    "id": 3214,
+    "nombre": "C.M. Pallafría 6",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3679227,
+    "lon": -3.6239102,
+    "partidos": 48,
+    "aproximada": true
+  },
+  {
+    "id": 5159,
+    "nombre": "ESTADIO MUNICIPAL DE MONTIJO EMILIO MACARRO RODRIGUEZ",
+    "municipio": "Montijo",
+    "provincia": "Badajoz",
+    "lat": 38.9102617,
+    "lon": -6.6068498,
+    "partidos": 48,
+    "aproximada": true
+  },
+  {
+    "id": 1065,
+    "nombre": "C.M. Coca",
+    "municipio": "Coca",
+    "provincia": "Segovia",
+    "lat": 41.2073243,
+    "lon": -4.5200887,
+    "partidos": 47,
+    "aproximada": true
+  },
+  {
+    "id": 3410,
+    "nombre": "C.M. Arévalo 1.1",
+    "municipio": "Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0558185,
+    "lon": -4.7165222,
+    "partidos": 47,
+    "aproximada": true
+  },
+  {
+    "id": 8402,
+    "nombre": "MUNICIPAL DE LOBON SAN BLAS",
+    "municipio": "Lobón",
+    "provincia": "Badajoz",
+    "lat": 38.8424049,
+    "lon": -6.6177481,
+    "partidos": 47,
+    "aproximada": true
+  },
+  {
+    "id": 3298,
+    "nombre": "C.M. San Telmo 1.1",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9983473,
+    "lon": -4.5176671,
+    "partidos": 46,
+    "aproximada": true
+  },
+  {
+    "id": 8405,
+    "nombre": "MUNICIPAL DE PUEBLONUEVO DEL GUADIANA ANTONIO AMAYA",
+    "municipio": "Pueblonuevo del Guadiana",
+    "provincia": "Badajoz",
+    "lat": 38.9238155,
+    "lon": -6.758554,
+    "partidos": 46,
+    "aproximada": true
+  },
+  {
+    "id": 3294,
+    "nombre": "C.M. Isla Dos Aguas C",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9998619,
+    "lon": -4.5343001,
+    "partidos": 45,
+    "aproximada": true
+  },
+  {
+    "id": 8762,
+    "nombre": "CAMPO VICENTE DEL BOSQUE (MALPARTIDA DE CÁCERES)",
+    "municipio": "Malpartida de Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4408135,
+    "lon": -6.5098793,
+    "partidos": 45,
+    "aproximada": true
+  },
+  {
+    "id": 9102,
+    "nombre": "POLIDEPORTIVO MUNICIPAL DE ORELLANA LA VIEJA",
+    "municipio": "Orellana la Vieja",
+    "provincia": "Badajoz",
+    "lat": 39.0117826,
+    "lon": -5.5388692,
+    "partidos": 45,
+    "aproximada": true
+  },
+  {
+    "id": 9270,
+    "nombre": "MUNICIPAL DE BERLANGA",
+    "municipio": "Berlanga",
+    "provincia": "Badajoz",
+    "lat": 38.2777131,
+    "lon": -5.825114,
+    "partidos": 45,
+    "aproximada": true
+  },
+  {
+    "id": 3277,
+    "nombre": "C.M. Veguellina",
+    "municipio": "Villarejo de Órbigo",
+    "provincia": "León",
+    "lat": 42.4378813,
+    "lon": -5.8773049,
+    "partidos": 44,
+    "aproximada": true
+  },
+  {
+    "id": 8397,
+    "nombre": "MUNICIPAL DE MEDELLIN JUAN ANTONIO MUÑOZ",
+    "municipio": "Medellín",
+    "provincia": "Badajoz",
+    "lat": 38.961172,
+    "lon": -5.9622701,
+    "partidos": 44,
+    "aproximada": true
+  },
+  {
+    "id": 3219,
+    "nombre": "C.M. Sergio Asenjo 1",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0147223,
+    "lon": -4.5251094,
+    "partidos": 43,
+    "aproximada": true
+  },
+  {
+    "id": 3428,
+    "nombre": "C.M. Alonso Pimentel 1.2",
+    "municipio": "Benavente",
+    "provincia": "Zamora",
+    "lat": 42.016047,
+    "lon": -5.675563,
+    "partidos": 43,
+    "aproximada": true
+  },
+  {
+    "id": 18268,
+    "nombre": "P.M. Lazarillo de Tormes",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9548813,
+    "lon": -5.7017549,
+    "partidos": 43,
+    "aproximada": true
+  },
+  {
+    "id": 3216,
+    "nombre": "C.M. Ramón Martínez 3",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 42,
+    "aproximada": true
+  },
+  {
+    "id": 5015,
+    "nombre": "Anexos E.M. Ruta de la Plata 1.1",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.4866798,
+    "lon": -5.7477956,
+    "partidos": 42,
+    "aproximada": true
+  },
+  {
+    "id": 3135,
+    "nombre": "C.M. Santa Clara",
+    "municipio": "Cuéllar",
+    "provincia": "Segovia",
+    "lat": 41.3929664,
+    "lon": -4.3082056,
+    "partidos": 41,
+    "aproximada": true
+  },
+  {
+    "id": 3209,
+    "nombre": "Anexos E.M. José Zorrilla 4",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6450907,
+    "lon": -4.7637779,
+    "partidos": 41,
+    "aproximada": true
+  },
+  {
+    "id": 3268,
+    "nombre": "Olímpico de León 1.1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6356442,
+    "lon": -5.6011696,
+    "partidos": 40,
+    "aproximada": true
+  },
+  {
+    "id": 3460,
+    "nombre": "C.M. San Andrés 1.2",
+    "municipio": "Soria",
+    "provincia": "Soria",
+    "lat": 41.7627763,
+    "lon": -2.477349,
+    "partidos": 40,
+    "aproximada": true
+  },
+  {
+    "id": 3186,
+    "nombre": "C.M. Flores del Sil 1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5417274,
+    "lon": -6.6185018,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3212,
+    "nombre": "C.M. El Portero",
+    "municipio": "Alfoz de Quintanadueñas",
+    "provincia": "Burgos",
+    "lat": 42.3833008,
+    "lon": -3.7333329,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3258,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 2.A",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3434,
+    "nombre": "Aero Club",
+    "municipio": "Valverde de la Virgen",
+    "provincia": "León",
+    "lat": 42.5800451,
+    "lon": -5.6358857,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3454,
+    "nombre": "C.M. La Cañada 1.1",
+    "municipio": "Peñafiel",
+    "provincia": "Valladolid",
+    "lat": 41.5943166,
+    "lon": -4.1286888,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3569,
+    "nombre": "Anexos E.M. Ruta de la Plata 2",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.4866798,
+    "lon": -5.7477956,
+    "partidos": 39,
+    "aproximada": true
+  },
+  {
+    "id": 3088,
+    "nombre": "C.M. El Pontón",
+    "municipio": "San Leonardo de Yagüe",
+    "provincia": "Soria",
+    "lat": 41.8386849,
+    "lon": -3.0656158,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 3182,
+    "nombre": "Anexo C.M. Eugenio Galáz",
+    "municipio": "Villarcayo de Merindad de Castilla la Vieja",
+    "provincia": "Burgos",
+    "lat": 42.9425224,
+    "lon": -3.5704565,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 3256,
+    "nombre": "C.M. Pallafría 9",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3679227,
+    "lon": -3.6239102,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 3334,
+    "nombre": "C.M. Santa Clara 1.1",
+    "municipio": "Cuéllar",
+    "provincia": "Segovia",
+    "lat": 41.3929664,
+    "lon": -4.3082056,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 5129,
+    "nombre": "C.M. Cigales",
+    "municipio": "Cigales",
+    "provincia": "Valladolid",
+    "lat": 41.7585294,
+    "lon": -4.7084602,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 5382,
+    "nombre": "MUNICIPAL DE FREGENAL DE LA SIERRA JOSE MARIA MONTERO",
+    "municipio": "Fregenal de la Sierra",
+    "provincia": "Badajoz",
+    "lat": 38.1602144,
+    "lon": -6.6567739,
+    "partidos": 38,
+    "aproximada": true
+  },
+  {
+    "id": 3386,
+    "nombre": "Anexos E.M. José Zorrilla 4.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6450907,
+    "lon": -4.7637779,
+    "partidos": 37,
+    "aproximada": true
+  },
+  {
+    "id": 3462,
+    "nombre": "Anexo El Arlanza 1",
+    "municipio": "Lerma",
+    "provincia": "Burgos",
+    "lat": 42.0289063,
+    "lon": -3.7582476,
+    "partidos": 37,
+    "aproximada": true
+  },
+  {
+    "id": 3466,
+    "nombre": "C.M. El Plantío 1.1",
+    "municipio": "Villalba de Guardo",
+    "provincia": "Palencia",
+    "lat": 42.7217075,
+    "lon": -4.8248487,
+    "partidos": 37,
+    "aproximada": true
+  },
+  {
+    "id": 8361,
+    "nombre": "MUNICIPAL DE OLIVA DE LA FRONTERA BASILIO SÁNCHEZ",
+    "municipio": "Oliva de la Frontera",
+    "provincia": "Badajoz",
+    "lat": 38.2700379,
+    "lon": -6.9164625,
+    "partidos": 37,
+    "aproximada": true
+  },
+  {
+    "id": 18270,
+    "nombre": "P.M. Pedro Delgado 1.1",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9320855,
+    "lon": -4.0955971,
+    "partidos": 37,
+    "aproximada": true
+  },
+  {
+    "id": 3064,
+    "nombre": "C.M. La Camareta",
+    "municipio": "Guardo",
+    "provincia": "Palencia",
+    "lat": 42.7948527,
+    "lon": -4.848165,
+    "partidos": 36,
+    "aproximada": true
+  },
+  {
+    "id": 3472,
+    "nombre": "Anexos E.M. San Miguel 1.1",
+    "municipio": "Íscar",
+    "provincia": "Valladolid",
+    "lat": 41.3840469,
+    "lon": -4.5196352,
+    "partidos": 36,
+    "aproximada": true
+  },
+  {
+    "id": 3564,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 2.B",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 36,
+    "aproximada": true
+  },
+  {
+    "id": 12964,
+    "nombre": "PABELLÓN MUNICIPAL DE ALBURQUERQUE",
+    "municipio": "Alburquerque",
+    "provincia": "Badajoz",
+    "lat": 39.220452,
+    "lon": -6.9951514,
+    "partidos": 36,
+    "aproximada": true
+  },
+  {
+    "id": 14298,
+    "nombre": "P.M. Lalo García",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6349992,
+    "lon": -4.7662255,
+    "partidos": 36,
+    "aproximada": true
+  },
+  {
+    "id": 3203,
+    "nombre": "Nuevo Recreo Industrial",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6159149,
+    "lon": -5.5552072,
+    "partidos": 35,
+    "aproximada": true
+  },
+  {
+    "id": 3242,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 2",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 35,
+    "aproximada": true
+  },
+  {
+    "id": 8,
+    "nombre": "E.M. Nueva Balastera",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0118248,
+    "lon": -4.5161868,
+    "partidos": 34,
+    "aproximada": true
+  },
+  {
+    "id": 3102,
+    "nombre": "C.M. La Cañada",
+    "municipio": "Peñafiel",
+    "provincia": "Valladolid",
+    "lat": 41.5943166,
+    "lon": -4.1286888,
+    "partidos": 34,
+    "aproximada": true
+  },
+  {
+    "id": 5274,
+    "nombre": "Anexos E.M. Ruta de la Plata 1.2",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.4866798,
+    "lon": -5.7477956,
+    "partidos": 34,
+    "aproximada": true
+  },
+  {
+    "id": 5383,
+    "nombre": "MUNICIPAL DE GUADIANA DEL CAUDILLO ERNESTO SANCHEZ MILLAN",
+    "municipio": "Guadiana",
+    "provincia": "Badajoz",
+    "lat": 38.9238497,
+    "lon": -6.6874081,
+    "partidos": 34,
+    "aproximada": true
+  },
+  {
+    "id": 14380,
+    "nombre": "P.M. La Bañeza",
+    "municipio": "La Bañeza",
+    "provincia": "León",
+    "lat": 42.3070591,
+    "lon": -5.8949836,
+    "partidos": 34,
+    "aproximada": true
+  },
+  {
+    "id": 3324,
+    "nombre": "C.M. Anexos Reina Sofía 1.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9467135,
+    "lon": -5.6660959,
+    "partidos": 33,
+    "aproximada": true
+  },
+  {
+    "id": 3438,
+    "nombre": "C.M. La Edrada",
+    "municipio": "Cacabelos",
+    "provincia": "León",
+    "lat": 42.6102596,
+    "lon": -6.7270614,
+    "partidos": 33,
+    "aproximada": true
+  },
+  {
+    "id": 3516,
+    "nombre": "C.M. Flores del Sil 2.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5417274,
+    "lon": -6.6185018,
+    "partidos": 33,
+    "aproximada": true
+  },
+  {
+    "id": 3146,
+    "nombre": "C.M. Fabero",
+    "municipio": "Fabero",
+    "provincia": "León",
+    "lat": 42.769842,
+    "lon": -6.6308043,
+    "partidos": 32,
+    "aproximada": true
+  },
+  {
+    "id": 3299,
+    "nombre": "C.M. La Camareta 1.1",
+    "municipio": "Guardo",
+    "provincia": "Palencia",
+    "lat": 42.7948527,
+    "lon": -4.848165,
+    "partidos": 32,
+    "aproximada": true
+  },
+  {
+    "id": 3440,
+    "nombre": "C.M. Compostilla Vicente del Bosque 1.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5636486,
+    "lon": -6.5966946,
+    "partidos": 32,
+    "aproximada": true
+  },
+  {
+    "id": 78,
+    "nombre": "C.M. El Burgo",
+    "municipio": "Turégano",
+    "provincia": "Segovia",
+    "lat": 41.1649376,
+    "lon": -4.0136016,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 3176,
+    "nombre": "C.M. La Palomera 2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 3267,
+    "nombre": "C.M. La Palomera 2.1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 3289,
+    "nombre": "C.M. Isla Dos Aguas B",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9998619,
+    "lon": -4.5343001,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 3319,
+    "nombre": "C.M. Justo Sánchez Paraíso 1.2",
+    "municipio": "Carbajosa de la Sagrada",
+    "provincia": "Salamanca",
+    "lat": 40.9313397,
+    "lon": -5.6466544,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 12890,
+    "nombre": "PABELLÓN MUNICIPAL DE LA PARRA",
+    "municipio": "La Parra",
+    "provincia": "Badajoz",
+    "lat": 38.5242484,
+    "lon": -6.6232804,
+    "partidos": 31,
+    "aproximada": true
+  },
+  {
+    "id": 3187,
+    "nombre": "Jesuitas 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6165797,
+    "lon": -5.5608353,
+    "partidos": 30,
+    "aproximada": true
+  },
+  {
+    "id": 3854,
+    "nombre": "MUNICIPAL DE FUENTE DE CANTOS FRANCISCO DE ZURBARAN",
+    "municipio": "Fuente de Cantos",
+    "provincia": "Badajoz",
+    "lat": 38.2501888,
+    "lon": -6.2980969,
+    "partidos": 30,
+    "aproximada": true
+  },
+  {
+    "id": 18325,
+    "nombre": "P.M. Pedro Delgado 1.2",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9320855,
+    "lon": -4.0955971,
+    "partidos": 30,
+    "aproximada": true
+  },
+  {
+    "id": 3065,
+    "nombre": "C.M.D. Alberto Fernández",
+    "municipio": "Aguilar de Campoo",
+    "provincia": "Palencia",
+    "lat": 42.7894745,
+    "lon": -4.257637,
+    "partidos": 29,
+    "aproximada": true
+  },
+  {
+    "id": 3104,
+    "nombre": "C.M. El Tomillo",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.659785,
+    "lon": -4.7005972,
+    "partidos": 29,
+    "aproximada": true
+  },
+  {
+    "id": 3133,
+    "nombre": "C.M. San Miguel de Ayllón",
+    "municipio": "Ayllón",
+    "provincia": "Segovia",
+    "lat": 41.4198031,
+    "lon": -3.3813614,
+    "partidos": 29,
+    "aproximada": true
+  },
+  {
+    "id": 3243,
+    "nombre": "C.M. El Arlanza",
+    "municipio": "Lerma",
+    "provincia": "Burgos",
+    "lat": 42.0289063,
+    "lon": -3.7582476,
+    "partidos": 29,
+    "aproximada": true
+  },
+  {
+    "id": 3552,
+    "nombre": "Casa de Asturias 1.1",
+    "municipio": "Villaquilambre",
+    "provincia": "León",
+    "lat": 42.6369999,
+    "lon": -5.5636367,
+    "partidos": 29,
+    "aproximada": true
+  },
+  {
+    "id": 3094,
+    "nombre": "C.M. La Serna",
+    "municipio": "La Pedraja de Portillo",
+    "provincia": "Valladolid",
+    "lat": 41.4673781,
+    "lon": -4.6443604,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3155,
+    "nombre": "E.M. San Miguel",
+    "municipio": "Íscar",
+    "provincia": "Valladolid",
+    "lat": 41.3840469,
+    "lon": -4.5196352,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3192,
+    "nombre": "C.M. El Plantío 1",
+    "municipio": "Zaratán",
+    "provincia": "Valladolid",
+    "lat": 41.6620521,
+    "lon": -4.7803211,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3211,
+    "nombre": "Colegio Salesianos",
+    "municipio": "Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0549672,
+    "lon": -4.7189407,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3237,
+    "nombre": "C.M. La Arboleda 1.2",
+    "municipio": "Almazán",
+    "provincia": "Soria",
+    "lat": 41.488433,
+    "lon": -2.5399442,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3301,
+    "nombre": "C.M. Sergio Asenjo 1.2",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0147223,
+    "lon": -4.5251094,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 3411,
+    "nombre": "C.M. Arévalo 1.2",
+    "municipio": "Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0558185,
+    "lon": -4.7165222,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 5162,
+    "nombre": "MUNICIPAL DE VILLAFRANCA DE LOS BARROS",
+    "municipio": "Villafranca de los Barros",
+    "provincia": "Badajoz",
+    "lat": 38.5612529,
+    "lon": -6.3264931,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 8687,
+    "nombre": "MUNICIPAL DE DON BENITO CELESTINO MERA",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9639861,
+    "lon": -5.8659059,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 9268,
+    "nombre": "MUNICIPAL DE SEGURA DE LEON FERNANDO REY",
+    "municipio": "Segura de León",
+    "provincia": "Badajoz",
+    "lat": 38.1175547,
+    "lon": -6.5198748,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 13543,
+    "nombre": "PABELLON MUNICIPAL LOIDA ZABALA",
+    "municipio": "Losar de la Vera",
+    "provincia": "Cáceres",
+    "lat": 40.1184337,
+    "lon": -5.6077531,
+    "partidos": 28,
+    "aproximada": true
+  },
+  {
+    "id": 11,
+    "nombre": "C.M. La Caldera",
+    "municipio": "Mansilla de las Mulas",
+    "provincia": "León",
+    "lat": 42.5037937,
+    "lon": -5.406888,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 3081,
+    "nombre": "C.M. El Lomo",
+    "municipio": "Covaleda",
+    "provincia": "Soria",
+    "lat": 41.9275367,
+    "lon": -2.8822621,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 3336,
+    "nombre": "C.M. La Mina 1.1",
+    "municipio": "Palazuelos de Eresma",
+    "provincia": "Segovia",
+    "lat": 40.927794,
+    "lon": -4.0555697,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 3497,
+    "nombre": "C.M. La Mina 1.2",
+    "municipio": "Palazuelos de Eresma",
+    "provincia": "Segovia",
+    "lat": 40.927794,
+    "lon": -4.0555697,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 9326,
+    "nombre": "MUNICIPAL DE LOBÓN SAN BLAS",
+    "municipio": "Lobón",
+    "provincia": "Badajoz",
+    "lat": 38.8424049,
+    "lon": -6.6177481,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 12633,
+    "nombre": "ESTADIO MUNICIPAL VILLANOVENSE",
+    "municipio": "Villanueva de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.9747629,
+    "lon": -5.786288,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 14277,
+    "nombre": "Pistas M.Juan Carlos Higuero",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 23271,
+    "nombre": "COLEGIO SALESIANOS DE BADAJOZ PISTAS",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.868864,
+    "lon": -6.9811391,
+    "partidos": 27,
+    "aproximada": true
+  },
+  {
+    "id": 3215,
+    "nombre": "C.M.D. Bañeza",
+    "municipio": "La Bañeza",
+    "provincia": "León",
+    "lat": 42.3070591,
+    "lon": -5.8949836,
+    "partidos": 26,
+    "aproximada": true
+  },
+  {
+    "id": 3254,
+    "nombre": "C.M. José María Santamaría Ausín 1.2",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3452904,
+    "lon": -3.722999,
+    "partidos": 26,
+    "aproximada": true
+  },
+  {
+    "id": 3321,
+    "nombre": "C.M. Vicente del Bosque de Salamanca 1.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9782453,
+    "lon": -5.6474969,
+    "partidos": 26,
+    "aproximada": true
+  },
+  {
+    "id": 7,
+    "nombre": "C.M. Los Barreros",
+    "municipio": "Villaralbo",
+    "provincia": "Zamora",
+    "lat": 41.4921246,
+    "lon": -5.6790139,
+    "partidos": 25,
+    "aproximada": true
+  },
+  {
+    "id": 3246,
+    "nombre": "Anexo C.M. Eugenio Galáz 2",
+    "municipio": "Villarcayo de Merindad de Castilla la Vieja",
+    "provincia": "Burgos",
+    "lat": 42.9425224,
+    "lon": -3.5704565,
+    "partidos": 25,
+    "aproximada": true
+  },
+  {
+    "id": 3555,
+    "nombre": "C.M. La Ruquela",
+    "municipio": "Villafranca del Bierzo",
+    "provincia": "León",
+    "lat": 42.6053823,
+    "lon": -6.8166587,
+    "partidos": 25,
+    "aproximada": true
+  },
+  {
+    "id": 8370,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 4-1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 25,
+    "aproximada": true
+  },
+  {
+    "id": 8389,
+    "nombre": "MUNICIPAL DE SAN VICENTE DE ALCANTARA",
+    "municipio": "San Vicente de Alcántara",
+    "provincia": "Badajoz",
+    "lat": 39.3694486,
+    "lon": -7.122912,
+    "partidos": 25,
+    "aproximada": true
+  },
+  {
+    "id": 3143,
+    "nombre": "C.M. La Edrada",
+    "municipio": "Cacabelos",
+    "provincia": "León",
+    "lat": 42.6102596,
+    "lon": -6.7270614,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 3292,
+    "nombre": "C.M. Isla Dos Aguas D",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9998619,
+    "lon": -4.5343001,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 3322,
+    "nombre": "C.M. Alfonso San Casto 1.2",
+    "municipio": "Santa Marta de Tormes",
+    "provincia": "Salamanca",
+    "lat": 40.9455702,
+    "lon": -5.6249794,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 8379,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 3-1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 15530,
+    "nombre": "P.M. Cabezón de Pisuerga",
+    "municipio": "Cabezón de Pisuerga",
+    "provincia": "Valladolid",
+    "lat": 41.7412403,
+    "lon": -4.6463044,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 18354,
+    "nombre": "C.E. Universidad Laboral de Zamora",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5156031,
+    "lon": -5.7341954,
+    "partidos": 24,
+    "aproximada": true
+  },
+  {
+    "id": 3259,
+    "nombre": "Anexo C.M. Juan Carlos Higuero 1.B",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6662407,
+    "lon": -3.6990058,
+    "partidos": 23,
+    "aproximada": true
+  },
+  {
+    "id": 3280,
+    "nombre": "C.M. Ramón Martínez 3.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 23,
+    "aproximada": true
+  },
+  {
+    "id": 3380,
+    "nombre": "C.M. Jose Luis Saso 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6406146,
+    "lon": -4.7689167,
+    "partidos": 23,
+    "aproximada": true
+  },
+  {
+    "id": 16031,
+    "nombre": "P.M. Pedro Delgado",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9320855,
+    "lon": -4.0955971,
+    "partidos": 23,
+    "aproximada": true
+  },
+  {
+    "id": 8371,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 3-2 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 22,
+    "aproximada": true
+  },
+  {
+    "id": 3057,
+    "nombre": "C.M. El Campón",
+    "municipio": "Toreno",
+    "provincia": "León",
+    "lat": 42.6945222,
+    "lon": -6.5270636,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 3112,
+    "nombre": "C.M. Nuevo Virgilio Urquijo",
+    "municipio": "Trespaderne",
+    "provincia": "Burgos",
+    "lat": 42.8053013,
+    "lon": -3.3792812,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 3233,
+    "nombre": "C.M. Las Campas",
+    "municipio": "Aguilar de Campoo",
+    "provincia": "Palencia",
+    "lat": 42.786111,
+    "lon": -4.2564173,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 3325,
+    "nombre": "C.M. Rosa Colorado 1.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9818408,
+    "lon": -5.6622818,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 3512,
+    "nombre": "C.M. Puente Castro 2.2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 8390,
+    "nombre": "CAMPO FEDERATIVO DE SAN ROQUE 1",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8782454,
+    "lon": -6.9472081,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 8756,
+    "nombre": "MUNICIPAL DE ALANGE",
+    "municipio": "Alange",
+    "provincia": "Badajoz",
+    "lat": 38.7881825,
+    "lon": -6.2442158,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 12827,
+    "nombre": "PABELLÓN MUNICIPAL DE CALAMONTE MIGUEL PERIAÑEZ",
+    "municipio": "Calamonte",
+    "provincia": "Badajoz",
+    "lat": 38.8840821,
+    "lon": -6.3826843,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 15394,
+    "nombre": "C.M. El Prado",
+    "municipio": "Santovenia de Pisuerga",
+    "provincia": "Valladolid",
+    "lat": 41.6873528,
+    "lon": -4.6904053,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 15521,
+    "nombre": "Aero Club",
+    "municipio": "Valverde de la Virgen",
+    "provincia": "León",
+    "lat": 42.5800451,
+    "lon": -5.6358857,
+    "partidos": 21,
+    "aproximada": true
+  },
+  {
+    "id": 1060,
+    "nombre": "C.M. San Juan",
+    "municipio": "Garray",
+    "provincia": "Soria",
+    "lat": 41.8176905,
+    "lon": -2.4494351,
+    "partidos": 20,
+    "aproximada": true
+  },
+  {
+    "id": 3501,
+    "nombre": "C.M. Fuentesnuevas 2.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.568741,
+    "lon": -6.6408807,
+    "partidos": 20,
+    "aproximada": true
+  },
+  {
+    "id": 3554,
+    "nombre": "C.M. Villablino",
+    "municipio": "Villablino",
+    "provincia": "León",
+    "lat": 42.937926,
+    "lon": -6.324474,
+    "partidos": 20,
+    "aproximada": true
+  },
+  {
+    "id": 13290,
+    "nombre": "ANEXO ESTADIO VILLANOVENSE",
+    "municipio": "Villanueva de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.9747629,
+    "lon": -5.786288,
+    "partidos": 20,
+    "aproximada": true
+  },
+  {
+    "id": 18269,
+    "nombre": "P.M. Chelva",
+    "municipio": "Aranda de Duero",
+    "provincia": "Burgos",
+    "lat": 41.6599801,
+    "lon": -3.6881874,
+    "partidos": 20,
+    "aproximada": true
+  },
+  {
+    "id": 14,
+    "nombre": "C.M. Jesús Esteban Rodríguez 1",
+    "municipio": "Bembibre",
+    "provincia": "León",
+    "lat": 42.6122418,
+    "lon": -6.4232344,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3232,
+    "nombre": "C.M. Ramón Martínez 2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3262,
+    "nombre": "C.M. San Amaro 1.1",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3428158,
+    "lon": -3.7240399,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3263,
+    "nombre": "C.M. San Amaro 1.2",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3428158,
+    "lon": -3.7240399,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3439,
+    "nombre": "C.M. Fabero",
+    "municipio": "Fabero",
+    "provincia": "León",
+    "lat": 42.769842,
+    "lon": -6.6308043,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3533,
+    "nombre": "C.M. El Campón",
+    "municipio": "Toreno",
+    "provincia": "León",
+    "lat": 42.6945222,
+    "lon": -6.5270636,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 8367,
+    "nombre": "CAMPO FEDERATIVO DE SAN ROQUE 3",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8782454,
+    "lon": -6.9472081,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 12168,
+    "nombre": "ESTADIO FRANCISCO DE LA HERA",
+    "municipio": "Almendralejo",
+    "provincia": "Badajoz",
+    "lat": 38.6843749,
+    "lon": -6.4145779,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 12169,
+    "nombre": "ESTADIO PRINCIPE FELIPE DE CÁCERES",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4871109,
+    "lon": -6.4123545,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 12190,
+    "nombre": "LA ISLA (CORIA)",
+    "municipio": "Coria",
+    "provincia": "Cáceres",
+    "lat": 39.9796435,
+    "lon": -6.5338001,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 12939,
+    "nombre": "PABELLON MUNICIPAL DE TORREJONCILLO",
+    "municipio": "Torrejoncillo",
+    "provincia": "Cáceres",
+    "lat": 39.8896396,
+    "lon": -6.4683318,
+    "partidos": 19,
+    "aproximada": true
+  },
+  {
+    "id": 3261,
+    "nombre": "Anexo C.M. Eugenio Galáz 1",
+    "municipio": "Villarcayo de Merindad de Castilla la Vieja",
+    "provincia": "Burgos",
+    "lat": 42.9425224,
+    "lon": -3.5704565,
+    "partidos": 18,
+    "aproximada": true
+  },
+  {
+    "id": 3519,
+    "nombre": "C.M. Pan y Guindas 1.2",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 42.0102722,
+    "lon": -4.5138957,
+    "partidos": 18,
+    "aproximada": true
+  },
+  {
+    "id": 8368,
+    "nombre": "CAMPO F-8 SAN ROQUE",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8782454,
+    "lon": -6.9472081,
+    "partidos": 18,
+    "aproximada": true
+  },
+  {
+    "id": 13,
+    "nombre": "Area D. de Puente Castro 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 3238,
+    "nombre": "C.M. El Pontón",
+    "municipio": "San Leonardo de Yagüe",
+    "provincia": "Soria",
+    "lat": 41.8386849,
+    "lon": -3.0656158,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 3445,
+    "nombre": "C.M. Ángel Pérez Huerta 2.1",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 3546,
+    "nombre": "C.M. El Pinar 2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.5859987,
+    "lon": -4.7575075,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 5164,
+    "nombre": "CIUDAD DEPORTIVA DE JEREZ DE LOS CABALLEROS MANUEL CALZADO",
+    "municipio": "Jerez de los Caballeros",
+    "provincia": "Badajoz",
+    "lat": 38.3268274,
+    "lon": -6.7594664,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 8356,
+    "nombre": "POLIDEPORTIVO ANTONIO SORIA (JARANDILLA DE LA VERA)",
+    "municipio": "Jarandilla de la Vera",
+    "provincia": "Cáceres",
+    "lat": 40.1310405,
+    "lon": -5.6611439,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 8377,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 4-2 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 8400,
+    "nombre": "MUNICIPAL DE GUADIANA DEL CAUDILLO ERNESTO SANCHEZ MILLAN",
+    "municipio": "Guadiana",
+    "provincia": "Badajoz",
+    "lat": 38.9238497,
+    "lon": -6.6874081,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 8690,
+    "nombre": "CAMPO FEDERATIVO DE SAN ROQUE 2",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8782454,
+    "lon": -6.9472081,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 11820,
+    "nombre": "NUEVO VIVERO",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8589147,
+    "lon": -7.0061155,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 13441,
+    "nombre": "MUNICIPAL DE DON BENITO VICENTE SANZ",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9627335,
+    "lon": -5.8656861,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 13524,
+    "nombre": "Casa de Asturias 1.2",
+    "municipio": "Villaquilambre",
+    "provincia": "León",
+    "lat": 42.6369999,
+    "lon": -5.5636367,
+    "partidos": 17,
+    "aproximada": true
+  },
+  {
+    "id": 17,
+    "nombre": "C.M. Francisco Mateos",
+    "municipio": "Ciudad Rodrigo",
+    "provincia": "Salamanca",
+    "lat": 40.6056722,
+    "lon": -6.5240295,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 1061,
+    "nombre": "C.M. El Soto",
+    "municipio": "Villarcayo de Merindad de Castilla la Vieja",
+    "provincia": "Burgos",
+    "lat": 42.9420298,
+    "lon": -3.5717436,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 3111,
+    "nombre": "C.M. Los Robles",
+    "municipio": "Merindad de Montija",
+    "provincia": "Burgos",
+    "lat": 43.0720323,
+    "lon": -3.4694177,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 3284,
+    "nombre": "C.M. La Palomera 2.2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 3489,
+    "nombre": "C.M. La Salud 1.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 5275,
+    "nombre": "C.M. La Caldera 1.1",
+    "municipio": "Mansilla de las Mulas",
+    "provincia": "León",
+    "lat": 42.5037937,
+    "lon": -5.406888,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 5385,
+    "nombre": "C.M. El Lomo 1.1",
+    "municipio": "Covaleda",
+    "provincia": "Soria",
+    "lat": 41.9275367,
+    "lon": -2.8822621,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 13034,
+    "nombre": "FEDERACION DE BADAJOZ LA GRANADILLA",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8619931,
+    "lon": -7.0037289,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 16034,
+    "nombre": "C.M. La Ruquela",
+    "municipio": "Villafranca del Bierzo",
+    "provincia": "León",
+    "lat": 42.6053823,
+    "lon": -6.8166587,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 18304,
+    "nombre": "P.M. José Hernández Macías",
+    "municipio": "Morales del Vino",
+    "provincia": "Zamora",
+    "lat": 41.4444817,
+    "lon": -5.7318463,
+    "partidos": 16,
+    "aproximada": true
+  },
+  {
+    "id": 3,
+    "nombre": "C.M. Diego Dávila Álvarez",
+    "municipio": "Briviesca",
+    "provincia": "Burgos",
+    "lat": 42.5511752,
+    "lon": -3.3277563,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 1063,
+    "nombre": "C.M. El Calvario",
+    "municipio": "Belorado",
+    "provincia": "Burgos",
+    "lat": 42.4167735,
+    "lon": -3.197014,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 1075,
+    "nombre": "C.M. La Llanera",
+    "municipio": "La Bañeza",
+    "provincia": "León",
+    "lat": 42.2916788,
+    "lon": -5.9039981,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3030,
+    "nombre": "P.M. Arévalo",
+    "municipio": "Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0558185,
+    "lon": -4.7165222,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3048,
+    "nombre": "C.M. La Mata",
+    "municipio": "Toral de los Vados",
+    "provincia": "León",
+    "lat": 42.5454762,
+    "lon": -6.7727937,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3052,
+    "nombre": "C.M. Luis del Olmo",
+    "municipio": "Vega de Espinareda",
+    "provincia": "León",
+    "lat": 42.7260729,
+    "lon": -6.6598748,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3100,
+    "nombre": "Fuente de la Mora",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.657415,
+    "lon": -4.6774776,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3132,
+    "nombre": "C.M. La Vega de Cabezuela",
+    "municipio": "Cabezuela",
+    "provincia": "Segovia",
+    "lat": 41.2382813,
+    "lon": -3.9273389,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3142,
+    "nombre": "C.M. El Humeral",
+    "municipio": "Castrocalbón",
+    "provincia": "León",
+    "lat": 42.1920264,
+    "lon": -5.9804986,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3264,
+    "nombre": "C.M. San Amaro 2",
+    "municipio": "Burgos",
+    "provincia": "Burgos",
+    "lat": 42.3428158,
+    "lon": -3.7240399,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 8763,
+    "nombre": "CIUDAD DEPORTIVA DE JEREZ DE LOS CABALLEROS MANUEL CALZADO",
+    "municipio": "Jerez de los Caballeros",
+    "provincia": "Badajoz",
+    "lat": 38.3268274,
+    "lon": -6.7594664,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 14278,
+    "nombre": "Anexos E.M. San Miguel",
+    "municipio": "Íscar",
+    "provincia": "Valladolid",
+    "lat": 41.3840469,
+    "lon": -4.5196352,
+    "partidos": 15,
+    "aproximada": true
+  },
+  {
+    "id": 3085,
+    "nombre": "C.M. Vicente Peña",
+    "municipio": "Navaleno",
+    "provincia": "Soria",
+    "lat": 41.8466286,
+    "lon": -3.0005254,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3148,
+    "nombre": "C.M. Los Cardos",
+    "municipio": "Migueláñez",
+    "provincia": "Segovia",
+    "lat": 41.1268687,
+    "lon": -4.355968,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3150,
+    "nombre": "C.M. El Bardal",
+    "municipio": "Prádena",
+    "provincia": "Segovia",
+    "lat": 41.1277545,
+    "lon": -3.6897155,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3229,
+    "nombre": "C.M. El Pinar 1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.5859987,
+    "lon": -4.7575075,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3305,
+    "nombre": "Las Campas 1.2",
+    "municipio": "Aguilar de Campoo",
+    "provincia": "Palencia",
+    "lat": 42.786111,
+    "lon": -4.2564173,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3364,
+    "nombre": "C.M. La Arboleda 2.1",
+    "municipio": "Almazán",
+    "provincia": "Soria",
+    "lat": 41.488433,
+    "lon": -2.5399442,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 3367,
+    "nombre": "C.M. San Esteban de Gormaz",
+    "municipio": "San Esteban de Gormaz",
+    "provincia": "Soria",
+    "lat": 41.5701489,
+    "lon": -3.1990527,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 5176,
+    "nombre": "PABELLON MUNICIPAL ANTONIO JARA",
+    "municipio": "Navalmoral de la Mata",
+    "provincia": "Cáceres",
+    "lat": 39.8920749,
+    "lon": -5.5354832,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 8592,
+    "nombre": "MUNICIPAL SERGIO TREJO 1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4593467,
+    "lon": -6.3763697,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 8675,
+    "nombre": "ANEXO MUNICIPAL DE MIAJADAS",
+    "municipio": "Miajadas",
+    "provincia": "Cáceres",
+    "lat": 39.1458344,
+    "lon": -5.8994579,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 10917,
+    "nombre": "MUNICIPAL DE OLIVA DE LA FRONTERA BASILIO SÁNCHEZ",
+    "municipio": "Oliva de la Frontera",
+    "provincia": "Badajoz",
+    "lat": 38.2700379,
+    "lon": -6.9164625,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 12731,
+    "nombre": "CAMPO MUNICIPAL MIAJADAS",
+    "municipio": "Miajadas",
+    "provincia": "Cáceres",
+    "lat": 39.1458344,
+    "lon": -5.8994579,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 12749,
+    "nombre": "MUNICIPAL DE FUENLABRADA DE LOS MONTES EL TOMILLAR",
+    "municipio": "Fuenlabrada de los Montes",
+    "provincia": "Badajoz",
+    "lat": 39.1272188,
+    "lon": -4.9386214,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 23246,
+    "nombre": "PABELLON MULTIUSOS TONI PEDRERA",
+    "municipio": "Malpartida de Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4399141,
+    "lon": -6.509965,
+    "partidos": 14,
+    "aproximada": true
+  },
+  {
+    "id": 1041,
+    "nombre": "C.M. Reina Sofía",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9467135,
+    "lon": -5.6660959,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 3036,
+    "nombre": "C.M. Alfredo Somoza",
+    "municipio": "El Barraco",
+    "provincia": "Ávila",
+    "lat": 40.4814253,
+    "lon": -4.6365301,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 3308,
+    "nombre": "C.M. Tori 1.2",
+    "municipio": "Villares de la Reina",
+    "provincia": "Salamanca",
+    "lat": 40.9965065,
+    "lon": -5.6618809,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 3457,
+    "nombre": "Salesianos Don Bosco 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6459496,
+    "lon": -4.7033594,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 3549,
+    "nombre": "C.M. Ángel Pérez Huerta 2.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 8750,
+    "nombre": "MUNICIPAL SERGIO TREJO 2 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4593467,
+    "lon": -6.3763697,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 8765,
+    "nombre": "MUNICIPAL DE BURGUILLOS DEL CERRO LOS CENTENALES",
+    "municipio": "Burguillos del Cerro",
+    "provincia": "Badajoz",
+    "lat": 38.3739365,
+    "lon": -6.5894598,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 12766,
+    "nombre": "PABELLÓN MUNICIPAL DE BADAJOZ ANTONIO DOMINGUEZ",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8657544,
+    "lon": -6.9660973,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 13350,
+    "nombre": "POZO SISO",
+    "municipio": "Valle de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.6919259,
+    "lon": -5.7924413,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 18288,
+    "nombre": "P.M. Pablo Cáceres",
+    "municipio": "Medina del Campo",
+    "provincia": "Valladolid",
+    "lat": 41.2969445,
+    "lon": -4.91317,
+    "partidos": 13,
+    "aproximada": true
+  },
+  {
+    "id": 3162,
+    "nombre": "C.M. Vicente del Bosque de Calvarrasa de Abajo",
+    "municipio": "Calvarrasa de Abajo",
+    "provincia": "Salamanca",
+    "lat": 40.9453975,
+    "lon": -5.5458723,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 3205,
+    "nombre": "C.D. Colegio Nuestra Señora del Pilar",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6101715,
+    "lon": -4.7601559,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 3228,
+    "nombre": "C.M. La Barca",
+    "municipio": "Carracedelo",
+    "provincia": "León",
+    "lat": 42.529059,
+    "lon": -6.7637046,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 3329,
+    "nombre": "C.M. Toñete 1.2",
+    "municipio": "Ciudad Rodrigo",
+    "provincia": "Salamanca",
+    "lat": 40.6109488,
+    "lon": -6.5333564,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 3567,
+    "nombre": "C.M. La Arboleda 2.2",
+    "municipio": "Almazán",
+    "provincia": "Soria",
+    "lat": 41.488433,
+    "lon": -2.5399442,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 4592,
+    "nombre": "C.M. La Bárcena",
+    "municipio": "Cervera de Pisuerga",
+    "provincia": "Palencia",
+    "lat": 42.8721132,
+    "lon": -4.5041255,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 5760,
+    "nombre": "C.M. La Fontoria",
+    "municipio": "Villamontán de la Valduerna",
+    "provincia": "León",
+    "lat": 42.3080691,
+    "lon": -6.0236337,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 12730,
+    "nombre": "MUNICIPAL DE CHELES ANTONIO CORDERO",
+    "municipio": "Cheles",
+    "provincia": "Badajoz",
+    "lat": 38.5161276,
+    "lon": -7.2849806,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 12835,
+    "nombre": "MUNICIPAL DE SALVALEÓN",
+    "municipio": "Salvaleón",
+    "provincia": "Badajoz",
+    "lat": 38.519344,
+    "lon": -6.7838844,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 16030,
+    "nombre": "C.M. Fuentesnuevas 2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.568741,
+    "lon": -6.6408807,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 18759,
+    "nombre": "P.M. de Santa Clara",
+    "municipio": "Cuéllar",
+    "provincia": "Segovia",
+    "lat": 41.3941622,
+    "lon": -4.3094994,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 21888,
+    "nombre": "C.M. Cuatrovientos 2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5569034,
+    "lon": -6.6241356,
+    "partidos": 12,
+    "aproximada": true
+  },
+  {
+    "id": 3183,
+    "nombre": "C.M.D. de Anduva",
+    "municipio": "Miranda de Ebro",
+    "provincia": "Burgos",
+    "lat": 42.6807957,
+    "lon": -2.9354101,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 3333,
+    "nombre": "C.M. Los Pinos 1.1",
+    "municipio": "El Espinar",
+    "provincia": "Segovia",
+    "lat": 40.7096574,
+    "lon": -4.1858612,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 9151,
+    "nombre": "PISTA PARDALERAS DE BADAJOZ",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8718078,
+    "lon": -6.9650252,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 14296,
+    "nombre": "P.M. Manuel Camba",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5032436,
+    "lon": -5.7360765,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 14340,
+    "nombre": "P. Claret",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9456927,
+    "lon": -4.1106056,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 15641,
+    "nombre": "PABELLÓN MULTIUSOS CIUDAD DE CÁCERES",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.460162,
+    "lon": -6.3784032,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 18266,
+    "nombre": "P.M. de Íscar",
+    "municipio": "Íscar",
+    "provincia": "Valladolid",
+    "lat": 41.360931,
+    "lon": -4.5270251,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 18321,
+    "nombre": "P.M. Angel Nieto",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5103646,
+    "lon": -5.7464806,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 23261,
+    "nombre": "PABELLÓN MUNICIPAL DE MÉRIDA LAS ABADIAS",
+    "municipio": "Mérida",
+    "provincia": "Badajoz",
+    "lat": 38.9267632,
+    "lon": -6.3509702,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 23299,
+    "nombre": "PABELLÓN MUNICIPAL DE VALDELACALZADA",
+    "municipio": "Valdelacalzada",
+    "provincia": "Badajoz",
+    "lat": 38.890966,
+    "lon": -6.6963391,
+    "partidos": 11,
+    "aproximada": true
+  },
+  {
+    "id": 1091,
+    "nombre": "C.M. Puente Castro 1",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.5743609,
+    "lon": -5.5626853,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 3190,
+    "nombre": "C.M. Flores del Sil 2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5417274,
+    "lon": -6.6185018,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 3520,
+    "nombre": "C.M. San Telmo 1.2",
+    "municipio": "Palencia",
+    "provincia": "Palencia",
+    "lat": 41.9983473,
+    "lon": -4.5176671,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 3573,
+    "nombre": "C.M. Valencia de Don Juan 1.2",
+    "municipio": "Valencia de Don Juan",
+    "provincia": "León",
+    "lat": 42.2936832,
+    "lon": -5.5317538,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 4600,
+    "nombre": "C.M. La Rosaleda",
+    "municipio": "Benavente",
+    "provincia": "Zamora",
+    "lat": 42.0105332,
+    "lon": -5.677574,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 9109,
+    "nombre": "ANEXO MUNICIPAL ZALAMEA DE LA SERENA EUSEBIO MATA",
+    "municipio": "Zalamea de la Serena",
+    "provincia": "Badajoz",
+    "lat": 38.6575012,
+    "lon": -5.6623425,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 15502,
+    "nombre": "C.M. El Henar",
+    "municipio": "Quintanar de la Sierra",
+    "provincia": "Burgos",
+    "lat": 41.9862172,
+    "lon": -3.0270134,
+    "partidos": 10,
+    "aproximada": true
+  },
+  {
+    "id": 3553,
+    "nombre": "C.M. Cuatrovientos 1.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5569034,
+    "lon": -6.6241356,
+    "partidos": 9,
+    "aproximada": true
+  },
+  {
+    "id": 8358,
+    "nombre": "CAMPO FEDERATIVO LA VINOSILLA -1",
+    "municipio": "Plasencia",
+    "provincia": "Cáceres",
+    "lat": 40.0473512,
+    "lon": -6.0570911,
+    "partidos": 9,
+    "aproximada": true
+  },
+  {
+    "id": 23273,
+    "nombre": "PABELLON MUNICIPAL SAN JORGE",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4850772,
+    "lon": -6.3651206,
+    "partidos": 9,
+    "aproximada": true
+  },
+  {
+    "id": 3513,
+    "nombre": "C.M. La Palomera 1.2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.608333,
+    "lon": -5.5605981,
+    "partidos": 8,
+    "aproximada": true
+  },
+  {
+    "id": 3576,
+    "nombre": "Estadio Municipal Los Pajaritos",
+    "municipio": "Soria",
+    "provincia": "Soria",
+    "lat": 41.7545619,
+    "lon": -2.4679178,
+    "partidos": 8,
+    "aproximada": true
+  },
+  {
+    "id": 8369,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 1-2 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 8,
+    "aproximada": true
+  },
+  {
+    "id": 8383,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 1-1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 8,
+    "aproximada": true
+  },
+  {
+    "id": 15920,
+    "nombre": "MUNICIPAL DE DON BENITO VICENTE SANZ",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 38.9627335,
+    "lon": -5.8656861,
+    "partidos": 8,
+    "aproximada": true
+  },
+  {
+    "id": 6514,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 2 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 7,
+    "aproximada": true
+  },
+  {
+    "id": 18765,
+    "nombre": "P.M. Río Tormes",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9513867,
+    "lon": -5.6609847,
+    "partidos": 7,
+    "aproximada": true
+  },
+  {
+    "id": 3490,
+    "nombre": "C.M. Vicente del Bosque de Cabrerizos 1.2",
+    "municipio": "Cabrerizos",
+    "provincia": "Salamanca",
+    "lat": 40.9802247,
+    "lon": -5.6023676,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 12691,
+    "nombre": "PABELLON MUNICIPAL SERRANO MACAYO DE CACERES",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4686152,
+    "lon": -6.3715275,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 13500,
+    "nombre": "C.M. Idulfo Clemente",
+    "municipio": "Matapozuelos",
+    "provincia": "Valladolid",
+    "lat": 41.4089187,
+    "lon": -4.7843694,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 14338,
+    "nombre": "P.M. Palazuelos Eresma",
+    "municipio": "Palazuelos de Eresma",
+    "provincia": "Segovia",
+    "lat": 40.9274508,
+    "lon": -4.0558046,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 14368,
+    "nombre": "PABELLÓN MUNICIPAL DE CALAMONTE LAURA CAMPO",
+    "municipio": "Calamonte",
+    "provincia": "Badajoz",
+    "lat": 38.8838594,
+    "lon": -6.3831467,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 18299,
+    "nombre": "P.M. La Granja",
+    "municipio": "Real Sitio de San Ildefonso",
+    "provincia": "Segovia",
+    "lat": 40.9094149,
+    "lon": -4.0080894,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 18323,
+    "nombre": "P.M. Agustín Fernández",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9558199,
+    "lon": -4.1110075,
+    "partidos": 6,
+    "aproximada": true
+  },
+  {
+    "id": 1082,
+    "nombre": "Estadio Helmántico",
+    "municipio": "Villares de la Reina",
+    "provincia": "Salamanca",
+    "lat": 40.995508,
+    "lon": -5.6650365,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 3446,
+    "nombre": "C.M. Ángel Pérez Huerta 1.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9864519,
+    "lon": -5.6459539,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 3527,
+    "nombre": "C.M. El Plantío 2.2",
+    "municipio": "Zaratán",
+    "provincia": "Valladolid",
+    "lat": 41.6620521,
+    "lon": -4.7803211,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 8385,
+    "nombre": "FEDERATIVO MANUEL SÁNCHEZ DELGADO \"MANOLO\" Nº 2-1 (CÁCERES)",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.4892,
+    "lon": -6.3608852,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 12952,
+    "nombre": "PISTA PARDALERAS DE BADAJOZ",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.8718078,
+    "lon": -6.9650252,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 13522,
+    "nombre": "C.M.D. Los Cerros 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6560802,
+    "lon": -4.7440657,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 13560,
+    "nombre": "PABELLON MUNICIPAL DE VALDESALOR",
+    "municipio": "Cáceres",
+    "provincia": "Cáceres",
+    "lat": 39.3784038,
+    "lon": -6.3508851,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 14307,
+    "nombre": "Casa de Asturias",
+    "municipio": "Villaquilambre",
+    "provincia": "León",
+    "lat": 42.6369999,
+    "lon": -5.5636367,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 18271,
+    "nombre": "P.M. Dori Ruano",
+    "municipio": "Villamayor",
+    "provincia": "Salamanca",
+    "lat": 40.9973433,
+    "lon": -5.6911116,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 18303,
+    "nombre": "C.M. Fuentesnuevas 1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.568741,
+    "lon": -6.6408807,
+    "partidos": 5,
+    "aproximada": true
+  },
+  {
+    "id": 3327,
+    "nombre": "C.M. El Salinar 1.2",
+    "municipio": "Villamayor",
+    "provincia": "Salamanca",
+    "lat": 41.0065623,
+    "lon": -5.6945282,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 3515,
+    "nombre": "C.M. Ramón Martínez 3.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 3517,
+    "nombre": "Olímpico de León 1.2",
+    "municipio": "León",
+    "provincia": "León",
+    "lat": 42.6356442,
+    "lon": -5.6011696,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 3529,
+    "nombre": "C.M. El Lomo 1.2",
+    "municipio": "Covaleda",
+    "provincia": "Soria",
+    "lat": 41.9275367,
+    "lon": -2.8822621,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 12945,
+    "nombre": "PABELLÓN MUNICIPAL DE ALMENDRAL \"FRANCISCO JAVIER CASTILLA\"",
+    "municipio": "Almendral",
+    "provincia": "Badajoz",
+    "lat": 38.6143808,
+    "lon": -6.8183631,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 15439,
+    "nombre": "P.M. IGP Lenteja de la Armuña",
+    "municipio": "Castellanos de Moriscos",
+    "provincia": "Salamanca",
+    "lat": 41.015144,
+    "lon": -5.5932094,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 15602,
+    "nombre": "P. Parque Deportivo Rosa Colorado",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9818408,
+    "lon": -5.6622818,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 16215,
+    "nombre": "C.M. Luis del Olmo 1.1",
+    "municipio": "Vega de Espinareda",
+    "provincia": "León",
+    "lat": 42.7260729,
+    "lon": -6.6598748,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 18291,
+    "nombre": "P.D.M. Sariegos",
+    "municipio": "Sariegos",
+    "provincia": "León",
+    "lat": 42.6463684,
+    "lon": -5.633653,
+    "partidos": 4,
+    "aproximada": true
+  },
+  {
+    "id": 3171,
+    "nombre": "E.M. La Devesa",
+    "municipio": "Bembibre",
+    "provincia": "León",
+    "lat": 42.6201968,
+    "lon": -6.4034154,
+    "partidos": 3,
+    "aproximada": true
+  },
+  {
+    "id": 8666,
+    "nombre": "POLIDEPORTIVO MUNICIPAL DE TORREMEJÍA PEDRO JOSÉ",
+    "municipio": "Torremejía",
+    "provincia": "Badajoz",
+    "lat": 38.7871424,
+    "lon": -6.3757533,
+    "partidos": 3,
+    "aproximada": true
+  },
+  {
+    "id": 8688,
+    "nombre": "CAMPO FEDERATIVO LA VINOSILLA-2",
+    "municipio": "Plasencia",
+    "provincia": "Cáceres",
+    "lat": 40.0473512,
+    "lon": -6.0570911,
+    "partidos": 3,
+    "aproximada": true
+  },
+  {
+    "id": 12872,
+    "nombre": "MUNICIPAL EL PALOMAR (LOGROSÁN)",
+    "municipio": "Logrosán",
+    "provincia": "Cáceres",
+    "lat": 39.3330847,
+    "lon": -5.4763708,
+    "partidos": 3,
+    "aproximada": true
+  },
+  {
+    "id": 15654,
+    "nombre": "C.M. La Camareta 1.2",
+    "municipio": "Guardo",
+    "provincia": "Palencia",
+    "lat": 42.7948527,
+    "lon": -4.848165,
+    "partidos": 3,
+    "aproximada": true
+  },
+  {
+    "id": 3328,
+    "nombre": "C.M. La Salud 2.2",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9647713,
+    "lon": -5.7274088,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 3463,
+    "nombre": "Anexo El Arlanza 2",
+    "municipio": "Lerma",
+    "provincia": "Burgos",
+    "lat": 42.0289063,
+    "lon": -3.7582476,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 18318,
+    "nombre": "P.M. Barrientos",
+    "municipio": "Medina del Campo",
+    "provincia": "Valladolid",
+    "lat": 41.3150708,
+    "lon": -4.9168066,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 18328,
+    "nombre": "P.M. La Nava",
+    "municipio": "Laguna de Duero",
+    "provincia": "Valladolid",
+    "lat": 41.5827245,
+    "lon": -4.7274797,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 23292,
+    "nombre": "COLEGIO SALESIANOS DE BADAJOZ (Pista 2)",
+    "municipio": "Badajoz",
+    "provincia": "Badajoz",
+    "lat": 38.868864,
+    "lon": -6.9811391,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 23314,
+    "nombre": "PABELLÓN MUNICIPAL DE MÉRIDA LA ANTIGUA",
+    "municipio": "Mérida",
+    "provincia": "Badajoz",
+    "lat": 38.9215699,
+    "lon": -6.3288846,
+    "partidos": 2,
+    "aproximada": true
+  },
+  {
+    "id": 3281,
+    "nombre": "C.M. Ramón Martínez 1.1",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 3342,
+    "nombre": "C.M. Mariano Gutiérrez Chocolate 1.1",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9328453,
+    "lon": -4.0965765,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 3381,
+    "nombre": "C.M. Hermanos Lesmes 1.2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6133739,
+    "lon": -4.7569511,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 3467,
+    "nombre": "C.M.D. Los Cerros 1.2",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6560802,
+    "lon": -4.7440657,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 8767,
+    "nombre": "CIUDAD DEPORTIVA DE JEREZ DE LOS CABALLEROS MANUEL CALZADO",
+    "municipio": "Jerez de los Caballeros",
+    "provincia": "Badajoz",
+    "lat": 38.3268274,
+    "lon": -6.7594664,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 12882,
+    "nombre": "PABELLÓN MUNICIPAL DE MIAJADAS LAGUNA NUEVA",
+    "municipio": "Miajadas",
+    "provincia": "Cáceres",
+    "lat": 39.1415507,
+    "lon": -5.898022,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 13049,
+    "nombre": "C.M. Vicente del Bosque de Salamanca 1.3",
+    "municipio": "Salamanca",
+    "provincia": "Salamanca",
+    "lat": 40.9782453,
+    "lon": -5.6474969,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 13075,
+    "nombre": "C.M. La Arboleda 1",
+    "municipio": "Almazán",
+    "provincia": "Soria",
+    "lat": 41.488433,
+    "lon": -2.5399442,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 14328,
+    "nombre": "ESTADIO MUNICIPAL DE EL TORVISCAL",
+    "municipio": "Don Benito",
+    "provincia": "Badajoz",
+    "lat": 39.0727201,
+    "lon": -5.7538683,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 14379,
+    "nombre": "P.M. José Arroyo",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5424498,
+    "lon": -6.6179465,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 14877,
+    "nombre": "C.M. El Palero 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6338873,
+    "lon": -4.7454845,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 14879,
+    "nombre": "C.M. La Ribera 1.1",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6664893,
+    "lon": -4.7191915,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 15529,
+    "nombre": "P. Tierno Galván",
+    "municipio": "Valladolid",
+    "provincia": "Valladolid",
+    "lat": 41.6370707,
+    "lon": -4.7572136,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 16029,
+    "nombre": "Anexo C.M. El Arlanza",
+    "municipio": "Lerma",
+    "provincia": "Burgos",
+    "lat": 42.0289063,
+    "lon": -3.7582476,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 16202,
+    "nombre": "C.M. Ramón Martínez 1.2",
+    "municipio": "Ponferrada",
+    "provincia": "León",
+    "lat": 42.5548859,
+    "lon": -6.592733,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 18756,
+    "nombre": "P.M. Bernardos",
+    "municipio": "Bernardos",
+    "provincia": "Segovia",
+    "lat": 41.127177,
+    "lon": -4.3549856,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 21835,
+    "nombre": "P.M. Pedro Delgado",
+    "municipio": "Segovia",
+    "provincia": "Segovia",
+    "lat": 40.9320855,
+    "lon": -4.0955971,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 23123,
+    "nombre": "P.M. Camino de Santiago",
+    "municipio": "San Andrés del Rabanedo",
+    "provincia": "León",
+    "lat": 42.5950181,
+    "lon": -5.6030484,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 23270,
+    "nombre": "Pabellón Claudio Moyano",
+    "municipio": "Zamora",
+    "provincia": "Zamora",
+    "lat": 41.5074381,
+    "lon": -5.7369594,
+    "partidos": 1,
+    "aproximada": true
+  },
+  {
+    "id": 23316,
+    "nombre": "PABELLÓN MUNICIPAL DE GUAREÑA LA ENCINA",
+    "municipio": "Guareña",
+    "provincia": "Badajoz",
+    "lat": 38.8558187,
+    "lon": -6.090177,
+    "partidos": 1,
+    "aproximada": true
+  }
+]

@@ -893,7 +893,158 @@ a.cruce-previo:hover { background: var(--fondo-sutil); text-decoration: none; co
   .marca-lema.marca-portal { font-size: 11px; }
   .boton-entrar { min-height: 34px; height: 34px; padding: 0 8px; font-size: 12px; }
   .boton-tema, .boton-buscar-movil { width: 34px; height: 34px; min-height: 34px; font-size: 14px; }
-  html[data-federacion] .nav-principal { justify-content: space-between; gap: 2px; overflow-x: visible; }
-  html[data-federacion] .nav-principal a { padding: 0 6px; font-size: 12.5px; min-height: 36px; }
+  html[data-federacion] .nav-principal { justify-content: space-between; gap: 2px; overflow-x: auto; }
+  html[data-federacion] .nav-principal a { padding: 0 5px; font-size: 12px; min-height: 36px; }
   .comp-lateral-der .resumen-cards { grid-template-columns: 1fr; }
+}
+
+/* ---------- árbitros, campos y mapa interactivo (28/12) ---------- */
+.marcador-meta-enlace { color: #DCE7EF; text-decoration: underline; text-underline-offset: 2px; }
+.marcador-meta-enlace:hover { color: #FFFFFF; }
+.jornada-extra { margin-top: 2px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.jornada-meta-enlace { color: var(--accion); font-weight: 600; }
+
+.agenda-controles {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 14px;
+}
+.agenda-controles-compacto { gap: 8px; }
+.agenda-controles-compacto .pastilla { min-height: 34px; padding: 0 10px; font-size: 12.5px; }
+.agenda-salto { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.agenda-salto input[type="date"] { min-height: 38px; height: 38px; }
+.agenda-salto .boton-secundario { min-height: 38px; padding: 0 12px; }
+.agenda-controles button.pastilla {
+  border: 1px solid var(--borde-fuerte); background: var(--fondo-elevado); color: var(--texto-medio);
+}
+.agenda-controles button.pastilla:hover { border-color: var(--accion); color: var(--accion); }
+.agenda-controles button.pastilla.activa {
+  background: var(--accion); border-color: var(--accion); color: var(--texto-inverso);
+}
+html[data-tema="oscuro"] .agenda-controles button.pastilla.activa { color: #0E1318; }
+
+.agenda-dia-finde { border-left: 3px solid var(--accion); }
+.agenda-dia-titulo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.agenda-badge-finde {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  background: var(--accion-suave); color: var(--accion); font-size: 11px; font-weight: 700;
+  white-space: nowrap;
+}
+.agenda-lista { display: flex; flex-direction: column; }
+.agenda-partido {
+  padding: 12px 16px; border-top: 1px solid var(--borde);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.agenda-partido:first-child { border-top: 0; }
+.agenda-partido-compacto { padding: 10px 12px; gap: 5px; }
+.agenda-solapado { background: var(--aviso-suave); }
+.agenda-partido-cab {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.agenda-badges, .agenda-resultado { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.agenda-hora {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radio-sm);
+  background: var(--fondo-sutil); color: var(--texto); font-size: 13px; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.agenda-hora.sin-hora { font-weight: 600; color: var(--texto-suave); font-size: 12px; }
+.agenda-rol {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  background: var(--accion-suave); color: var(--accion); font-size: 11.5px; font-weight: 700;
+}
+.agenda-marcador {
+  font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;
+  padding: 2px 8px; border-radius: var(--radio-sm); background: var(--fondo-fuerte); color: var(--texto-fuerte);
+}
+.agenda-estado {
+  font-size: 12px; font-weight: 600; color: var(--texto-medio);
+  padding: 2px 8px; border-radius: 999px; background: var(--empate-suave);
+}
+.agenda-equipos {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  font-size: 15px; font-weight: 700; line-height: 1.3;
+}
+.agenda-equipo { color: var(--texto); overflow-wrap: anywhere; }
+a.agenda-equipo:hover { color: var(--accion); }
+.agenda-vs { color: var(--texto-suave); font-weight: 500; }
+.agenda-comp { line-height: 1.35; overflow-wrap: anywhere; }
+.agenda-pie {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
+}
+.agenda-detalle-item { overflow-wrap: anywhere; }
+.agenda-arb-item { display: inline; }
+.agenda-vacio { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Mapa de campos */
+.campos-barra {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.campos-barra input[type="search"] { flex: 1 1 240px; min-width: 0; }
+.campos-barra select { flex: 0 1 210px; min-width: 150px; }
+.campos-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start;
+}
+.campos-col-mapa { min-width: 0; }
+.campos-mapa-caja { overflow: hidden; }
+.campos-mapa-lienzo {
+  width: 100%; height: 470px; background: var(--fondo-sutil); position: relative; z-index: 1;
+}
+.campos-atribucion { padding: 8px 14px; border-top: 1px solid var(--borde); font-size: 12px; }
+.campos-panel {
+  position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; min-width: 0;
+}
+.campos-panel-cab {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.campos-panel-cab h2 { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+.campos-panel-acciones {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.campos-lista { display: flex; flex-direction: column; }
+.campo-fila {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 14px; border-top: 1px solid var(--borde);
+}
+.campo-fila:first-child { border-top: 0; }
+.campo-fila.seleccionado { background: var(--accion-suave); }
+.campo-fila-principal {
+  flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: 0;
+  padding: 6px 0; min-height: 44px; display: flex; flex-direction: column; gap: 2px; color: var(--texto);
+}
+.campo-fila-principal strong { font-size: 14px; overflow-wrap: anywhere; }
+.campo-fila-principal:hover strong { color: var(--accion); }
+.campos-rapidos { display: flex; flex-direction: column; gap: 6px; }
+.campo-boton-lista {
+  width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--borde);
+  border-radius: var(--radio-sm); background: var(--fondo-sutil); color: var(--texto);
+  display: flex; flex-direction: column; gap: 2px; min-height: 44px;
+}
+.campo-boton-lista:hover { border-color: var(--accion); background: var(--accion-suave); }
+.campo-boton-lista strong { font-size: 13.5px; }
+.campos-panel .tarjeta { box-shadow: none; }
+
+/* Ajustes Leaflet para tema claro/oscuro y contención */
+.leaflet-container { font-family: inherit; }
+html[data-tema="oscuro"] .leaflet-tile-pane { filter: brightness(0.84) contrast(1.06) saturate(0.88); }
+html[data-tema="oscuro"] .leaflet-bar a {
+  background-color: var(--fondo-elevado); color: var(--texto); border-bottom-color: var(--borde);
+}
+html[data-tema="oscuro"] .leaflet-bar a:hover { background-color: var(--fondo-sutil); }
+html[data-tema="oscuro"] .leaflet-control-attribution {
+  background: rgba(14, 19, 24, 0.85); color: var(--texto-suave);
+}
+html[data-tema="oscuro"] .leaflet-control-attribution a { color: var(--accion); }
+
+@media (max-width: 940px) {
+  .campos-layout { grid-template-columns: 1fr; gap: 14px; }
+  .campos-panel { position: static; max-height: none; overflow: visible; }
+  .campos-mapa-lienzo { height: 360px; }
+}
+@media (max-width: 700px) {
+  .campos-barra { gap: 8px; }
+  .campos-barra select { flex: 1 1 100%; }
+  .campos-barra .boton { flex: 1 1 auto; }
+  .campos-mapa-lienzo { height: 320px; }
+  .agenda-partido { padding: 10px 12px; }
+  .agenda-salto { width: 100%; }
+  .agenda-salto input[type="date"] { flex: 1 1 auto; }
 }
