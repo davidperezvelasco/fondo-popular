@@ -103,7 +103,7 @@ async function descarga(url) {
   const headers = url.startsWith(API) ? { Origin: ORIGEN, 'User-Agent': 'facylf-sonda-respaldo' } : {};
   let r;
   for (let intento = 0; ; intento += 1) {
-    r = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(25000) });
+    r = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(45000) });
     if (![429, 502, 503, 504].includes(r.status) || intento === 2) break;
     await r.body?.cancel();
     await pausa(Math.min(60, Number(r.headers.get('retry-after')) || 10) * 1000);
