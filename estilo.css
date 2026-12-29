@@ -130,6 +130,8 @@ button { cursor: pointer; }
 
 /* Contenedor y tipografía */
 .pagina { max-width: var(--ancho); margin: 0 auto; padding: 24px 20px 56px; }
+/* El pie no salta cuando llega el contenido (CLS). */
+main { min-height: 100vh; }
 .pila { display: flex; flex-direction: column; gap: 22px; }
 .fila-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
@@ -1100,3 +1102,32 @@ main.pagina > ul a { display: inline-flex; align-items: center; min-height: 36px
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .agenda-vacio .boton { white-space: normal; text-align: center; padding-block: 8px; max-width: 100%; }
+
+/* ---------- buscadores en móvil estrecho ---------- */
+/* El ejemplo («Equipo, jugador, árbitro o campo…») se lee entero: el campo ocupa la línea y el botón baja. */
+@media (max-width: 420px) {
+  .form-busqueda { flex-wrap: wrap; }
+  .form-busqueda input[type="search"] { flex: 1 1 100%; }
+  .form-busqueda .boton { flex: 1 1 100%; }
+  .pagina .form-busqueda input[type="search"] { padding-inline: 10px; }
+}
+
+/* ---------- insertar widget ---------- */
+.acciones-ficha { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialogo-widget {
+  width: min(680px, calc(100vw - 20px)); max-height: calc(100vh - 20px); padding: 0; overflow: auto;
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--fondo-elevado); color: var(--texto);
+}
+.dialogo-widget::backdrop { background: rgba(7,11,15,.6); }
+.widget-caja { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.widget-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.widget-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.widget-previa iframe { display: block; width: 100%; max-width: 640px; height: 420px; margin: 0 auto; border: 1px solid var(--borde); border-radius: var(--radio-sm); }
+.widget-previa iframe[hidden] { display: none; }
+.widget-enlace { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; }
+.widget-codigo {
+  width: 100%; resize: vertical; padding: 8px 10px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm);
+  background: var(--fondo-sutil); color: var(--texto); font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.5;
+}
+.widget-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.widget-estado { flex: 1 1 200px; }

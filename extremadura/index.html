@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+CP/JzLYlJEffGpALnHtUkPTeCNJjWw5IkDQ1yut+84='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-+CP/JzLYlJEffGpALnHtUkPTeCNJjWw5IkDQ1yut+84='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
   <link rel="preconnect" href="https://api.example.invalid" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://davidperezvelasco.github.io/fondo-popular/extremadura/">
   <meta name="theme-color" content="#11181F">
+  <meta name="application-name" content="Fondo Popular">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fondo Popular">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="../site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Fondo Popular">
@@ -31,6 +37,8 @@
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://davidperezvelasco.github.io/fondo-popular/#website","name":"Fondo Popular","url":"https://davidperezvelasco.github.io/fondo-popular/","inLanguage":"es-ES"},{"@type":"CollectionPage","name":"Fútbol de Extremadura · Resultados y horarios — Fondo Popular","url":"https://davidperezvelasco.github.io/fondo-popular/extremadura/","description":"Sigue la Primera y la Segunda Extremeña, el fútbol base, el femenino y el fútbol sala en Extremadura. Consulta horarios, resultados y clasificaciones.","inLanguage":"es-ES","isPartOf":{"@id":"https://davidperezvelasco.github.io/fondo-popular/#website"},"image":"https://davidperezvelasco.github.io/fondo-popular/og-image.png"}]}
   </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="mask-icon" href="../mask-icon.svg" color="#0B7285">
   <link rel="stylesheet" href="../estilo.css?v=__VERSION__">
   <script defer src="../front.js?v=__VERSION__"></script>
 </head>

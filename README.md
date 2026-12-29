@@ -8,8 +8,16 @@ telemetría. Todo texto entra por `textContent`.
 
 Una sola aplicación y tres puertas: la portada general (`/`), `/castilla-y-leon/` y `/extremadura/`.
 Cada portal fija la federación en `<html data-federacion>` y filtra portada, buscador, competiciones,
-próximos, calendario y guardados. Los HTML, el 404, el sitemap y `robots.txt` los escribe `genera-html.mjs`:
+próximos, calendario y guardados. Los HTML, el 404, `site.webmanifest`, el sitemap y `robots.txt` los escribe `genera-html.mjs`:
 no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica que están al día).
+
+## Instalación como aplicación web
+
+La portada y los dos portales comparten un manifiesto. En navegadores compatibles, el icono FP abre la
+portada general en una ventana independiente. Las rutas relativas mantienen la instalación dentro de
+`/fondo-popular/` en Pages y de `/` en el servidor. Son orígenes independientes. Usa Pages para difusión.
+La aplicación necesita conexión. No registra un service worker y la copia `instantanea/` se consulta por red.
+La instalación no añade un widget nativo al escritorio.
 
 ## Widget insertable
 
@@ -69,7 +77,8 @@ el servidor; el front solo lee `config.json`.
 
 1. Repositorio limpio y público: <https://github.com/davidperezvelasco/fondo-popular>.
 2. Copiar a su raíz los HTML (`index.html`, `404.html`, `castilla-y-leon/`, `extremadura/`), `sitemap.xml`,
-   `robots.txt`, `favicon.svg`, `og-image.png`, `campos-mapa.json`, `vendor/leaflet/`, `genera-html.mjs`,
+   `robots.txt`, `favicon.svg`, `og-image.png`, `site.webmanifest`, `icon-192.png`, `icon-512.png`,
+   `apple-touch-icon.png`, `mask-icon.svg`, `campos-mapa.json`, `vendor/leaflet/`, `genera-html.mjs`,
    `actualiza-instantanea.mjs`, `estilo.css`, `front.js`, `widget/` y `.github/workflows/`.
    Sin `actualiza-instantanea.mjs` o sin `widget/` el workflow falla y no publica nada.
 3. Variable `vars.API_ORIGIN=https://servidor.tail4263a0.ts.net`.

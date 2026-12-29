@@ -1,6 +1,6 @@
 /*
  * Escribe los documentos de la web desde una sola plantilla: la dirección general, un portal por federación,
- * la página 404 de Pages, el sitemap y robots.txt. Uso: node genera-html.mjs   (con --comprueba no escribe y falla si algo cambió)
+ * la página 404 de Pages, el manifiesto, el sitemap y robots.txt. Uso: node genera-html.mjs   (con --comprueba no escribe y falla si algo cambió)
  * Los portales (nombre, carpeta) salen de front.js: no se repiten aquí.
  */
 import { createHash } from 'node:crypto';
@@ -16,9 +16,41 @@ const API = 'https://api.example.invalid';
 const RUTA = new URL(SITIO).pathname;
 const archivoImagen = 'og-image.png';
 const IMAGEN = SITIO + archivoImagen;
-const png = readFileSync(join(AQUI, archivoImagen));
-if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) {
-  throw new Error(`${archivoImagen} debe ser un PNG de 1200 × 630 para las tarjetas sociales`);
+const TEMA = '#11181F';
+const MANIFEST = {
+  name: 'Fondo Popular',
+  short_name: 'Fondo Popular',
+  description: 'Consulta horarios, resultados y clasificaciones del fútbol federado de Castilla y León y Extremadura.',
+  lang: 'es',
+  start_url: './',
+  scope: './',
+  display: 'standalone',
+  theme_color: TEMA,
+  background_color: '#F4F6F8',
+  icons: [
+    { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+};
+
+function compruebaPng(archivo, ancho, alto) {
+  const png = readFileSync(join(AQUI, archivo));
+  if (png.length < 24 || png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
+      png.readUInt32BE(16) !== ancho || png.readUInt32BE(20) !== alto) {
+    throw new Error(`${archivo} debe ser un PNG de ${ancho} × ${alto}`);
+  }
+}
+compruebaPng(archivoImagen, 1200, 630);
+compruebaPng('apple-touch-icon.png', 180, 180);
+for (const icono of MANIFEST.icons) {
+  if (icono.purpose === 'any') compruebaPng(icono.src, ...icono.sizes.split('x').map(Number));
+}
+
+function iconos(raiz) {
+  return `<link rel="icon" href="${raiz}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="${raiz}apple-touch-icon.png">
+  <link rel="mask-icon" href="${raiz}mask-icon.svg" color="#0B7285">`;
 }
 const ALT = 'Fondo Popular — Resultados y horarios del fútbol federado de Castilla y León y Extremadura';
 const sitioWeb = { '@type': 'WebSite', '@id': SITIO + '#website', name: 'Fondo Popular', url: SITIO, inLanguage: 'es-ES' };
@@ -39,12 +71,18 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
   <link rel="preconnect" href="${API}" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#11181F">
+  <meta name="theme-color" content="${TEMA}">
+  <meta name="application-name" content="${MANIFEST.name}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="${MANIFEST.short_name}">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="${raiz}site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Fondo Popular">
@@ -64,7 +102,7 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
   <title>${titulo}</title>
   <meta name="description" content="${descripcion}">
   <script type="application/ld+json">${ld}</script>
-  <link rel="icon" href="${raiz}favicon.svg" type="image/svg+xml">
+  ${iconos(raiz)}
   <link rel="stylesheet" href="${raiz}estilo.css?v=__VERSION__">
   <script defer src="${raiz}front.js?v=__VERSION__"></script>
 </head>
@@ -98,6 +136,7 @@ const descripciones = {
   extremadura: 'Sigue la Primera y la Segunda Extremeña, el fútbol base, el femenino y el fútbol sala en Extremadura. Consulta horarios, resultados y clasificaciones.',
 };
 const salidas = {
+  'site.webmanifest': JSON.stringify(MANIFEST, null, 2) + '\n',
   'index.html': documento({
     titulo: 'Fondo Popular — Fútbol federado de Castilla y León y Extremadura',
     descripcion: 'Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.',
@@ -118,10 +157,10 @@ salidas['404.html'] = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
-  <meta name="theme-color" content="#11181F">
+  <meta name="theme-color" content="${TEMA}">
   <meta name="robots" content="noindex">
   <title>Página no encontrada — Fondo Popular</title>
-  <link rel="icon" href="${RUTA}favicon.svg" type="image/svg+xml">
+  ${iconos(RUTA)}
   <link rel="stylesheet" href="${RUTA}estilo.css?v=__VERSION__">
 </head>
 <body>

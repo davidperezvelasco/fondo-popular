@@ -1113,9 +1113,18 @@ function chipForma(item) {
 function aviso(texto, tipo = '') {
   return h('div', { class: 'aviso ' + (tipo ? 'aviso-' + tipo : ''), role: tipo === 'error' ? 'alert' : 'status' }, texto);
 }
+/* En un portal la marca lleva su región, salvo que el título ya la diga («Fútbol de Extremadura — …»,
+ * una edición «… Castilla y León …»): no se repite. */
+function tituloConRegion(titulo, region) {
+  const t = String(titulo);
+  const marca = /Fondo Popular$/;
+  if (!region || !marca.test(t)) return t;
+  const palabras = (v) => ' ' + normaliza(v).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  return palabras(t.replace(marca, '')).includes(palabras(region)) ? t : t + ' ' + region;
+}
 function ponTitulo(titulo, descripcion) {
   if (typeof document === 'undefined' || !titulo) return;
-  if (PORTAL) titulo = titulo.replace(/Fondo Popular$/, 'Fondo Popular ' + PORTAL.nombre);
+  if (PORTAL) titulo = tituloConRegion(titulo, PORTAL.nombre);
   document.title = titulo;
   const meta = (selector, texto) => {
     const el = document.querySelector(selector);
@@ -2021,7 +2030,7 @@ async function vistaInicioPortal(cont, token) {
   ponTitulo('Fútbol de ' + PORTAL.nombre + ' — Fondo Popular');
   const catalogo = cargaCatalogo().catch(() => null);
   const conFavoritos = hayGuardadosAqui();
-  const input = h('input', { type: 'search', name: 'q', id: 'buscar-portada', placeholder: 'Equipo, jugador, árbitro…', autocomplete: 'off', minlength: '2', required: true });
+  const input = h('input', { type: 'search', name: 'q', id: 'buscar-portada', placeholder: 'Equipo, jugador, árbitro o campo…', autocomplete: 'off', minlength: '2', required: true });
   const buscador = h('form', {
     class: 'u-flex-wrap form-busqueda buscador-portada', role: 'search',
     onsubmit: (ev) => { ev.preventDefault(); const q = input.value.trim(); if (q.length >= 2) navega('/buscar' + qs({ q })); },
@@ -2455,7 +2464,7 @@ async function vistaCompeticion(cont, token, ruta) {
           h('h1', { title: [comp.edicion || base.edicion, comp.grupo || base.grupo].filter(Boolean).join(' · ') }, sinRepetidos(edicion, grupoNombre)),
           h('span', { class: 'comp-meta' }, [textoCategoria(categoriaDe({ ...base, ...comp, categoria: gCat?.categoria || comp.categoria || base.categoria })), etiquetaAmbito(ambitoDe(base)), etiquetaDivision(nivelDe(base)), temporada, fedNombre].filter(Boolean).join(' · ')),
           sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null),
-        botonGuardar),
+        h('div', { class: 'acciones-ficha' }, botonGuardar, botonWidget('grupos', id, sinRepetidos(edicion, grupoNombre)))),
       progreso, tabs);
 
     const nombreEquipo = (nombre) => {
@@ -3634,7 +3643,7 @@ async function vistaBuscar(cont, token, ruta) {
     const s = { q, tipo, filtro, limite: limite || '', comps: comps > COMPS_INICIO ? comps : '', ...cambios };
     return '/buscar' + qs(s);
   };
-  const input = h('input', { type: 'search', name: 'buscar', value: q, placeholder: 'Equipo, jugador, árbitro…', 'aria-label': 'Buscar', minlength: '2', required: true });
+  const input = h('input', { type: 'search', name: 'buscar', value: q, placeholder: 'Equipo, jugador, árbitro o campo…', 'aria-label': 'Buscar', minlength: '2', required: true });
   const form = h('form', {
     class: 'tarjeta tarjeta-pad u-flex-wrap form-busqueda',
     onsubmit: (ev) => { ev.preventDefault(); const t = input.value.trim(); if (t.length >= 2) navega('/buscar' + qs({ q: t, tipo, filtro })); },
@@ -3760,6 +3769,122 @@ function listaResultados(filasApi, filas, hayComps = false) {
   });
 }
 
+/* ---------- insertar widget ---------- */
+const RANGOS_WIDGET = [['proximos', 'Próximos partidos'], ['finde', 'Fin de semana'], ['semana', 'Esta semana'], ['hoy', 'Hoy']];
+const TEMAS_WIDGET = [['claro', 'Claro'], ['oscuro', 'Oscuro']];
+const PARAMETROS_WIDGET = ['equipos', 'clubes', 'grupos', 'competiciones'];
+/* `allow-same-origin` hace falta: sin él el navegador envía `Origin: null` y la API responde 403. */
+const SANDBOX_WIDGET = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+/* La dirección de `/widget/` bajo la raíz de la web (Pages o el servidor). Lo no reconocido vuelve a lo de fábrica. */
+function urlWidget(base, parametro, id, { rango, cantidad, tema } = {}) {
+  if (!PARAMETROS_WIDGET.includes(parametro) || !parseId(id)) return null;
+  const url = new URL('widget/', base);
+  const n = Number(cantidad);
+  url.searchParams.set(parametro, String(id));
+  url.searchParams.set('rango', RANGOS_WIDGET.some(([v]) => v === rango) ? rango : 'proximos');
+  url.searchParams.set('cantidad', String(Number.isInteger(n) && n >= 1 && n <= 20 ? n : 5));
+  url.searchParams.set('tema', tema === 'oscuro' ? 'oscuro' : 'claro');
+  return url.href;
+}
+/* El código que se pega en otra web. `direccion` sale de `urlWidget`: sólo hay que escapar los «&». */
+function codigoWidget(direccion) {
+  const titulo = RANGOS_WIDGET.find(([v]) => v === new URL(direccion).searchParams.get('rango'));
+  return '<iframe src="' + direccion.replace(/&/g, '&amp;') + '"\n'
+    + '        title="' + (titulo ? titulo[1] : RANGOS_WIDGET[0][1]) + ' — Fondo Popular" width="100%" height="420" loading="lazy"\n'
+    + '        sandbox="' + SANDBOX_WIDGET + '"\n'
+    + '        style="border:0;max-width:640px"></iframe>';
+}
+async function copiaTexto(texto, caja) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch { /* sin portapapeles o sin permiso */ }
+  caja.focus();
+  caja.select();
+  try { return document.execCommand('copy'); } catch { return false; }
+}
+function botonWidget(parametro, id, nombre) {
+  if (!parseId(id)) return null;
+  return h('button', {
+    type: 'button', class: 'boton-secundario', 'data-foco': 'insertar-widget', 'aria-haspopup': 'dialog',
+    onclick: () => abreDialogoWidget(parametro, id, nombre),
+  }, 'Insertar widget');
+}
+function abreDialogoWidget(parametro, id, nombre) {
+  if (document.getElementById('dialogo-widget')) return;
+  const base = new URL(BASE_APP, location.href).href;
+  const desplegable = (clave, etiqueta, opciones, valor) => {
+    const select = h('select', { id: 'widget-' + clave, onchange: () => actualiza() },
+      opciones.map(([v, texto]) => h('option', { value: v }, texto)));
+    select.value = valor;
+    return { select, campo: h('div', { class: 'campo' }, h('label', { for: 'widget-' + clave }, etiqueta), select) };
+  };
+  const rango = desplegable('rango', 'Qué partidos', RANGOS_WIDGET, 'proximos');
+  const cantidad = desplegable('cantidad', 'Cuántos', Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)]), '5');
+  const tema = desplegable('tema', 'Tema', TEMAS_WIDGET, 'claro');
+  const previa = h('div', { class: 'widget-previa' });
+  const sinPrevia = h('p', { class: 'aviso', role: 'status', hidden: true },
+    'No se ha podido mostrar la vista previa dentro de esta página. Ábrela en otra pestaña para verla.');
+  const enOtra = h('a', { class: 'enlace-ver widget-enlace', target: '_blank', rel: 'noopener noreferrer' }, 'Abrir la vista previa en otra pestaña');
+  const codigo = h('textarea', { id: 'widget-codigo', class: 'widget-codigo', rows: '6', readonly: true, spellcheck: 'false' });
+  const estado = h('p', { class: 'sub widget-estado', role: 'status' });
+  const actualiza = () => {
+    const direccion = urlWidget(base, parametro, id, { rango: rango.select.value, cantidad: cantidad.select.value, tema: tema.select.value });
+    /* Un marco nuevo cada vez: cambiar su `src` añadiría una entrada al historial y «Atrás» se quedaría aquí. */
+    const marco = h('iframe', { src: direccion, title: 'Vista previa del widget de ' + nombre, sandbox: SANDBOX_WIDGET });
+    /* Si la política de la página o del servidor no deja enmarcarlo, dentro no está el widget. */
+    marco.addEventListener('load', () => {
+      let dentro = null;
+      try { dentro = marco.contentDocument && marco.contentDocument.getElementById('widget'); } catch { /* otro origen */ }
+      marco.hidden = !dentro;
+      sinPrevia.hidden = Boolean(dentro);
+    });
+    sinPrevia.hidden = true;
+    previa.replaceChildren(marco);
+    enOtra.setAttribute('href', direccion);
+    codigo.value = codigoWidget(direccion);
+    estado.textContent = '';
+  };
+  const cierra = () => {
+    if (!dialogo.parentNode) return;
+    window.removeEventListener('hashchange', cierra);
+    if (dialogo.open && dialogo.close) dialogo.close();
+    dialogo.remove();
+    /* La ficha puede haberse repintado mientras tanto: se busca el botón de ahora. */
+    const boton = document.querySelector('[data-foco="insertar-widget"]');
+    if (boton) boton.focus({ preventScroll: true });
+  };
+  const dialogo = h('dialog', { id: 'dialogo-widget', class: 'dialogo-widget', 'aria-labelledby': 'widget-titulo' },
+    h('div', { class: 'widget-caja' },
+      h('div', { class: 'widget-cabecera' },
+        h('h2', { id: 'widget-titulo' }, 'Insertar widget'),
+        h('button', { type: 'button', class: 'boton-secundario boton-cerrar', 'aria-label': 'Cerrar', onclick: cierra }, '✕')),
+      h('p', { class: 'sub' }, 'Los partidos de ' + nombre + ' en tu web. Elige las opciones, copia el código y pégalo en tu página.'),
+      h('div', { class: 'widget-opciones' }, rango.campo, cantidad.campo, tema.campo),
+      previa, sinPrevia, enOtra,
+      h('div', { class: 'campo' }, h('label', { for: 'widget-codigo' }, 'Código para tu web'), codigo),
+      h('div', { class: 'widget-pie' },
+        h('button', {
+          type: 'button', class: 'boton',
+          onclick: async () => {
+            estado.textContent = '';
+            estado.textContent = await copiaTexto(codigo.value, codigo) ? 'Código copiado.'
+              : 'No se ha podido copiar solo: el código está seleccionado, cópialo con Ctrl+C o manteniendo pulsado.';
+          },
+        }, 'Copiar código'),
+        estado)));
+  /* Escape lo cierra el propio navegador; el fondo, un clic fuera de la caja. */
+  dialogo.addEventListener('close', cierra);
+  /* Seleccionar el código y soltar fuera no cuenta como clic en el fondo. */
+  let pulsado = null;
+  dialogo.addEventListener('pointerdown', (ev) => { pulsado = ev.target; });
+  dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo && pulsado === dialogo) cierra(); });
+  window.addEventListener('hashchange', cierra);
+  document.body.appendChild(dialogo);
+  actualiza();
+  if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
+}
+
 async function vistaEquipo(cont, token, ruta) {
   cont.appendChild(cargando('Cargando equipo…'));
   const id = ruta.id;
@@ -3829,7 +3954,7 @@ async function vistaEquipo(cont, token, ruta) {
             enlace('/club/' + e.club_id, null, (e.club && normaliza(e.club) === normaliza(e.nombre_en_fuente) ? 'Club: ' + e.club : e.club) || 'Club'),
             ' · ', enlace('/competicion/' + e.grupo_id, null, edicionEq),
             ' · ' + [e.temporada, nombreFederacion(e)].filter(Boolean).join(' · '))),
-        boton));
+        h('div', { class: 'acciones-ficha' }, boton, botonWidget('equipos', e.equipo_id, e.nombre_en_fuente))));
     const partidosBase = Array.isArray(d.partidos) ? d.partidos : [];
     const jugadosBase = partidosBase.filter((p) => p.goles_propios !== null && p.goles_propios !== undefined
       && p.goles_rival !== null && p.goles_rival !== undefined);
@@ -4049,7 +4174,8 @@ async function vistaClub(cont, token, ruta) {
         h('div', { class: 'u-flex-grow' },
           h('h1', null, nombreClub),
           h('p', { class: 'sub u-mt-4' }, ([club.municipio, club.provincia, nombreFederacion(club)].filter(Boolean).join(' · ') || 'Club')
-            + (tempRecienteClub ? ' · Última temporada ' + tempRecienteClub + ' con ' + plural(nRecienteClub, 'equipo', 'equipos') : '')))));
+            + (tempRecienteClub ? ' · Última temporada ' + tempRecienteClub + ' con ' + plural(nRecienteClub, 'equipo', 'equipos') : ''))),
+        botonWidget('clubes', id, nombreClub)));
     const porTemporada = [];
     const mapaTemps = new Map();
     for (const f of equiposClub) {
@@ -5608,5 +5734,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaArbitro, vistaCampo, vistaCampos };
+  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaArbitro, vistaCampo, vistaCampos };
 }
