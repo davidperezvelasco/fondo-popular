@@ -865,6 +865,11 @@ function cuentaAtajo(grupos, f) {
     && (!f.genero || generoDe(g) === f.genero) && (!f.mod || modalidadDe(g) === f.mod)
     && (!f.ambito || ambitoDe(g) === f.ambito) && (!f.prov || provinciasDe(g).includes(f.prov))).length;
 }
+function claveFiltroAtajo(f) {
+  const filtro = f || {};
+  return Object.keys(filtro).filter((k) => filtro[k] !== undefined && filtro[k] !== null && filtro[k] !== '')
+    .sort().map((k) => k + ':' + filtro[k]).join('&');
+}
 function catalogoDe(cat, codigo) {
   if (!cat || !codigo) return cat;
   const grupos = (cat.grupos || []).filter((g) => g.federacion === codigo);
@@ -1487,8 +1492,8 @@ async function apiGet(recurso, ttl = TTL_DEFECTO) {
       datos = copia.datos;
       sello = copia.datosEn || true;
     }
-    /* El catálogo no trae nombres propios y es grande: no se recorre. */
-    if (recurso !== '/publico/catalogo') datos = presentaNombres(datos);
+    /* El catálogo y su resumen no traen nombres propios y son grandes: no se recorren. */
+    if (recurso !== '/publico/catalogo' && recurso !== '/publico/catalogo-resumen') datos = presentaNombres(datos);
     return recuerda(clave, { t, v: datos, copia: sello });
   });
   if (leido.copia) marcaCopia(leido.copia);
@@ -1561,6 +1566,11 @@ async function apiRaiz(ruta, ttl = TTL_DEFECTO, signal = undefined) {
   });
   const leido = await conSignal(compartiendo, signal);
   return leido.v;
+}
+async function cargaCatalogoResumen() {
+  const resumen = await apiGet('/publico/catalogo-resumen', 300_000);
+  if (resumen && resumen.generado_en) DATOS_EN = resumen.generado_en;
+  return resumen;
 }
 async function cargaCatalogoEntero() {
   const cat = await apiGet('/publico/catalogo', 300_000);
@@ -2293,18 +2303,32 @@ function cifrasCatalogo(grupos) {
   return { temporadas: temporadas.size, competiciones: competiciones.size, federaciones: federaciones.size,
     partidos: conDato || !sinDato ? partidos : null, partidosParciales: conDato > 0 && sinDato > 0 };
 }
-function pintaCifras(caja, grupos) {
-  if (!grupos || !grupos.length) return;
-  const c = cifrasCatalogo(grupos);
+function cifrasDeResumen(resumen, codigo) {
+  const bruto = resumen && resumen.cifras && (codigo ? resumen.cifras[codigo] : resumen.cifras.total);
+  if (!bruto || typeof bruto !== 'object' || !Number.isFinite(Number(bruto.temporadas))) return null;
+  return {
+    temporadas: Number(bruto.temporadas),
+    competiciones: Number(bruto.competiciones) || 0,
+    federaciones: Number(bruto.federaciones) || 0,
+    partidos: bruto.partidos === null || bruto.partidos === undefined ? null : numeroFinito(bruto.partidos),
+    partidosParciales: Boolean(bruto.partidos_parciales),
+  };
+}
+function pintaCifrasResumen(caja, c) {
+  if (!c || !c.temporadas) return;
   const lista = [['Temporadas', c.temporadas], ['Competiciones', c.competiciones], PORTAL ? null : ['Federaciones', c.federaciones],
     [c.partidosParciales ? 'Partidos publicados, al menos' : 'Partidos publicados', c.partidos]].filter(Boolean);
   caja.replaceChildren(h('dl', { class: 'panel-datos', 'aria-label': 'Datos publicados' },
     lista.map(([texto, n]) => h('div', null, h('dt', null, texto), h('dd', null, n === null ? '—' : n.toLocaleString('es-ES'))))));
 }
+function pintaCifras(caja, grupos) {
+  if (!grupos || !grupos.length) return;
+  pintaCifrasResumen(caja, cifrasCatalogo(grupos));
+}
 /* Dirección general: elegir federación. Se pinta sin esperar al servidor. */
 async function vistaInicioGeneral(cont, token) {
   ponTitulo('Fondo Popular — Fútbol federado de Castilla y León y Extremadura');
-  const catalogo = cargaCatalogoEntero().catch(() => null);
+  const resumenP = cargaCatalogoResumen().catch(() => null);
   const cifras = h('div', { class: 'hueco-cifras' });
   const hueco = h('div', null, hayGuardadosAqui() ? cargando('Cargando tus favoritos…')
     : h('p', { class: 'sub' }, 'Guarda tus equipos y competiciones y los verás aquí al volver. No hace falta cuenta.'));
@@ -2312,7 +2336,13 @@ async function vistaInicioGeneral(cont, token) {
     h('div', null, h('h1', null, 'El fútbol federado, cerca de ti'),
       h('p', { class: 'hero-desc u-mt-4' }, 'Elige tu federación para ver resultados, clasificaciones, calendario y actas.')),
     accesosFederaciones(), hueco, cifras));
-  const cifrasListas = catalogo.then((cat) => { if (token === tokenRender && cat) pintaCifras(cifras, cat.grupos); });
+  const cifrasListas = resumenP.then(async (r) => {
+    if (token !== tokenRender) return;
+    const c = cifrasDeResumen(r);
+    if (c) { pintaCifrasResumen(cifras, c); return; }
+    const cat = await cargaCatalogoEntero().catch(() => null);
+    if (token === tokenRender && cat) pintaCifras(cifras, cat.grupos);
+  });
   if (hayGuardadosAqui()) {
     const favoritos = await seccionFavoritos();
     if (token !== tokenRender) return;
@@ -2323,7 +2353,7 @@ async function vistaInicioGeneral(cont, token) {
 /* Portada de una federación: buscador, favoritos y puertas de entrada. */
 async function vistaInicioPortal(cont, token) {
   ponTitulo('Fútbol de ' + PORTAL.nombre + ' — Fondo Popular');
-  const catalogo = cargaCatalogo().catch(() => null);
+  const resumenCatalogo = cargaCatalogoResumen().catch(() => null);
   const conFavoritos = hayGuardadosAqui();
   const input = h('input', { type: 'search', name: 'q', id: 'buscar-portada', placeholder: 'Equipo, jugador, árbitro o campo…', autocomplete: 'off', minlength: '2', required: true });
   const buscador = h('form', {
@@ -2367,7 +2397,22 @@ async function vistaInicioPortal(cont, token) {
     if (token === tokenRender) favoritos.replaceChildren(...(seccion ? [seccion] : []));
   };
   const pintaCuentas = async () => {
-    const cat = await catalogo;
+    const r = await resumenCatalogo;
+    if (token !== tokenRender) return;
+    const cifrasResumen = cifrasDeResumen(r, PORTAL.codigo);
+    const atajosResumen = r && r.atajos && r.atajos[PORTAL.codigo];
+    if (cifrasResumen && atajosResumen && typeof atajosResumen === 'object') {
+      pintaCifrasResumen(cifras, cifrasResumen);
+      const conteos = atajosResumen[temp];
+      if (!conteos) return;
+      for (const a of atajos) {
+        const n = Number(conteos[claveFiltroAtajo(a.filtro)] || 0);
+        if (n) a.cuenta.textContent = plural(n, 'grupo', 'grupos'); else a.li.remove();
+      }
+      for (const caja of new Set(atajos.map((a) => a.caja))) if (!caja.querySelector('li')) caja.remove();
+      return;
+    }
+    const cat = await cargaCatalogo().catch(() => null);
     if (token !== tokenRender || !cat) return;
     pintaCifras(cifras, cat.grupos);
     const grupos = (cat.grupos || []).filter((g) => g.temporada === temp);
@@ -6294,5 +6339,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, situaPestanaActiva, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos, vistaGuardados, guardadosConFederacion, ESTADOS_VIGENTE, inscripcionesVigentes, estadoVigenteDe, inscripcionesDe, eligeInscripcion, equipoEfectivo, claveEquipoGuardado, sinEquiposRepetidos, actualizaEquiposVigentes, actualizaGuardadosVigentes, idABase36, idDeBase36, controlTraspaso, codificaTraspaso, extraeCodigoTraspaso, decodificaTraspaso, enlaceTraspaso, preparaImportacion, fusionaGuardados, limpiaParametroImporta, tarjetaEquipoGuardado };
+  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, situaPestanaActiva, cifrasCatalogo, cifrasDeResumen, claveFiltroAtajo, cargaCatalogoResumen, vistaInicioGeneral, vistaInicioPortal, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos, vistaGuardados, guardadosConFederacion, ESTADOS_VIGENTE, inscripcionesVigentes, estadoVigenteDe, inscripcionesDe, eligeInscripcion, equipoEfectivo, claveEquipoGuardado, sinEquiposRepetidos, actualizaEquiposVigentes, actualizaGuardadosVigentes, idABase36, idDeBase36, controlTraspaso, codificaTraspaso, extraeCodigoTraspaso, decodificaTraspaso, enlaceTraspaso, preparaImportacion, fusionaGuardados, limpiaParametroImporta, tarjetaEquipoGuardado };
 }
