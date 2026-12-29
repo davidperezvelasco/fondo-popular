@@ -1683,6 +1683,7 @@ async function guardadosConFederacion() {
     }
     if (cambios) guardaGuardados(g);
   }
+  await actualizaGuardadosVigentes(g);
   return g;
 }
 /* Lo guardado que toca en este portal; lo que no se sabe de quién es se enseña antes que esconderlo. */
@@ -1694,6 +1695,226 @@ function estaGuardado(tipo, id) {
   const g = leeGuardados();
   const clave = String(id);
   return g[tipo].some((x) => String(tipo === 'competiciones' ? x.grupo_id : x.equipo_id) === clave);
+}
+
+/* ---------- guardados: vigencia entre temporadas ---------- */
+
+const ESTADOS_VIGENTE = ['vigente', 'sin_equipo_esta_temporada', 'por_revisar', 'no_disponible'];
+const VIGENTES_LOTE = 12;
+let falloVigentes = '';
+
+function inscripcionesVigentes(lista) {
+  if (!Array.isArray(lista)) return [];
+  const salida = [];
+  for (const i of lista) {
+    if (!i || typeof i !== 'object') continue;
+    const id = Number(i.equipo_id);
+    if (!esEnteroPositivo(id)) continue;
+    salida.push({
+      equipo_id: id,
+      nombre: typeof i.nombre === 'string' ? i.nombre : null,
+      grupo_id: esEnteroPositivo(Number(i.grupo_id)) ? Number(i.grupo_id) : null,
+      grupo: typeof i.grupo === 'string' ? i.grupo : null,
+      edicion: typeof i.edicion === 'string' ? i.edicion : null,
+      temporada: typeof i.temporada === 'string' ? i.temporada : null,
+    });
+  }
+  return salida;
+}
+function estadoVigenteDe(g) {
+  return g && ESTADOS_VIGENTE.includes(g.vigente) ? g.vigente : '';
+}
+function inscripcionesDe(g) {
+  return estadoVigenteDe(g) === 'vigente' ? inscripcionesVigentes(g && g.inscripciones) : [];
+}
+function eligeInscripcion(inscripciones, proximoEquipoId = null) {
+  const lista = inscripcionesVigentes(inscripciones);
+  if (proximoEquipoId !== null && proximoEquipoId !== undefined && proximoEquipoId !== '') {
+    const p = lista.find((i) => i.equipo_id === Number(proximoEquipoId));
+    if (p) return p;
+  }
+  return lista[0] || null;
+}
+function equipoEfectivo(g, proximoEquipoId = null) {
+  const ins = eligeInscripcion(g && g.inscripciones, proximoEquipoId);
+  if (estadoVigenteDe(g) === 'vigente' && ins) return ins.equipo_id;
+  return Number(g && g.equipo_id);
+}
+function claveEquipoGuardado(g) {
+  return String(equipoEfectivo(g));
+}
+function sinEquiposRepetidos(lista) {
+  const vistos = new Set();
+  return (Array.isArray(lista) ? lista : []).filter((x) => {
+    const clave = claveEquipoGuardado(x);
+    if (vistos.has(clave)) return false;
+    vistos.add(clave);
+    return true;
+  });
+}
+function actualizaEquiposVigentes(equipos, respuestas, fecha) {
+  const porPedido = new Map();
+  for (const r of Array.isArray(respuestas) ? respuestas : []) {
+    if (!r || typeof r !== 'object') continue;
+    const pedido = Number(r.pedido);
+    if (!esEnteroPositivo(pedido)) continue;
+    if (!ESTADOS_VIGENTE.includes(r.estado)) continue;
+    porPedido.set(pedido, r);
+  }
+  let cambios = false;
+  for (const x of Array.isArray(equipos) ? equipos : []) {
+    if (!x || typeof x !== 'object') continue;
+    const r = porPedido.get(Number(x.equipo_id));
+    if (!r) continue;
+    x.vigente = r.estado;
+    if (fecha) x.comprobado_en = fecha;
+    if (r.estado === 'vigente') x.inscripciones = inscripcionesVigentes(r.inscripciones);
+    else delete x.inscripciones;
+    cambios = true;
+  }
+  return cambios;
+}
+async function actualizaGuardadosVigentes(g) {
+  const hoy = diaMadrid();
+  if (falloVigentes === hoy) return g;
+  const equipos = g && Array.isArray(g.equipos) ? g.equipos : [];
+  const pendientes = [];
+  for (const x of equipos) {
+    if (!x || typeof x !== 'object') continue;
+    const id = Number(x.equipo_id);
+    if (!esEnteroPositivo(id) || x.comprobado_en === hoy || pendientes.includes(id)) continue;
+    pendientes.push(id);
+  }
+  if (!pendientes.length) return g;
+  try {
+    let cambios = false;
+    for (let i = 0; i < pendientes.length; i += VIGENTES_LOTE) {
+      const lote = pendientes.slice(i, i + VIGENTES_LOTE);
+      const datos = await apiGet('/publico/equipos-vigentes' + '?' + 'ids=' + lote.join(','), 0);
+      if (actualizaEquiposVigentes(equipos, datos, hoy)) cambios = true;
+    }
+    falloVigentes = '';
+    if (cambios) guardaGuardados(g);
+  } catch { falloVigentes = hoy; }
+  return g;
+}
+
+/* ---------- traspaso de guardados por codigo o enlace ---------- */
+
+function idABase36(id) {
+  return Number(id).toString(36);
+}
+function idDeBase36(texto) {
+  if (!/^[0-9a-z]+$/.test(texto) || texto.length > 12) return null;
+  const n = parseInt(texto, 36);
+  if (!Number.isSafeInteger(n) || !esEnteroPositivo(n)) return null;
+  return n.toString(36) === texto ? n : null;
+}
+function controlTraspaso(cuerpo) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < cuerpo.length; i += 1) {
+    h ^= cuerpo.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36).padStart(7, '0');
+}
+function idsGuardados(lista, campo) {
+  const vistos = new Set();
+  const salida = [];
+  for (const x of Array.isArray(lista) ? lista : []) {
+    const id = Number(x && typeof x === 'object' ? x[campo] : x);
+    if (!esEnteroPositivo(id) || vistos.has(id)) continue;
+    vistos.add(id);
+    salida.push(id);
+    if (salida.length >= 300) break;
+  }
+  return salida;
+}
+function codificaTraspaso(g) {
+  const equipos = idsGuardados(g && g.equipos, 'equipo_id');
+  const competiciones = idsGuardados(g && g.competiciones, 'grupo_id');
+  if (!equipos.length && !competiciones.length) return '';
+  const cuerpo = '1.e' + equipos.map(idABase36).join('-') + '.g' + competiciones.map(idABase36).join('-');
+  return cuerpo + '.' + controlTraspaso(cuerpo);
+}
+function extraeCodigoTraspaso(texto) {
+  const t = String(texto || '').trim();
+  if (!t) return '';
+  const m = /(?:[?#&]|^)importa=([^&#\s]+)/.exec(t);
+  if (m) {
+    try { return decodeURIComponent(m[1]).replace(/\s+/g, ''); } catch { return ''; }
+  }
+  return t.replace(/\s+/g, '');
+}
+function leeListaBase36(parte) {
+  if (!parte) return [];
+  const salida = [];
+  for (const t of parte.split('-')) {
+    const n = idDeBase36(t);
+    if (!n) return null;
+    if (!salida.includes(n)) salida.push(n);
+    if (salida.length > 300) return null;
+  }
+  return salida;
+}
+function decodificaTraspaso(texto) {
+  const codigo = extraeCodigoTraspaso(texto);
+  if (!codigo || codigo.length > 7000) return null;
+  const m = /^1\.e((?:[0-9a-z]+(?:-[0-9a-z]+)*)?)\.g((?:[0-9a-z]+(?:-[0-9a-z]+)*)?)\.([0-9a-z]{7})$/.exec(codigo);
+  if (!m) return null;
+  const cuerpo = codigo.slice(0, codigo.lastIndexOf('.'));
+  if (controlTraspaso(cuerpo) !== m[3]) return null;
+  const equipos = leeListaBase36(m[1]);
+  const competiciones = leeListaBase36(m[2]);
+  if (!equipos || !competiciones) return null;
+  if (!equipos.length && !competiciones.length) return null;
+  return { equipos, competiciones };
+}
+function enlaceTraspaso(codigo, base = '') {
+  const limpio = extraeCodigoTraspaso(codigo);
+  if (!decodificaTraspaso(limpio)) return '';
+  const raiz = base || (typeof location !== 'undefined' ? String(location.href || '').replace(/#.*$/, '') : '');
+  return raiz + '#/guardados' + '?' + 'importa=' + limpio;
+}
+function preparaImportacion(g, datos) {
+  const base = saneaGuardados(g);
+  const idsEq = idsGuardados(datos && datos.equipos, 'equipo_id');
+  const idsComp = idsGuardados(datos && datos.competiciones, 'grupo_id');
+  const equipos = idsEq.filter((id) => !base.equipos.some((x) => Number(x.equipo_id) === id));
+  const competiciones = idsComp.filter((id) => !base.competiciones.some((x) => Number(x.grupo_id) === id));
+  return { equipos, competiciones, yaEstaban: idsEq.length + idsComp.length - equipos.length - competiciones.length };
+}
+function fusionaGuardados(g, datos) {
+  const base = saneaGuardados(g);
+  const anadidos = { equipos: [], competiciones: [] };
+  for (const id of idsGuardados(datos && datos.equipos, 'equipo_id')) {
+    if (base.equipos.some((x) => Number(x.equipo_id) === id)) continue;
+    if (base.equipos.length >= 300) break;
+    base.equipos.push({ equipo_id: id });
+    anadidos.equipos.push(id);
+  }
+  for (const id of idsGuardados(datos && datos.competiciones, 'grupo_id')) {
+    if (base.competiciones.some((x) => Number(x.grupo_id) === id)) continue;
+    if (base.competiciones.length >= 300) break;
+    base.competiciones.push({ grupo_id: id });
+    anadidos.competiciones.push(id);
+  }
+  return { guardados: base, anadidos, total: anadidos.equipos.length + anadidos.competiciones.length };
+}
+function limpiaParametroImporta() {
+  try {
+    if (typeof location === 'undefined' || typeof history === 'undefined' || !history.replaceState) return;
+    const hash = String(location.hash || '');
+    if (!/[?&]importa=/.test(hash)) return;
+    const i = hash.indexOf('?');
+    const camino = i >= 0 ? hash.slice(0, i) : hash;
+    const params = new URLSearchParams(i >= 0 ? hash.slice(i + 1) : '');
+    params.delete('importa');
+    const query = params.toString();
+    const destino = camino + (query ? '?' + query : '');
+    const base = (location.pathname || '') + (location.search || '');
+    history.replaceState(history.state, '', base + destino);
+  } catch { /* sin historial */ }
 }
 
 /* ---------- componentes ---------- */
@@ -1932,23 +2153,56 @@ function resumenEquipo(partidos, hoy, ctx) {
   return { ultimo: orden.filter(tieneRes).pop() || null, proximo: orden.find((p) => esPartidoPendiente(p, ctx) && fecha(p) >= hoy) || null };
 }
 /* Tarjeta de favorito. Si no se puede leer, se dice: un favorito nunca desaparece en silencio. */
-function tarjetaFavorito({ ruta, nombre, detalle, icono, lineas, error, fed }) {
+function tarjetaFavorito({ ruta, nombre, detalle, icono, lineas, error, fed, nota }) {
   return h('article', { class: 'tarjeta tarjeta-seguimiento' },
     h('div', { class: 'seguimiento-cabecera' }, icono,
       h('div', { class: 'seguimiento-titulo' }, enlaceEn(fed, ruta, { class: 'seguimiento-nombre' }, nombre),
         detalle ? h('span', { class: 'sub' }, detalle) : null)),
+    nota ? h('p', { class: 'sub seguimiento-nota' }, nota) : null,
     error ? h('p', { class: 'sub' }, 'No se ha podido cargar ahora.') : (lineas || []).filter(Boolean).map((l) => h('div', { class: 'seguimiento-linea' },
       h('span', { class: 'etiqueta' }, l.titulo),
       l.ruta ? enlaceEn(fed, l.ruta, { class: 'seguimiento-valor' }, l.valor) : h('span', { class: 'seguimiento-valor' }, l.valor),
       l.nota ? h('span', { class: 'sub' }, l.nota) : null)));
 }
 async function tarjetaEquipoGuardado(g) {
-  const ruta = '/equipo/' + g.equipo_id;
-  let ficha;
-  try { ficha = await apiGet('/ficha/equipo/' + g.equipo_id, 120_000); } catch { ficha = null; }
+  const estado = estadoVigenteDe(g);
+  const ins = inscripcionesDe(g);
+  const varias = ins.length > 1;
+  let elegida = eligeInscripcion(ins);
+  let id = elegida ? elegida.equipo_id : Number(g.equipo_id);
+  let ficha = null;
+  let porProximo = false;
+  if (estado === 'vigente' && varias) {
+    const hoy = diaMadrid();
+    const fichas = await Promise.all(ins.map((i) => apiGet('/ficha/equipo/' + i.equipo_id, 120_000).catch(() => null)));
+    let mejor = null;
+    ins.forEach((i, k) => {
+      const f = fichas[k];
+      if (!f) return;
+      const r = resumenEquipo(f.partidos, hoy);
+      if (!r.proximo) return;
+      const fecha = fechaIsoCorta(r.proximo.fecha_prevista || r.proximo.fecha);
+      if (!mejor || fecha < mejor.fecha) mejor = { i, f, fecha };
+    });
+    if (mejor) {
+      elegida = mejor.i; id = mejor.i.equipo_id; ficha = mejor.f; porProximo = true;
+    } else {
+      const k = ins.findIndex((i) => i.equipo_id === id);
+      if (k >= 0) ficha = fichas[k];
+    }
+  }
+  if (!ficha) {
+    try { ficha = await apiGet('/ficha/equipo/' + id, 120_000); } catch { ficha = null; }
+  }
   const e = ficha && ficha.equipo;
   const fed = (e && e.federacion) || g.federacion;
-  if (!e) return tarjetaFavorito({ fed, ruta, nombre: g.equipo || 'Equipo', detalle: nombreBonito(g.edicion || ''), icono: escudo(g.equipo || '', 'escudo-grande'), error: true });
+  const nota = estado === 'sin_equipo_esta_temporada'
+    ? 'Aún sin equipo en ' + temporadaActual()
+    : estado === 'por_revisar' ? 'Hay que elegir el equipo de esta temporada.'
+      : estado === 'no_disponible' ? 'No disponible ahora.'
+        : varias ? (porProximo ? 'Tiene varias inscripciones; se muestra la del próximo partido.' : 'Tiene varias inscripciones; se muestra la primera.') : null;
+  const ruta = '/equipo/' + id;
+  if (!e) return tarjetaFavorito({ fed, ruta, nombre: (elegida && elegida.nombre) || g.equipo || 'Equipo', detalle: nombreBonito((elegida && elegida.edicion) || g.edicion || ''), icono: escudo(g.equipo || '', 'escudo-grande'), error: true, nota });
   let fila = null;
   if (e.grupo_id) {
     const [comp, aux] = await Promise.all([apiGet('/publico/competicion/' + e.grupo_id, 120_000).catch(() => null), cargaEquipos(e.grupo_id)]);
@@ -1961,6 +2215,7 @@ async function tarjetaEquipoGuardado(g) {
     fed, ruta, nombre: e.nombre_en_fuente || g.equipo || 'Equipo',
     detalle: [sinRepetidos(nombreBonito(e.edicion), nombreGrupo(e.grupo, e)), e.temporada].filter(Boolean).join(' · '),
     icono: escudo(e.nombre_en_fuente || g.equipo || '', 'escudo-grande', ficha.escudo),
+    nota,
     lineas: [
       fila && fila.posicion ? { titulo: 'Clasificación', valor: fila.posicion + 'º · ' + plural(Number(fila.puntos), 'punto', 'puntos'), ruta: '/competicion/' + e.grupo_id } : null,
       ultimo ? { titulo: 'Último resultado', valor: ultimo.goles_propios + ' - ' + ultimo.goles_rival + ' · ' + (ultimo.rival || '—'),
@@ -1999,15 +2254,16 @@ function accesosFederaciones() {
 const MAX_FAVORITOS_PORTADA = 8;
 async function seccionFavoritos() {
   const { equipos, competiciones } = guardadosDe(await guardadosConFederacion(), PORTAL && PORTAL.codigo);
-  if (!equipos.length && !competiciones.length) return null;
+  const equiposVis = sinEquiposRepetidos(equipos);
+  if (!equiposVis.length && !competiciones.length) return null;
   /* Como máximo MAX_FAVORITOS_PORTADA tarjetas en total entre equipos y competiciones. */
-  const eqVis = equipos.slice(0, MAX_FAVORITOS_PORTADA);
+  const eqVis = equiposVis.slice(0, MAX_FAVORITOS_PORTADA);
   const compVis = competiciones.slice(0, Math.max(0, MAX_FAVORITOS_PORTADA - eqVis.length));
   const [tarEquipos, tarComps] = await Promise.all([
     Promise.all(eqVis.map(tarjetaEquipoGuardado)),
     Promise.all(compVis.map(tarjetaCompeticionGuardada)),
   ]);
-  const total = equipos.length + competiciones.length;
+  const total = equiposVis.length + competiciones.length;
   return h('section', { 'aria-labelledby': 'tit-favoritos' },
     h('div', { class: 'fila-titulo' }, h('h2', { id: 'tit-favoritos' }, 'Tus favoritos'),
       enlace('/guardados', { class: 'boton-secundario' }, total > tarEquipos.length + tarComps.length ? 'Ver los ' + total : 'Gestionar')),
@@ -3870,8 +4126,8 @@ async function copiaTexto(texto, caja) {
     await navigator.clipboard.writeText(texto);
     return true;
   } catch { /* sin portapapeles o sin permiso */ }
-  caja.focus();
-  caja.select();
+  if (caja.focus) caja.focus();
+  if (caja.select) caja.select();
   try { return document.execCommand('copy'); } catch { return false; }
 }
 function botonWidget(parametro, id, nombre) {
@@ -4574,8 +4830,11 @@ async function vistaJugador(cont, token, ruta) {
   if (bloqueOtros) bloques.push(bloqueOtros);
   cont.appendChild(h('div', { class: 'pila' }, ...bloques));
 }
-async function vistaGuardados(cont, token, avisoCambio = null) {
+async function vistaGuardados(cont, token, avisoCambio = null, ruta = null) {
   ponTitulo('Guardados — Fondo Popular');
+  const params = ruta && ruta.params ? ruta.params : null;
+  const codigoUrl = params && typeof params.get === 'function' ? params.get('importa') : null;
+  if (codigoUrl !== null) limpiaParametroImporta();
   const todo = await guardadosConFederacion();
   if (token !== tokenRender) return;
   vacia(cont);
@@ -4589,32 +4848,142 @@ async function vistaGuardados(cont, token, avisoCambio = null) {
     toggleGuardado(cambio.tipo, cambio.item);
     vistaGuardados(cont, token, { tipo: cambio.tipo, item: cambio.item, nombre: cambio.nombre, restaurado: true });
   };
-  const bloque = (titulo, tipo, lista, crearEnlace) => h('section', null,
-    h('h2', null, titulo),
-    lista.length ? h('div', { class: 'tarjeta u-mt-8' }, lista.map((item) => {
-      const id = tipo === 'competiciones' ? item.grupo_id : item.equipo_id;
-      const nombre = crearEnlace.texto(item);
-      const contenido = [h('span', null, h('strong', null, nombre), h('span', { class: 'sub u-block' }, crearEnlace.contexto(item))),
-        h('button', {
-          type: 'button', class: 'boton-fantasma', 'data-foco': 'quitar-' + tipo + '-' + id,
-          'aria-label': 'Quitar ' + nombre + ' de guardados',
-          onclick: () => quitar(tipo, item, nombre),
-        }, 'Quitar')];
-      return h('div', { class: 'resultado-busqueda' },
-        enlaceEn(item.federacion, crearEnlace.ruta(item), { class: 'u-flex-col', 'data-foco': 'guardados-' + tipo + '-' + id }, contenido.slice(0, 1)),
-        contenido[1]);
-    })) : h('div', { class: 'tarjeta tarjeta-pad u-mt-8' }, h('p', { class: 'muted' }, 'No hay nada guardado todavía.')));
+  const bloque = (titulo, tipo, lista, crearEnlace) => {
+    const visibles = tipo === 'equipos' ? sinEquiposRepetidos(lista) : lista;
+    return h('section', null,
+      h('h2', null, titulo),
+      visibles.length ? h('div', { class: 'tarjeta u-mt-8' }, visibles.map((item) => {
+        const id = tipo === 'competiciones' ? item.grupo_id : equipoEfectivo(item);
+        const nombre = crearEnlace.texto(item);
+        const contenido = [h('span', null, h('strong', null, nombre), crearEnlace.contexto(item)),
+          h('button', {
+            type: 'button', class: 'boton-fantasma', 'data-foco': 'quitar-' + tipo + '-' + id,
+            'aria-label': 'Quitar ' + nombre + ' de guardados',
+            onclick: () => quitar(tipo, item, nombre),
+          }, 'Quitar')];
+        return h('div', { class: 'resultado-busqueda' },
+          enlaceEn(item.federacion, crearEnlace.ruta(item), { class: 'u-flex-col', 'data-foco': 'guardados-' + tipo + '-' + id }, contenido.slice(0, 1)),
+          contenido[1]);
+      })) : h('div', { class: 'tarjeta tarjeta-pad u-mt-8' }, h('p', { class: 'muted' }, 'No hay nada guardado todavía.')));
+  };
   const textoAviso = avisoCambio
-    ? (avisoCambio.restaurado
-      ? '«' + avisoCambio.nombre + '» vuelve a estar en Guardados.'
-      : 'Se ha quitado «' + avisoCambio.nombre + '» de Guardados.')
+    ? (avisoCambio.importado
+      ? avisoCambio.texto
+      : (avisoCambio.restaurado
+        ? '«' + avisoCambio.nombre + '» vuelve a estar en Guardados.'
+        : 'Se ha quitado «' + avisoCambio.nombre + '» de Guardados.'))
     : '';
   const cajaAviso = avisoCambio ? h('div', { class: 'aviso aviso-info' },
     h('span', null, textoAviso),
-    avisoCambio.restaurado ? null : h('button', {
+    avisoCambio.restaurado || avisoCambio.importado ? null : h('button', {
       type: 'button', class: 'boton-secundario', 'data-foco': 'guardados-deshacer',
       onclick: () => deshacer(avisoCambio),
     }, 'Deshacer')) : null;
+
+  const cajaCompartir = h('div', { class: 'traspaso' });
+  const pintarCompartir = () => {
+    const codigo = codificaTraspaso(todo);
+    vacia(cajaCompartir);
+    if (!codigo) {
+      cajaCompartir.appendChild(h('p', { class: 'sub', role: 'status' }, 'No hay nada guardado que compartir todavía.'));
+      return;
+    }
+    const enlace = enlaceTraspaso(codigo);
+    const cajaCodigo = h('textarea', { id: 'guardados-codigo-generado', class: 'traspaso-codigo', rows: '2', readonly: true, spellcheck: 'false' });
+    cajaCodigo.value = codigo;
+    const cajaEnlace = h('textarea', { id: 'guardados-enlace-generado', class: 'traspaso-codigo', rows: '3', readonly: true, spellcheck: 'false' });
+    cajaEnlace.value = enlace;
+    const estado = h('p', { class: 'sub', role: 'status' });
+    const copiar = async (valor, caja) => {
+      estado.textContent = (await copiaTexto(valor, caja))
+        ? 'Copiado.' : 'No se ha podido copiar solo: el texto está seleccionado, cópialo con Ctrl+C o manteniendo pulsado.';
+    };
+    cajaCompartir.appendChild(h('div', { class: 'campo' },
+      h('label', { for: 'guardados-codigo-generado' }, 'Código para pegar en otro dispositivo'),
+      cajaCodigo));
+    cajaCompartir.appendChild(h('div', { class: 'campo' },
+      h('label', { for: 'guardados-enlace-generado' }, 'Enlace para abrir Guardados con estos guardados'),
+      cajaEnlace));
+    cajaCompartir.appendChild(h('div', { class: 'traspaso-acciones' },
+      h('button', { type: 'button', class: 'boton', onclick: () => copiar(codigo, cajaCodigo) }, 'Copiar código'),
+      h('button', { type: 'button', class: 'boton-secundario', onclick: () => copiar(enlace, cajaEnlace) }, 'Copiar enlace'),
+      estado));
+  };
+  const compartirBoton = h('button', {
+    type: 'button', class: 'boton-secundario', 'data-foco': 'guardados-compartir',
+    disabled: !todo.equipos.length && !todo.competiciones.length,
+    onclick: pintarCompartir,
+  }, 'Compartir/Traspasar guardados');
+
+  const cajaConfirmacion = h('div', { class: 'traspaso-confirmacion', 'aria-live': 'polite' });
+  const pintarError = (texto) => {
+    vacia(cajaConfirmacion);
+    cajaConfirmacion.appendChild(h('div', { class: 'aviso aviso-error', role: 'alert' }, texto));
+  };
+  const pintarPrevia = (datos) => {
+    const previa = preparaImportacion(leeGuardados(), datos);
+    const total = previa.equipos.length + previa.competiciones.length;
+    vacia(cajaConfirmacion);
+    if (!total) {
+      cajaConfirmacion.appendChild(h('p', { class: 'sub', role: 'status' },
+        'Todo lo de este código ya está en tus guardados. No se ha cambiado nada.'));
+      return;
+    }
+    const items = [
+      ...previa.equipos.map((id) => 'Equipo (id ' + id + ')'),
+      ...previa.competiciones.map((id) => 'Competición (id ' + id + ')'),
+    ];
+    const lista = h('ul', { class: 'traspaso-lista' }, items.map((t) => h('li', null, t)));
+    const confirmar = () => {
+      const fusion = fusionaGuardados(leeGuardados(), datos);
+      if (fusion.total > 0) guardaGuardados(fusion.guardados);
+      const texto = fusion.total > 0
+        ? (fusion.total === 1 ? 'Se ha añadido ' : 'Se han añadido ') + plural(fusion.total, 'guardado', 'guardados') + ' a Guardados.'
+        : 'No había nada nuevo que añadir.';
+      anuncia(texto);
+      vistaGuardados(cont, token, { importado: true, texto });
+    };
+    const cancelar = () => {
+      vacia(cajaConfirmacion);
+      campoCodigo.value = '';
+      if (campoCodigo.focus) campoCodigo.focus({ preventScroll: true });
+    };
+    cajaConfirmacion.appendChild(h('div', { class: 'aviso aviso-info', role: 'status' },
+      h('strong', null, (total === 1 ? 'Se añadirá ' : 'Se añadirán ') + plural(total, 'guardado', 'guardados') + ':'),
+      lista,
+      previa.yaEstaban > 0 ? h('p', { class: 'sub' }, 'Ya tenías ' + plural(previa.yaEstaban, 'guardado', 'guardados') + ' de este código y no se duplican.') : null,
+      h('p', { class: 'sub' }, 'Solo se añaden a lo que ya tengas; no se borra nada.'),
+      h('div', { class: 'traspaso-acciones' },
+        h('button', { type: 'button', class: 'boton', 'data-foco': 'guardados-anadir', onclick: confirmar }, 'Añadir a mis guardados'),
+        h('button', { type: 'button', class: 'boton-secundario', onclick: cancelar }, 'Cancelar'))));
+  };
+  const campoCodigo = h('textarea', {
+    id: 'guardados-codigo', class: 'traspaso-codigo', rows: '2', spellcheck: 'false',
+    placeholder: 'Pega aquí el código o el enlace', 'data-foco': 'guardados-codigo',
+    oninput: () => {
+      const datos = decodificaTraspaso(campoCodigo.value);
+      if (datos) pintarPrevia(datos);
+      else if (campoCodigo.value.trim()) vacia(cajaConfirmacion);
+    },
+  });
+  const comprobarCodigo = () => {
+    const datos = decodificaTraspaso(campoCodigo.value);
+    if (!datos) {
+      pintarError('El código no es válido o está incompleto. No se ha cambiado nada.');
+      return;
+    }
+    pintarPrevia(datos);
+  };
+  const formImportar = h('form', {
+    class: 'traspaso',
+    onsubmit: (ev) => { ev.preventDefault(); comprobarCodigo(); },
+  },
+    h('div', { class: 'campo' },
+      h('label', { for: 'guardados-codigo' }, 'Pegar código o enlace'),
+      campoCodigo),
+    h('div', { class: 'traspaso-acciones' },
+      h('button', { type: 'submit', class: 'boton-secundario', 'data-foco': 'guardados-comprobar' }, 'Comprobar código')));
+
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Guardados')),
     h('h1', null, 'Guardados'),
@@ -4623,17 +4992,53 @@ async function vistaGuardados(cont, token, avisoCambio = null) {
     cajaAviso,
     bloque('Competiciones', 'competiciones', g.competiciones, {
       texto: (x) => nombreBonito(x.edicion) || 'Competición',
-      contexto: (x) => [nombreGrupo(x.grupo, x), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '),
+      contexto: (x) => [h('span', { class: 'sub u-block' },
+        [nombreGrupo(x.grupo, x), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '))],
       ruta: (x) => '/competicion/' + x.grupo_id,
     }),
     bloque('Equipos', 'equipos', g.equipos, {
-      texto: (x) => x.equipo || 'Equipo',
-      contexto: (x) => [nombreBonito(x.edicion), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '),
-      ruta: (x) => '/equipo/' + x.equipo_id,
-    })));
+      texto: (x) => {
+        const ins = inscripcionesDe(x);
+        return x.equipo || (ins[0] && ins[0].nombre) || 'Equipo';
+      },
+      contexto: (x) => {
+        const estado = estadoVigenteDe(x);
+        const ins = inscripcionesDe(x);
+        const base = [nombreBonito((estado === 'vigente' && ins[0] && ins[0].edicion) || x.edicion),
+          x.federacion ? (FED[x.federacion] || x.federacion) : '',
+          (estado === 'vigente' && ins[0] && ins[0].temporada) || x.temporada].filter(Boolean).join(' · ');
+        const salida = [h('span', { class: 'sub u-block' }, base)];
+        if (estado === 'vigente' && ins.length > 1) salida.push(h('span', { class: 'guardados-estado' }, 'Tiene varias inscripciones esta temporada; se enlaza la primera.'));
+        else if (estado === 'sin_equipo_esta_temporada') salida.push(h('span', { class: 'guardados-estado' }, 'Aún sin equipo en ' + temporadaActual()));
+        else if (estado === 'por_revisar') salida.push(h('span', { class: 'guardados-estado' }, 'Hay que elegir el equipo de esta temporada.'));
+        else if (estado === 'no_disponible') salida.push(h('span', { class: 'guardados-estado' }, 'No disponible ahora.'));
+        return salida;
+      },
+      ruta: (x) => '/equipo/' + equipoEfectivo(x),
+    }),
+    h('section', null,
+      h('h2', null, 'Compartir o traspasar guardados'),
+      h('div', { class: 'tarjeta tarjeta-pad u-mt-8 traspaso' },
+        h('p', { class: 'sub' }, 'Pasa tus equipos y competiciones a otro navegador o compártelos con otra persona sin crear cuenta. Solo se añaden a lo que ya haya; nunca se borra nada.'),
+        h('div', { class: 'traspaso-acciones' }, compartirBoton),
+        cajaCompartir,
+        formImportar,
+        cajaConfirmacion))));
+
+  if (codigoUrl !== null) {
+    const datosUrl = decodificaTraspaso(codigoUrl);
+    if (datosUrl) pintarPrevia(datosUrl);
+    else pintarError('El código no es válido o está incompleto. No se ha cambiado nada.');
+  }
   if (avisoCambio) {
-    if (avisoCambio.restaurado) {
-      const id = avisoCambio.tipo === 'competiciones' ? avisoCambio.item.grupo_id : avisoCambio.item.equipo_id;
+    if (avisoCambio.importado) {
+      const campo = cont.querySelectorAll
+        ? [...cont.querySelectorAll('textarea')].find((x) => x.getAttribute('data-foco') === 'guardados-codigo')
+        : null;
+      if (campo) campo.focus({ preventScroll: true });
+      anuncia(textoAviso);
+    } else if (avisoCambio.restaurado) {
+      const id = avisoCambio.tipo === 'competiciones' ? avisoCambio.item.grupo_id : equipoEfectivo(avisoCambio.item);
       const destino = cont.querySelectorAll
         ? [...cont.querySelectorAll('a')].find((x) => x.getAttribute('data-foco') === 'guardados-' + avisoCambio.tipo + '-' + id)
         : null;
@@ -5624,7 +6029,7 @@ async function despacha(ruta, cont, token) {
   if (ruta.tipo === 'arbitro') return vistaArbitro(cont, token, ruta);
   if (ruta.tipo === 'campo') return vistaCampo(cont, token, ruta);
   if (ruta.tipo === 'campos') return vistaCampos(cont, token, ruta);
-  if (ruta.tipo === 'guardados') return vistaGuardados(cont, token);
+  if (ruta.tipo === 'guardados') return vistaGuardados(cont, token, null, ruta);
   ponTitulo('Página no encontrada — Fondo Popular');
   cont.appendChild(h('div', { class: 'pila' },
     h('h1', null, 'Página no encontrada'),
@@ -5889,5 +6294,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, situaPestanaActiva, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos, vistaGuardados };
+  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, situaPestanaActiva, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos, vistaGuardados, guardadosConFederacion, ESTADOS_VIGENTE, inscripcionesVigentes, estadoVigenteDe, inscripcionesDe, eligeInscripcion, equipoEfectivo, claveEquipoGuardado, sinEquiposRepetidos, actualizaEquiposVigentes, actualizaGuardadosVigentes, idABase36, idDeBase36, controlTraspaso, codificaTraspaso, extraeCodigoTraspaso, decodificaTraspaso, enlaceTraspaso, preparaImportacion, fusionaGuardados, limpiaParametroImporta, tarjetaEquipoGuardado };
 }
