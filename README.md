@@ -35,7 +35,7 @@ Parámetros: `clubes`, `equipos` (id de inscripción), `grupos`, `competiciones`
 `categorias` (sólo filtra clubes), `rango` (`proximos`, `hoy`, `finde`, `semana`), `cantidad` (1–20) y `tema`
 (`claro` u `oscuro`; sin él, el del sistema). `allow-same-origin` es necesario: sin él la API responde 403.
 El workflow lo publica y copia `widget.html` como `widget/index.html`. `genera-html.mjs` no lo genera.
-**Pendiente:** botón «Insertar widget» en equipo, club y competición (`front.js`).
+**Botón «Insertar widget»:** disponible en las fichas de equipo, club y competición (rango, cantidad, tema, vista previa en iframe y código para copiar). La vista previa usa `frame-src 'self'`; el widget insertado en webs de terceros debe apuntar a Pages (`X-Frame-Options` del servidor exceptúa `/widget/`).
 
 ## Buscadores y enlaces compartidos
 

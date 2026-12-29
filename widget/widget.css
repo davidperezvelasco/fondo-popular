@@ -46,8 +46,9 @@ a { color: var(--accion); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .suave { color: var(--suave); font-size: 12px; }
-.cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.cabecera h1 { margin: 0; font-size: 16px; }
+.cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cabecera h1 { margin: 0; font-size: 16px; min-width: 0; }
+.cabecera button { white-space: nowrap; flex: none; }
 .cabecera p { margin: 2px 0 0; }
 button {
   font: inherit;

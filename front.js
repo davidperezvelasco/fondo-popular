@@ -2457,6 +2457,7 @@ async function vistaCompeticion(cont, token, ruta) {
     const sinResultadosCategoria = esCategoriaSinResultadosGrupo(contextoGrupo);
     const suspendidaCovid = esCompeticionSuspendidaCovid(contextoGrupo);
 
+    const icsCompeticion = enlaceIcs('competicion', id, sinRepetidos(edicion, grupoNombre));
     const cabeceraCard = h('section', { class: 'tarjeta cabecera-comp' },
       migas(enlace('/', null, 'Inicio'), enlace('/competiciones' + qs({ fed, temp: temporada }), null, fedNombre), h('span', { 'aria-current': 'page' }, grupoNombre || edicion)),
       h('div', { class: 'comp-titulo' },
@@ -2464,8 +2465,9 @@ async function vistaCompeticion(cont, token, ruta) {
           h('h1', { title: [comp.edicion || base.edicion, comp.grupo || base.grupo].filter(Boolean).join(' · ') }, sinRepetidos(edicion, grupoNombre)),
           h('span', { class: 'comp-meta' }, [textoCategoria(categoriaDe({ ...base, ...comp, categoria: gCat?.categoria || comp.categoria || base.categoria })), etiquetaAmbito(ambitoDe(base)), etiquetaDivision(nivelDe(base)), temporada, fedNombre].filter(Boolean).join(' · ')),
           sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null),
-        h('div', { class: 'acciones-ficha' }, botonGuardar, botonWidget('grupos', id, sinRepetidos(edicion, grupoNombre)))),
-      progreso, tabs);
+        h('div', { class: 'acciones-ficha' }, botonGuardar, botonWidget('grupos', id, sinRepetidos(edicion, grupoNombre)),
+          icsCompeticion)),
+      icsCompeticion ? ayudaIcs() : null, progreso, tabs);
 
     const nombreEquipo = (nombre) => {
       const eq = eqDe(nombre);
@@ -3810,6 +3812,26 @@ function botonWidget(parametro, id, nombre) {
     onclick: () => abreDialogoWidget(parametro, id, nombre),
   }, 'Insertar widget');
 }
+/* Feed ICS público: la raíz de la API incluye /api/v1, igual en Pages que servida por el servidor. */
+const TIPOS_ICS = ['equipo', 'competicion', 'campo', 'arbitro'];
+function urlIcs(tipo, id, base = API) {
+  const n = parseId(id);
+  if (!TIPOS_ICS.includes(tipo) || !n || !base) return null;
+  return String(base).replace(/\/+$/, '') + '/publico/ics/' + tipo + '/' + n + '.ics';
+}
+function enlaceIcs(tipo, id, nombre) {
+  const href = urlIcs(tipo, id);
+  if (!href) return null;
+  return h('a', {
+    class: 'boton-secundario enlace-ics', 'data-foco': 'anadir-calendario',
+    href, target: '_blank', rel: 'noopener noreferrer',
+    title: 'Calendario público de ' + (nombre || 'Fondo Popular') + ' sin cuenta: se puede suscribir en Google Calendar, Apple Calendar u Outlook. Se abre en una pestaña nueva.',
+  }, 'Añadir a mi calendario');
+}
+function ayudaIcs() {
+  return h('p', { class: 'sub ics-ayuda' },
+    'Añadir a mi calendario abre un calendario público sin cuenta: copia la dirección en Google Calendar, Apple Calendar u Outlook para seguir sus partidos en tu agenda.');
+}
 function abreDialogoWidget(parametro, id, nombre) {
   if (document.getElementById('dialogo-widget')) return;
   const base = new URL(BASE_APP, location.href).href;
@@ -3944,6 +3966,7 @@ async function vistaEquipo(cont, token, ruta) {
         boton.textContent = nuevo ? '★ Guardado' : '☆ Guardar equipo';
       },
     }, guardado ? '★ Guardado' : '☆ Guardar equipo');
+    const icsEquipo = enlaceIcs('equipo', e.equipo_id, e.nombre_en_fuente);
     const cabecera = h('section', { class: 'tarjeta' },
       migas(enlace('/', null, 'Inicio'), enlace('/competiciones' + qs({ fed: e.federacion }), null, nombreFederacion(e)), enlace('/competicion/' + e.grupo_id, null, edicionEq), h('span', { 'aria-current': 'page' }, e.nombre_en_fuente)),
       h('div', { class: 'equipo-cabecera' },
@@ -3954,7 +3977,8 @@ async function vistaEquipo(cont, token, ruta) {
             enlace('/club/' + e.club_id, null, (e.club && normaliza(e.club) === normaliza(e.nombre_en_fuente) ? 'Club: ' + e.club : e.club) || 'Club'),
             ' · ', enlace('/competicion/' + e.grupo_id, null, edicionEq),
             ' · ' + [e.temporada, nombreFederacion(e)].filter(Boolean).join(' · '))),
-        h('div', { class: 'acciones-ficha' }, boton, botonWidget('equipos', e.equipo_id, e.nombre_en_fuente))));
+        h('div', { class: 'acciones-ficha' }, boton, botonWidget('equipos', e.equipo_id, e.nombre_en_fuente), icsEquipo)),
+      icsEquipo ? ayudaIcs() : null);
     const partidosBase = Array.isArray(d.partidos) ? d.partidos : [];
     const jugadosBase = partidosBase.filter((p) => p.goles_propios !== null && p.goles_propios !== undefined
       && p.goles_rival !== null && p.goles_rival !== undefined);
@@ -4749,6 +4773,7 @@ async function vistaArbitro(cont, token, ruta) {
   const mostrados = gruposDia.reduce((acc, g) => acc + g.partidos.length, 0);
   ponTitulo(nombre + ' · Árbitro — Fondo Popular');
 
+  const icsArbitro = enlaceIcs('arbitro', id, nombre);
   const cabecera = h('section', { class: 'tarjeta' },
     migas(enlace('/', null, 'Inicio'), enlace('/buscar' + qs({ tipo: 'arbitro' }), null, 'Árbitros'), h('span', { 'aria-current': 'page' }, nombre)),
     h('div', { class: 'equipo-cabecera' },
@@ -4757,7 +4782,9 @@ async function vistaArbitro(cont, token, ruta) {
         h('span', { class: 'etiqueta' }, 'Árbitro'),
         h('h1', null, nombre),
         h('p', { class: 'sub u-mt-4', 'data-anuncia': '' },
-          rangoSemanaTexto(semanaEfectiva) + ' · ' + plural(mostrados, 'partido', 'partidos') + (soloFinde ? ' en fin de semana' : '')))));
+          rangoSemanaTexto(semanaEfectiva) + ' · ' + plural(mostrados, 'partido', 'partidos') + (soloFinde ? ' en fin de semana' : ''))),
+      h('div', { class: 'acciones-ficha' }, icsArbitro)),
+    icsArbitro ? ayudaIcs() : null);
 
   const barra = barraSemana({ baseRuta, semana: semanaEfectiva.lunes, vista, hoy });
 
@@ -4870,6 +4897,7 @@ async function vistaCampo(cont, token, ruta) {
   const solapamientos = detectaSolapamientosCampo(partidosVisibles);
   ponTitulo(nombre + ' · Campo — Fondo Popular');
 
+  const icsCampo = enlaceIcs('campo', id, nombre);
   const cabecera = h('section', { class: 'tarjeta' },
     migas(enlace('/', null, 'Inicio'), enlace('/campos', null, 'Campos'), h('span', { 'aria-current': 'page' }, nombre)),
     h('div', { class: 'equipo-cabecera' },
@@ -4879,7 +4907,10 @@ async function vistaCampo(cont, token, ruta) {
         h('h1', null, nombre),
         h('p', { class: 'sub u-mt-4', 'data-anuncia': '' },
           [ubicacion, rangoSemanaTexto(semanaEfectiva), plural(partidosVisibles.length, 'partido', 'partidos') + (soloFinde ? ' en fin de semana' : '')].filter(Boolean).join(' · '))),
-      enlace('/campos' + qs({ campo: id, semana: semanaEfectiva.lunes }), { class: 'boton-secundario' }, 'Ver en el mapa')));
+      h('div', { class: 'acciones-ficha' },
+        enlace('/campos' + qs({ campo: id, semana: semanaEfectiva.lunes }), { class: 'boton-secundario' }, 'Ver en el mapa'),
+        icsCampo)),
+    icsCampo ? ayudaIcs() : null);
 
   const barra = barraSemana({ baseRuta, semana: semanaEfectiva.lunes, vista, hoy });
   const avisoSolape = solapamientos.size
@@ -5734,5 +5765,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaArbitro, vistaCampo, vistaCampos };
+  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos };
 }

@@ -1114,6 +1114,8 @@ main.pagina > ul a { display: inline-flex; align-items: center; min-height: 36px
 
 /* ---------- insertar widget ---------- */
 .acciones-ficha { display: flex; flex-wrap: wrap; gap: 8px; }
+.enlace-ics { min-height: 36px; }
+.ics-ayuda { margin: 0; padding: 0 20px 14px; font-size: 12px; line-height: 1.4; }
 .dialogo-widget {
   width: min(680px, calc(100vw - 20px)); max-height: calc(100vh - 20px); padding: 0; overflow: auto;
   border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--fondo-elevado); color: var(--texto);
