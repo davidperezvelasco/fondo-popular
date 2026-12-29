@@ -8,8 +8,20 @@ telemetría. Todo texto entra por `textContent`.
 
 Una sola aplicación y tres puertas: la portada general (`/`), `/castilla-y-leon/` y `/extremadura/`.
 Cada portal fija la federación en `<html data-federacion>` y filtra portada, buscador, competiciones,
-próximos, calendario y guardados. Los HTML, el 404 y el sitemap los escribe `genera-html.mjs`:
+próximos, calendario y guardados. Los HTML, el 404, el sitemap y `robots.txt` los escribe `genera-html.mjs`:
 no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica que están al día).
+
+## Buscadores y enlaces compartidos
+
+Las tres páginas tienen URL canónica bajo `/fondo-popular/`, título y descripción propios, datos
+estructurados y una imagen compartida para Open Graph y X. Conserva `og-image.png` junto al generador,
+que comprueba su formato y tamaño (1200 × 630). La imagen se descarga desde Pages, sin consultar la API.
+Las vistas con `#/` comparten la tarjeta del documento que las sirve. El sitemap sólo enumera los tres HTML
+indexables. El 404 tiene `noindex` y enlaces independientes de la profundidad de la ruta.
+
+El `robots.txt` del proyecto declara el sitemap, pero la ruta que consultan los rastreadores es
+`/robots.txt` en la raíz del dominio. Si se dispone de una propiedad verificada, enviar
+<https://davidperezvelasco.github.io/fondo-popular/sitemap.xml> directamente a Search Console.
 
 ## Pantallas
 
@@ -39,7 +51,8 @@ el servidor; el front solo lee `config.json`.
 
 1. Repositorio limpio y público: <https://github.com/davidperezvelasco/fondo-popular>.
 2. Copiar a su raíz los HTML (`index.html`, `404.html`, `castilla-y-leon/`, `extremadura/`), `sitemap.xml`,
-   `genera-html.mjs`, `actualiza-instantanea.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
+   `robots.txt`, `favicon.svg`, `og-image.png`, `campos-mapa.json`, `vendor/leaflet/`, `genera-html.mjs`,
+   `actualiza-instantanea.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
    Sin `actualiza-instantanea.mjs` el workflow falla y no publica nada.
 3. Variable `vars.API_ORIGIN=https://servidor.tail4263a0.ts.net`.
 4. Workflow manual `Fondo Popular` (rama `main`) que construye `_site` y despliega en Pages.

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qHY4YO3bBJq97pgCLMAZjd8ObbtIHjYGTKi1NHzThb4='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-  <!-- La primera consulta no espera a abrir la conexión con el servidor de datos. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hO2xCd6Tw5vNr/2lMP+T0QeA75J1mYM+eTjhMbMixa4='; style-src 'self'; style-src-attr 'none'; connect-src 'self' https://api.example.invalid; img-src 'self' https://api.example.invalid https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <link rel="preconnect" href="https://api.example.invalid" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://davidperezvelasco.github.io/fondo-popular/">
@@ -13,16 +13,22 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Fondo Popular">
   <meta property="og:title" content="Fondo Popular — Fútbol federado de Castilla y León y Extremadura">
-  <meta property="og:description" content="Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.">
+  <meta property="og:description" content="Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.">
   <meta property="og:url" content="https://davidperezvelasco.github.io/fondo-popular/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://davidperezvelasco.github.io/fondo-popular/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fondo Popular — Resultados y horarios del fútbol federado de Castilla y León y Extremadura">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fondo Popular — Fútbol federado de Castilla y León y Extremadura">
-  <meta name="twitter:description" content="Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.">
-  <meta name="referrer" content="no-referrer">
+  <meta name="twitter:description" content="Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.">
+  <meta name="twitter:image" content="https://davidperezvelasco.github.io/fondo-popular/og-image.png">
+  <meta name="twitter:image:alt" content="Fondo Popular — Resultados y horarios del fútbol federado de Castilla y León y Extremadura">
   <title>Fondo Popular — Fútbol federado de Castilla y León y Extremadura</title>
-  <meta name="description" content="Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.">
+  <meta name="description" content="Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","name":"Fondo Popular","url":"https://davidperezvelasco.github.io/fondo-popular/","description":"Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.","inLanguage":"es-ES"}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://davidperezvelasco.github.io/fondo-popular/#website","name":"Fondo Popular","url":"https://davidperezvelasco.github.io/fondo-popular/","inLanguage":"es-ES"},{"@type":"WebPage","name":"Fondo Popular — Fútbol federado de Castilla y León y Extremadura","url":"https://davidperezvelasco.github.io/fondo-popular/","description":"Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.","inLanguage":"es-ES","isPartOf":{"@id":"https://davidperezvelasco.github.io/fondo-popular/#website"},"image":"https://davidperezvelasco.github.io/fondo-popular/og-image.png"}]}
   </script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./estilo.css?v=__VERSION__">
@@ -30,7 +36,17 @@
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <div id="app"></div>
-  <noscript><h1>El fútbol federado, cerca de ti</h1><p>Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.</p><ul><li><a href="./castilla-y-leon/">Fútbol de Castilla y León</a></li><li><a href="./extremadura/">Fútbol de Extremadura</a></li></ul><p>Activa JavaScript para consultar resultados y clasificaciones.</p></noscript>
+  <div id="app">
+    <main id="contenido" tabindex="-1" class="pagina pila">
+      <h1>Fondo Popular — Fútbol federado de Castilla y León y Extremadura</h1>
+      <p>Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.</p>
+      <noscript>
+        <p>Activa JavaScript y recarga la página para buscar tu equipo, consultar el calendario y abrir las actas de los partidos.</p>
+        <nav aria-label="Portada y federaciones">
+          <ul><li><a href="./castilla-y-leon/">Fútbol de Castilla y León</a></li><li><a href="./extremadura/">Fútbol de Extremadura</a></li></ul>
+        </nav>
+      </noscript>
+    </main>
+  </div>
 </body>
 </html>

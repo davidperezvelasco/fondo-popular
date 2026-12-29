@@ -1,6 +1,6 @@
 /*
  * Escribe los documentos de la web desde una sola plantilla: la dirección general, un portal por federación,
- * la página 404 de Pages y el sitemap. Uso: node genera-html.mjs   (con --comprueba no escribe y falla si algo cambió)
+ * la página 404 de Pages, el sitemap y robots.txt. Uso: node genera-html.mjs   (con --comprueba no escribe y falla si algo cambió)
  * Los portales (nombre, carpeta) salen de front.js: no se repiten aquí.
  */
 import { createHash } from 'node:crypto';
@@ -13,12 +13,26 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const { PORTALES } = createRequire(import.meta.url)('./front.js');
 const SITIO = 'https://davidperezvelasco.github.io/fondo-popular/';
 const API = 'https://api.example.invalid';
+const RUTA = new URL(SITIO).pathname;
+const archivoImagen = 'og-image.png';
+const IMAGEN = SITIO + archivoImagen;
+const png = readFileSync(join(AQUI, archivoImagen));
+if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) {
+  throw new Error(`${archivoImagen} debe ser un PNG de 1200 × 630 para las tarjetas sociales`);
+}
+const ALT = 'Fondo Popular — Resultados y horarios del fútbol federado de Castilla y León y Extremadura';
+const sitioWeb = { '@type': 'WebSite', '@id': SITIO + '#website', name: 'Fondo Popular', url: SITIO, inLanguage: 'es-ES' };
 
-function documento({ codigo = '', slug = '', titulo, descripcion, h1, enlaces }) {
+function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
   const url = SITIO + (slug ? slug + '/' : '');
   const raiz = slug ? '../' : './';
-  const ld = '\n  ' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fondo Popular' + (codigo ? ' ' + PORTALES[codigo].nombre : ''),
-    url, description: descripcion, inLanguage: 'es-ES' }) + '\n  ';
+  const ld = '\n  ' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [sitioWeb, {
+      '@type': codigo ? 'CollectionPage' : 'WebPage', name: titulo, url, description: descripcion,
+      inLanguage: 'es-ES', isPartOf: { '@id': sitioWeb['@id'] }, image: IMAGEN,
+    }],
+  }) + '\n  ';
   const sha = createHash('sha256').update(ld, 'utf8').digest('base64');
   return `<!doctype html>
 <html lang="es" data-tema="claro"${codigo ? ` data-federacion="${codigo}"` : ''}>
@@ -26,7 +40,7 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1, enlaces })
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-  <!-- La primera consulta no espera a abrir la conexión con el servidor de datos. -->
+  <meta name="referrer" content="no-referrer">
   <link rel="preconnect" href="${API}" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${url}">
@@ -37,10 +51,16 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1, enlaces })
   <meta property="og:title" content="${titulo}">
   <meta property="og:description" content="${descripcion}">
   <meta property="og:url" content="${url}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${IMAGEN}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${ALT}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${titulo}">
   <meta name="twitter:description" content="${descripcion}">
-  <meta name="referrer" content="no-referrer">
+  <meta name="twitter:image" content="${IMAGEN}">
+  <meta name="twitter:image:alt" content="${ALT}">
   <title>${titulo}</title>
   <meta name="description" content="${descripcion}">
   <script type="application/ld+json">${ld}</script>
@@ -50,26 +70,44 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1, enlaces })
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <div id="app"></div>
-  <noscript><h1>${h1}</h1><p>${descripcion}</p>${enlaces}<p>Activa JavaScript para consultar resultados y clasificaciones.</p></noscript>
+  <div id="app">
+    <main id="contenido" tabindex="-1" class="pagina pila">
+      <h1>${h1}</h1>
+      <p>${descripcion}</p>
+      <noscript>
+        <p>Activa JavaScript y recarga la página para buscar tu equipo, consultar el calendario y abrir las actas de los partidos.</p>
+        <nav aria-label="Portada y federaciones">
+          ${aPortales(raiz, codigo)}
+        </nav>
+      </noscript>
+    </main>
+  </div>
 </body>
 </html>
 `;
 }
 
 const lista = Object.values(PORTALES);
-const aPortales = (raiz) => '<ul>' + lista.map((p) => `<li><a href="${raiz}${p.slug}/">Fútbol de ${p.nombre}</a></li>`).join('') + '</ul>';
+function aPortales(raiz, actual) {
+  const inicio = actual === '' ? '' : `<li><a href="${raiz}">Portada de Fondo Popular</a></li>`;
+  return '<ul>' + inicio + lista.filter((p) => p.codigo !== actual)
+    .map((p) => `<li><a href="${raiz}${p.slug}/">Fútbol de ${p.nombre}</a></li>`).join('') + '</ul>';
+}
+const descripciones = {
+  'castilla-leon': 'Elige tu provincia y consulta las competiciones de Castilla y León. Encuentra horarios, resultados, clasificaciones y actas de fútbol base y aficionados.',
+  extremadura: 'Sigue la Primera y la Segunda Extremeña, el fútbol base, el femenino y el fútbol sala en Extremadura. Consulta horarios, resultados y clasificaciones.',
+};
 const salidas = {
   'index.html': documento({
     titulo: 'Fondo Popular — Fútbol federado de Castilla y León y Extremadura',
-    descripcion: 'Resultados, clasificaciones, jornadas, actas y pronósticos del fútbol federado de Castilla y León y Extremadura.',
-    h1: 'El fútbol federado, cerca de ti', enlaces: aPortales('./'),
+    descripcion: 'Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.',
+    h1: 'Fondo Popular — Fútbol federado de Castilla y León y Extremadura',
   }),
 };
 for (const p of lista) {
   salidas[p.slug + '/index.html'] = documento({
-    codigo: p.codigo, slug: p.slug, titulo: `Fútbol de ${p.nombre} — Fondo Popular ${p.nombre}`,
-    descripcion: p.entrada, h1: 'Fútbol de ' + p.nombre, enlaces: '<p><a href="../">Todas las federaciones</a></p>',
+    codigo: p.codigo, slug: p.slug, titulo: `Fútbol de ${p.nombre} · Resultados y horarios — Fondo Popular`,
+    descripcion: descripciones[p.codigo] ?? p.entrada, h1: `Resultados y horarios del fútbol de ${p.nombre}`,
   });
 }
 /* Pages la sirve en cualquier dirección que no exista: por eso lleva rutas completas y ningún programa. */
@@ -78,24 +116,31 @@ salidas['404.html'] = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#11181F">
   <meta name="robots" content="noindex">
   <title>Página no encontrada — Fondo Popular</title>
-  <link rel="icon" href="/fondo-popular/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/fondo-popular/estilo.css?v=__VERSION__">
+  <link rel="icon" href="${RUTA}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${RUTA}estilo.css?v=__VERSION__">
 </head>
 <body>
   <main class="pagina pila">
     <h1>Página no encontrada</h1>
-    <p>La dirección no existe o el enlace está roto. Entra por tu federación:</p>
-    ${aPortales('/fondo-popular/')}
+    <p>Revisa la dirección o elige tu federación para buscar un equipo, un campo o una competición.</p>
+    <nav aria-label="Portada y federaciones">${aPortales(RUTA)}</nav>
   </main>
 </body>
 </html>
 `;
 salidas['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...lista.map((p) => p.slug + '/')]
-    .map((r) => `<url><loc>${SITIO}${r}</loc><changefreq>daily</changefreq></url>`).join('')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', ...lista.map((p) => p.slug + '/')].map((r) => `  <url><loc>${SITIO}${r}</loc></url>`).join('\n')}
+</urlset>
+`;
+salidas['robots.txt'] = `User-agent: *
+Allow: ${RUTA}
+Sitemap: ${SITIO}sitemap.xml
 `;
 
 const comprueba = process.argv.includes('--comprueba');
