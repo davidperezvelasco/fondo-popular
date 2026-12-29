@@ -31,21 +31,29 @@
     return partes.join('&');
   }
 
-  /* Los nombres que la fuente escribe enteros en mayúsculas se presentan en tipo título. */
+  /* Los nombres escritos en mayúsculas se presentan en tipo título palabra a palabra, también cuando
+   * llevan un sufijo de categoría ya capitalizado: «C.P. LOSAREÑO "A" (Benjamín)» → «C.P. Losareño "A" (Benjamín)». */
   function nombreLegible(texto) {
     const s = String(texto == null ? '' : texto).trim();
+    if (!s) return '';
     const letras = s.replace(/[^\p{L}]/gu, '');
-    if (!letras || letras !== letras.toUpperCase()) return s;
-    let primera = true;
-    return s.toLowerCase().split(/(\s+|\/|-|,)/).map((p) => {
-      if (!p || /^(\s+|\/|-|,)$/.test(p)) return p;
-      const inicio = primera;
-      primera = false;
+    if (!letras) return s;
+    const todoMayus = letras === letras.toUpperCase();
+    let palabras = 0;
+    return s.split(/(\s+|\/|-|,|\(|\))/).map((p) => {
+      if (!p || /^(\s+|\/|-|,|\(|\))$/.test(p)) return p;
       const limpia = p.replace(/[^\p{L}\p{N}]/gu, '');
-      if (SIGLAS.includes(limpia) || /^(\p{L}\.){2,}/u.test(p)) return p.toUpperCase();
-      if (limpia.length === 1 && !inicio) return p.toUpperCase();
-      if (!inicio && CONECTORES.includes(p)) return p;
-      return p.replace(/\p{L}/u, (l) => l.toUpperCase());
+      if (!limpia) return p;
+      const mayus = p === p.toUpperCase() && p !== p.toLowerCase();
+      if (!todoMayus && !mayus) { palabras += 1; return p; }
+      const inicio = palabras === 0;
+      palabras += 1;
+      const bajo = p.toLowerCase();
+      const clave = limpia.toLowerCase();
+      if (SIGLAS.includes(clave) || /^(\p{L}\.){2,}/u.test(bajo)) return p.toUpperCase();
+      if (clave.length === 1 && !inicio) return p.toUpperCase();
+      if (!inicio && CONECTORES.includes(clave)) return bajo;
+      return bajo.replace(/\p{L}/u, (l) => l.toUpperCase());
     }).join('');
   }
 

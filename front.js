@@ -1069,6 +1069,45 @@ function h(tag, attrs, ...hijos) {
 /* Las tablas anchas se desplazan dentro de su caja, también con el teclado. */
 const CAJA_TABLA = { class: 'tabla-scroll', tabindex: '0', role: 'group', 'aria-label': 'Tabla desplazable' };
 function vacia(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+/* La pestaña activa se deja entera a la vista moviendo sólo el carril horizontal, nunca la página. */
+const PESTANAS_CON_SCROLL = new WeakSet();
+function situaPestanaActiva(caja) {
+  if (!caja) return false;
+  const nav = /(^|\s)pestanas(\s|$)/.test(caja.className || '')
+    ? caja
+    : (caja.querySelector ? caja.querySelector('nav.pestanas') : null);
+  if (!nav) return false;
+  const enlaces = nav.querySelectorAll ? [...nav.querySelectorAll('a')] : [];
+  const activa = enlaces.find((x) => /(^|\s)activa(\s|$)/.test(x.className || ''));
+  const clase = (nombre, on) => {
+    if (!caja.classList) return;
+    if (on) caja.classList.add(nombre);
+    else if (caja.classList.remove) caja.classList.remove(nombre);
+  };
+  const mide = () => {
+    const hay = (nav.scrollWidth || 0) > (nav.clientWidth || 0) + 1;
+    clase('hay-mas', hay);
+    clase('al-inicio', hay && (nav.scrollLeft || 0) <= 1);
+    clase('al-final', hay && (nav.scrollLeft || 0) + (nav.clientWidth || 0) >= (nav.scrollWidth || 0) - 1);
+    return hay;
+  };
+  if (!PESTANAS_CON_SCROLL.has(nav) && nav.addEventListener) {
+    PESTANAS_CON_SCROLL.add(nav);
+    nav.addEventListener('scroll', mide, { passive: true });
+  }
+  const hay = mide();
+  if (hay && activa && typeof nav.getBoundingClientRect === 'function' && typeof activa.getBoundingClientRect === 'function') {
+    const c = nav.getBoundingClientRect();
+    const a = activa.getBoundingClientRect();
+    if (c.width > 0 && a.width > 0) {
+      const margen = 12;
+      if (a.left < c.left + margen) nav.scrollLeft = Math.max(0, (nav.scrollLeft || 0) - (c.left + margen - a.left));
+      else if (a.right > c.right - margen) nav.scrollLeft = (nav.scrollLeft || 0) + (a.right - (c.right - margen));
+      mide();
+    }
+  }
+  return hay;
+}
 function enlace(ruta, attrs, ...hijos) {
   return h('a', { href: '#' + ruta, ...(attrs || {}) }, ...hijos);
 }
@@ -1388,7 +1427,7 @@ async function leeInstantanea(recurso) {
 /* Algunas actas y calendarios llegan en mayúsculas. Se presentan en tipo título sin añadir ni quitar
  * letras; los cruces por nombre usan `normaliza`, que no distingue mayúsculas. */
 const CAMPOS_NOMBRE = new Set(['local', 'visitante', 'equipo', 'rival', 'persona', 'nombre_en_fuente', 'nombre_mostrado', 'identidad_nominal',
-  'local_nombre_corto', 'visitante_nombre_corto', 'equipo_corto', 'nombre_canonico', 'club']);
+  'local_nombre_corto', 'visitante_nombre_corto', 'equipo_corto', 'nombre_canonico', 'club', 'campo']);
 function presentaNombres(v, clave = '') {
   if (typeof v === 'string') return CAMPOS_NOMBRE.has(clave) && v === v.toUpperCase() ? nombreBonito(v) : v;
   if (Array.isArray(v)) return v.map((x) => presentaNombres(x, clave));
@@ -1757,9 +1796,9 @@ function prediccionMini(pred) {
       h('span', { class: 'pm-x u-w-' + wx }),
       h('span', { class: 'pm-2 u-w-' + w2 })),
     h('div', { class: 'pred-mini-labels', 'aria-hidden': 'true' },
-      h('span', { class: 'pm-l1' + favorito(p1) }, h('b', null, '1'), ' ', pct(pred.p1)),
-      h('span', { class: 'pm-lx' + favorito(px) }, h('b', null, 'X'), ' ', pct(pred.px)),
-      h('span', { class: 'pm-l2' + favorito(p2) }, h('b', null, '2'), ' ', pct(pred.p2))));
+      h('span', { class: 'pm-l1' + favorito(p1) }, h('b', null, '1'), h('span', { class: 'pm-pct' }, pct(pred.p1))),
+      h('span', { class: 'pm-lx' + favorito(px) }, h('b', null, 'X'), h('span', { class: 'pm-pct' }, pct(pred.px))),
+      h('span', { class: 'pm-l2' + favorito(p2) }, h('b', null, '2'), h('span', { class: 'pm-pct' }, pct(pred.p2)))));
 }
 
 /* «Castilla y León», no «Real Federación de Castilla y León de Fútbol»: cabe en una línea de móvil. */
@@ -2374,10 +2413,14 @@ async function vistaCompeticion(cont, token, ruta) {
   if (situaEnPortal(comp.federacion || juntos().federacion)) return;
   const jornadaActual = Number(comp.jornada_actual || cab.jornada_actual || juntos().complete_through_matchday || juntos().jornada_actual || 1) || 1;
   const jSel = ruta.jornada || jornadaActual;
+  const jornadasPrevistas = Number(juntos().jornadas_previstas || 0) || 0;
+  const jornadaFueraDeRango = jornadasPrevistas > 0 && jSel > jornadasPrevistas;
   let jornadaDatos = null;
   let errorJornada = null;
-  try { jornadaDatos = await leeJornada(jSel); } catch (e) { errorJornada = e; }
-  if (!vivo()) return;
+  if (!jornadaFueraDeRango) {
+    try { jornadaDatos = await leeJornada(jSel); } catch (e) { errorJornada = e; }
+    if (!vivo()) return;
+  }
 
   const sinMarcador = (p) => p.goles_local === null || p.goles_local === undefined;
   let jornadaSiguiente = null;
@@ -2400,6 +2443,7 @@ async function vistaCompeticion(cont, token, ruta) {
   /* Sin marcadores, o si sólo se conserva la tabla, no hay forma que buscar. */
   let formaPendiente = tab === 'clasificacion' && numeroFinito(juntos().partidos_con_resultado) !== 0
     && numeroFinito(juntos().partidos_conocidos) !== 0;
+  let tabsCaja = null;
 
   const pinta = () => {
     const gCat = delCatalogo();
@@ -2412,6 +2456,11 @@ async function vistaCompeticion(cont, token, ruta) {
     const fedNombre = nombreFederacion(comp.federacion_nombre ? comp : base, fed);
     const temporada = comp.temporada || base.temporada || '';
     const jornadas = Number(base.jornadas_previstas || 0) || 0;
+    const jornadaFuera = jornadas > 0 && jSel > jornadas;
+    const jornadaNoPublicada = jornadaFuera || Boolean(errorJornada && errorJornada.status === 404);
+    const textoJornadaNoPublicada = jornadaFuera
+      ? 'La jornada ' + jSel + ' no existe: esta competición tiene ' + plural(jornadas, 'jornada', 'jornadas') + '.'
+      : 'La jornada ' + jSel + ' no está publicada.';
     const completaHasta = comp.complete_through_matchday ?? base.complete_through_matchday ?? null;
     const sinNingunResultado = numeroFinito(base.partidos_con_resultado) === 0;
     const guardada = estaGuardado('competiciones', id);
@@ -2436,6 +2485,7 @@ async function vistaCompeticion(cont, token, ruta) {
       conPrevision || tab === 'pronosticos' ? tabLink('pronosticos', 'Pronósticos') : null,
       !sinNingunResultado || conPrevision || tab === 'estadisticas' ? tabLink('estadisticas', 'Estadísticas') : null,
       conPrevision || tab === 'final' ? tabLink('final', 'Clasificación estimada') : null);
+    tabsCaja = h('div', { class: 'pestanas-caja' }, tabs);
 
     const coberturaDistinta = completaHasta && Number(completaHasta) !== Number(jornadaActual);
     const progreso = h('div', { class: 'comp-progreso' },
@@ -2467,7 +2517,7 @@ async function vistaCompeticion(cont, token, ruta) {
           sinResultadosCategoria ? h('span', { class: 'etiqueta-neutra' }, TEXTO_CATEGORIA_SIN_RESULTADOS) : null),
         h('div', { class: 'acciones-ficha' }, botonGuardar, botonWidget('grupos', id, sinRepetidos(edicion, grupoNombre)),
           icsCompeticion)),
-      icsCompeticion ? ayudaIcs() : null, progreso, tabs);
+      icsCompeticion ? ayudaIcs() : null, progreso, tabsCaja);
 
     const nombreEquipo = (nombre) => {
       const eq = eqDe(nombre);
@@ -2489,7 +2539,10 @@ async function vistaCompeticion(cont, token, ruta) {
       const arbitroId = parseId(p.arbitro_id);
       const arbitroNombre = p.arbitro && !esPendienteDesignacion(p.arbitro) ? nombreBonito(p.arbitro) : '';
       const extrasJornada = [];
-      if (p.campo) extrasJornada.push(campoId ? enlace('/campo/' + campoId, { class: 'jornada-meta-enlace' }, p.campo) : h('span', null, p.campo));
+      if (p.campo) {
+        const campoTxt = nombreBonito(p.campo);
+        extrasJornada.push(campoId ? enlace('/campo/' + campoId, { class: 'jornada-meta-enlace' }, campoTxt) : h('span', null, campoTxt));
+      }
       if (arbitroNombre) extrasJornada.push(arbitroId ? enlace('/arbitro/' + arbitroId, { class: 'jornada-meta-enlace' }, 'Árb. ' + arbitroNombre) : h('span', null, 'Árb. ' + arbitroNombre));
       const contenido = [
         h('div', { class: 'equipo-jornada' }, escudo(p.local, '', eqL), nombreEquipo(p.local), conRes ? h('span', { class: 'marcador' }, String(p.goles_local)) : null),
@@ -2513,9 +2566,10 @@ async function vistaCompeticion(cont, token, ruta) {
         h('div', { class: 'jornada-nav' },
           jSel > 1 ? enlace('/competicion/' + id + qs({ tab: tab === 'clasificacion' ? null : tab, jornada: jSel - 1,  }), { 'aria-label': 'Jornada anterior' }, '‹') : h('span', { 'aria-hidden': 'true' }, '‹'),
           (jornadas ? jSel < jornadas : true) ? enlace('/competicion/' + id + qs({ tab: tab === 'clasificacion' ? null : tab, jornada: jSel + 1 }), { 'aria-label': 'Jornada siguiente' }, '›') : h('span', { 'aria-hidden': 'true' }, '›'))),
-      errorJornada ? h('div', { class: 'tarjeta-pad' }, cajaError(errorJornada, 'No se pudo cargar esta jornada.')) :
-        (jornadaDatos && (jornadaDatos.partidos || []).length ? jornadaDatos.partidos.map(filaPartido) :
-          h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'))));
+      jornadaNoPublicada ? h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted', role: 'status' }, textoJornadaNoPublicada)) :
+        (errorJornada ? h('div', { class: 'tarjeta-pad' }, cajaError(errorJornada, 'No se pudo cargar esta jornada.')) :
+          (jornadaDatos && (jornadaDatos.partidos || []).length ? jornadaDatos.partidos.map(filaPartido) :
+            h('div', { class: 'tarjeta-pad' }, h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.')))));
 
     const hoyComp = diaMadrid();
     const esFuturoComp = (p) => fechaIsoCorta(p.fecha || '') >= hoyComp && (sinResultadosCategoria ? !esJugado(p) : esPartidoPendiente(p, contextoGrupo));
@@ -2642,18 +2696,26 @@ async function vistaCompeticion(cont, token, ruta) {
     } else if (tab === 'clasificacion') {
       cuerpo = lado([tablaCard, h('div', { class: 'pila u-gap-12 comp-lateral-der' }, resumen, sidebarJornada)]);
     } else if (tab === 'jornada') {
+      const totalOpciones = Math.max(1, jornadas || Math.min(jSel, 50));
+      const opcionesJornada = Array.from({ length: totalOpciones }, (_, i) => i + 1);
+      if (jornadaNoPublicada && !opcionesJornada.includes(jSel)) {
+        opcionesJornada.unshift(jSel);
+      }
       const picker = h('div', { class: 'tarjeta tarjeta-pad u-flex-wrap' },
         h('label', { class: 'etiqueta', for: 'sel-jornada' }, 'Jornada'),
         h('select', {
           id: 'sel-jornada', class: 'u-sel-jornada',
           onchange: (ev) => navega('/competicion/' + id + qs({ tab: 'jornada', jornada: ev.target.value })),
-        }, Array.from({ length: Math.max(1, jornadas || jSel) }, (_, i) => i + 1).map((n) =>
-          h('option', { value: n, selected: n === jSel }, 'Jornada ' + n))),
-        h('span', { class: 'sub' }, jornadaDatos ? plural((jornadaDatos.partidos || []).length, 'partido publicado', 'partidos publicados') : ''),
+        }, opcionesJornada.map((n) =>
+          h('option', { value: n, selected: n === jSel },
+            'Jornada ' + n + (jornadaNoPublicada && n === jSel ? ' (no publicada)' : '')))),
+        h('span', { class: 'sub' }, jornadaNoPublicada ? 'Jornada no publicada'
+          : (jornadaDatos ? plural((jornadaDatos.partidos || []).length, 'partido publicado', 'partidos publicados') : '')),
         enlace('/competicion/' + id, { class: 'boton-secundario u-ml-auto' }, 'Ver clasificación'));
-      const lista = jornadaDatos && (jornadaDatos.partidos || []).length ?
-        h('section', { class: 'tarjeta' }, (jornadaDatos.partidos || []).map(filaPartido)) :
-        h('section', { class: 'tarjeta tarjeta-pad' }, errorJornada ? cajaError(errorJornada, 'No se pudo cargar esta jornada.') : h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.'));
+      const lista = jornadaNoPublicada ? h('section', { class: 'tarjeta tarjeta-pad' }, h('p', { class: 'muted', role: 'status' }, textoJornadaNoPublicada))
+        : (jornadaDatos && (jornadaDatos.partidos || []).length
+          ? h('section', { class: 'tarjeta' }, (jornadaDatos.partidos || []).map(filaPartido))
+          : h('section', { class: 'tarjeta tarjeta-pad' }, errorJornada ? cajaError(errorJornada, 'No se pudo cargar esta jornada.') : h('p', { class: 'muted' }, 'No hay partidos publicados para esta jornada.')));
       cuerpo = h('div', { class: 'pila' }, picker, lista);
     } else if (tab === 'pronosticos') {
       const publicados = (datosPron && datosPron.partidos) || [];
@@ -2764,6 +2826,7 @@ async function vistaCompeticion(cont, token, ruta) {
     }
 
     cont.appendChild(h('div', { class: 'pila' }, cabeceraCard, tab === 'clasificacion' ? null : resumen, cuerpo));
+    if (tabsCaja) situaPestanaActiva(tabsCaja);
   };
   const muestra = () => { if (vivo() && cont.muestra) cont.muestra(); };
   const actualiza = () => { if (vivo()) repinta(cont, pinta); };
@@ -2772,7 +2835,7 @@ async function vistaCompeticion(cont, token, ruta) {
   vacia(cont);
   pinta();
   if (cont.avisoCopia) cont.avisoCopia();
-  if (pestanaLista) muestra();
+  if (pestanaLista) { muestra(); if (tabsCaja) situaPestanaActiva(tabsCaja); }
 
   const tareas = [];
   if (!catalogoAlPintar) tareas.push(catP.then((c) => { if (c) { cat = c; actualiza(); } }));
@@ -2780,7 +2843,7 @@ async function vistaCompeticion(cont, token, ruta) {
   if (buscandoSiguiente) {
     tareas.push(leeJornada(jSel + 1).catch(() => null).then((d) => { jornadaSiguiente = d; buscandoSiguiente = false; actualiza(); }));
   }
-  const pestanaCargada = () => { pestanaLista = true; actualiza(); muestra(); };
+  const pestanaCargada = () => { pestanaLista = true; actualiza(); muestra(); if (tabsCaja) situaPestanaActiva(tabsCaja); };
   if (tab === 'estadisticas') {
     tareas.push(apiGet('/estadisticas/competicion/' + id).catch((e) => ({ error: e })).then((s) => { stats = s; pestanaCargada(); }));
   }
@@ -2994,7 +3057,10 @@ async function vistaPartido(cont, token, ruta) {
     const fecha = fechaIsoCorta(base.fecha || base.fecha_prevista);
     const campoIdPartido = parseId(base.campo_id ?? base.venue_id);
     const metaNodos = [fecha ? fechaLarga(fecha) : 'Fecha por confirmar', horaValida(base.hora) || 'Hora sin confirmar'];
-    if (base.campo) metaNodos.push(campoIdPartido ? enlace('/campo/' + campoIdPartido, { class: 'marcador-meta-enlace' }, base.campo) : base.campo);
+    if (base.campo) {
+      const campoTxt = nombreBonito(base.campo);
+      metaNodos.push(campoIdPartido ? enlace('/campo/' + campoIdPartido, { class: 'marcador-meta-enlace' }, campoTxt) : campoTxt);
+    }
     const escudoL = { club_id: base.local_club_id, tiene_escudo: base.local_tiene_escudo };
     const escudoV = { club_id: base.visitante_club_id, tiene_escudo: base.visitante_tiene_escudo };
     const goles = conRes ? goleadoresDe(acta && acta.eventos, base.goles_local, base.goles_visitante) : null;
@@ -3320,8 +3386,10 @@ async function vistaCalendario(cont, token, ruta) {
   const vivo = () => token === tokenRender;
   const params = ruta.params;
   const hoy = diaMadrid();
-  const desde = /^\d{4}-\d\d-\d\d$/.test(params.get('desde') || '') ? params.get('desde') : hoy;
-  const hasta = /^\d{4}-\d\d-\d\d$/.test(params.get('hasta') || '') ? params.get('hasta') : sumaDias(hoy, 7);
+  const desdePedido = params.get('desde');
+  const hastaPedido = params.get('hasta');
+  const desde = desdePedido === null || desdePedido === '' ? hoy : desdePedido;
+  const hasta = hastaPedido === null || hastaPedido === '' ? sumaDias(hoy, 7) : hastaPedido;
   const fed = PORTAL ? PORTAL.codigo : params.get('fed') || '';
   const texto = params.get('texto') || '';
   const pagina = Math.max(1, Number(params.get('pagina') || 1) || 1);
@@ -3345,7 +3413,7 @@ async function vistaCalendario(cont, token, ruta) {
   /* Las primeras páginas salen antes que el catálogo sólo cuando la temporada es la de las fechas: una
    * escrita a mano en la dirección se comprueba antes de gastar peticiones en ella. Lo adelantado se
    * aprovecha aunque falle: el día no se vuelve a pedir en el acto, queda para la segunda vuelta. */
-  const provisional = temporadaDe(desde);
+  const provisional = fechasMal ? '' : temporadaDe(desde);
   const adelantadas = new Map();
   if (/^\d{4}-\d\d$/.test(provisional) && (!tempPedida || tempPedida === provisional)) {
     for (const d of dias.slice(0, DIAS_A_LA_VEZ)) {
@@ -3358,7 +3426,7 @@ async function vistaCalendario(cont, token, ruta) {
   if (!vivo()) return;
   const temporadas = Array.isArray(cat.temporadas) && cat.temporadas.length ? cat.temporadas : [temporadaActual()];
   /* Sin temporada en la dirección se deduce de las fechas. */
-  const tempFechas = temporadas.includes(temporadaDe(desde)) ? temporadaDe(desde) : temporadas[0];
+  const tempFechas = !fechasMal && temporadas.includes(temporadaDe(desde)) ? temporadaDe(desde) : temporadas[0];
   const temp = temporadas.includes(tempPedida) ? tempPedida : tempFechas;
   const avisoTemp = tempPedida && tempPedida !== temp
     ? aviso('La temporada «' + tempPedida + '» no está disponible. Se muestra la ' + temp + '.', 'info') : null;
@@ -3394,12 +3462,13 @@ async function vistaCalendario(cont, token, ruta) {
     },
   }, abrirFiltrosCal ? 'Ocultar filtros' : 'Filtrar fechas / texto');
   const saltoCal = desde === hasta ? 1 : (dias.length || 1);
-  const subtituloCal = desde === hasta
-    ? 'Partidos de la temporada ' + temp + ' el ' + fechaCorta(desde)
-    : 'Partidos de la temporada ' + temp + ' entre ' + fechaCorta(desde) + ' y ' + fechaCorta(hasta);
+  const subtituloCal = fechasMal ? ''
+    : (desde === hasta
+      ? 'Partidos de la temporada ' + temp + ' el ' + fechaCorta(desde)
+      : 'Partidos de la temporada ' + temp + ' entre ' + fechaCorta(desde) + ' y ' + fechaCorta(hasta));
   const cabecera = h('div', null,
     h('h1', null, 'Calendario'),
-    h('p', { class: 'sub u-mt-4' }, subtituloCal),
+    subtituloCal ? h('p', { class: 'sub u-mt-4' }, subtituloCal) : null,
     h('div', { class: 'pastillas u-mt-12', role: 'group', 'aria-label': 'Fechas rápidas' },
       rangosRapidos(hoy).map((r) => {
         const activo = r.desde === desde && r.hasta === hasta;
@@ -4505,30 +4574,53 @@ async function vistaJugador(cont, token, ruta) {
   if (bloqueOtros) bloques.push(bloqueOtros);
   cont.appendChild(h('div', { class: 'pila' }, ...bloques));
 }
-async function vistaGuardados(cont, token) {
+async function vistaGuardados(cont, token, avisoCambio = null) {
   ponTitulo('Guardados — Fondo Popular');
   const todo = await guardadosConFederacion();
   if (token !== tokenRender) return;
   vacia(cont);
   const g = guardadosDe(todo, PORTAL && PORTAL.codigo);
   const fuera = todo.equipos.length + todo.competiciones.length - g.equipos.length - g.competiciones.length;
+  const quitar = (tipo, item, nombre) => {
+    toggleGuardado(tipo, item);
+    vistaGuardados(cont, token, { tipo, item, nombre, restaurado: false });
+  };
+  const deshacer = (cambio) => {
+    toggleGuardado(cambio.tipo, cambio.item);
+    vistaGuardados(cont, token, { tipo: cambio.tipo, item: cambio.item, nombre: cambio.nombre, restaurado: true });
+  };
   const bloque = (titulo, tipo, lista, crearEnlace) => h('section', null,
     h('h2', null, titulo),
     lista.length ? h('div', { class: 'tarjeta u-mt-8' }, lista.map((item) => {
-      const contenido = [h('span', null, h('strong', null, crearEnlace.texto(item)), h('span', { class: 'sub u-block' }, crearEnlace.contexto(item))),
+      const id = tipo === 'competiciones' ? item.grupo_id : item.equipo_id;
+      const nombre = crearEnlace.texto(item);
+      const contenido = [h('span', null, h('strong', null, nombre), h('span', { class: 'sub u-block' }, crearEnlace.contexto(item))),
         h('button', {
-          type: 'button', class: 'boton-fantasma',
-          onclick: () => { toggleGuardado(tipo, item); vistaGuardados(cont, token); },
+          type: 'button', class: 'boton-fantasma', 'data-foco': 'quitar-' + tipo + '-' + id,
+          'aria-label': 'Quitar ' + nombre + ' de guardados',
+          onclick: () => quitar(tipo, item, nombre),
         }, 'Quitar')];
       return h('div', { class: 'resultado-busqueda' },
-        enlaceEn(item.federacion, crearEnlace.ruta(item), { class: 'u-flex-col' }, contenido.slice(0, 1)),
+        enlaceEn(item.federacion, crearEnlace.ruta(item), { class: 'u-flex-col', 'data-foco': 'guardados-' + tipo + '-' + id }, contenido.slice(0, 1)),
         contenido[1]);
     })) : h('div', { class: 'tarjeta tarjeta-pad u-mt-8' }, h('p', { class: 'muted' }, 'No hay nada guardado todavía.')));
+  const textoAviso = avisoCambio
+    ? (avisoCambio.restaurado
+      ? '«' + avisoCambio.nombre + '» vuelve a estar en Guardados.'
+      : 'Se ha quitado «' + avisoCambio.nombre + '» de Guardados.')
+    : '';
+  const cajaAviso = avisoCambio ? h('div', { class: 'aviso aviso-info' },
+    h('span', null, textoAviso),
+    avisoCambio.restaurado ? null : h('button', {
+      type: 'button', class: 'boton-secundario', 'data-foco': 'guardados-deshacer',
+      onclick: () => deshacer(avisoCambio),
+    }, 'Deshacer')) : null;
   cont.appendChild(h('div', { class: 'pila' },
     migas(enlace('/', null, 'Inicio'), h('span', { 'aria-current': 'page' }, 'Guardados')),
     h('h1', null, 'Guardados'),
     h('p', { class: 'sub' }, 'Se guardan en este navegador, sin cuenta ni cookies.'),
     fuera > 0 ? h('p', { class: 'sub' }, 'Tienes ' + plural(fuera, 'guardado', 'guardados') + ' de otra federación. ', h('a', { href: urlPortal('', '/guardados') }, 'Ver todos ›')) : null,
+    cajaAviso,
     bloque('Competiciones', 'competiciones', g.competiciones, {
       texto: (x) => nombreBonito(x.edicion) || 'Competición',
       contexto: (x) => [nombreGrupo(x.grupo, x), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '),
@@ -4539,6 +4631,22 @@ async function vistaGuardados(cont, token) {
       contexto: (x) => [nombreBonito(x.edicion), x.federacion ? (FED[x.federacion] || x.federacion) : '', x.temporada].filter(Boolean).join(' · '),
       ruta: (x) => '/equipo/' + x.equipo_id,
     })));
+  if (avisoCambio) {
+    if (avisoCambio.restaurado) {
+      const id = avisoCambio.tipo === 'competiciones' ? avisoCambio.item.grupo_id : avisoCambio.item.equipo_id;
+      const destino = cont.querySelectorAll
+        ? [...cont.querySelectorAll('a')].find((x) => x.getAttribute('data-foco') === 'guardados-' + avisoCambio.tipo + '-' + id)
+        : null;
+      if (destino) destino.focus({ preventScroll: true });
+      anuncia(textoAviso);
+    } else {
+      const botonDeshacer = cont.querySelectorAll
+        ? [...cont.querySelectorAll('button')].find((x) => x.getAttribute('data-foco') === 'guardados-deshacer')
+        : null;
+      if (botonDeshacer) botonDeshacer.focus({ preventScroll: true });
+      anuncia(textoAviso + ' Puedes deshacerlo con el botón Deshacer.');
+    }
+  }
 }
 
 /* ---------- vistas de árbitros, campos y mapa ---------- */
@@ -4616,7 +4724,7 @@ function tarjetaPartidoAgenda(p, { modo = 'arbitro', solapado = false, compacto 
   ].filter(Boolean);
   let pieIzq = null;
   if (modo === 'arbitro') {
-    const campoTxt = p.campo || 'Campo sin confirmar';
+    const campoTxt = p.campo ? nombreBonito(p.campo) : 'Campo sin confirmar';
     pieIzq = h('span', { class: 'agenda-detalle-item' },
       h('span', { class: 'muted' }, 'Campo: '),
       p.campo_id && p.campo ? enlace('/campo/' + p.campo_id, null, campoTxt) : h('span', null, campoTxt));
@@ -5575,7 +5683,8 @@ function ponFoco(clave) {
   const el = clave.a ? todos.find((x) => x.getAttribute(clave.a) === clave.v)
     : todos.filter((x) => (x.textContent || '').trim() === clave.v)[clave.i];
   const destino = el || document.getElementById('contenido');
-  if (!el) destino.setAttribute('tabindex', '-1');
+  const enfocable = el && (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName) || el.getAttribute('tabindex') !== null);
+  if (!enfocable) destino.setAttribute('tabindex', '-1');
   destino.focus({ preventScroll: true });
 }
 /* Repintar la misma vista sin cerrar lo que se abrió, ni perder el foco, ni mover la página. */
@@ -5679,6 +5788,20 @@ async function render() {
     if (texto !== anunciado && !texto.startsWith('Cargando')) { anunciado = texto; anuncia(texto); }
     restaura();
   };
+  /* Al cambiar de vista el foco va al título, sin mover la página ni quitárselo a quien escribe. */
+  let focoPuesto = false;
+  const presentaVista = () => {
+    if (focoPuesto) return;
+    focoPuesto = true;
+    const activo = document.activeElement;
+    if (activo && /^(INPUT|SELECT|TEXTAREA)$/.test(activo.tagName || '') && main.contains && main.contains(activo)) return;
+    const titulo = main.querySelector ? main.querySelector('h1') : null;
+    const destino = titulo || main;
+    if (destino.getAttribute('tabindex') !== '-1') destino.setAttribute('tabindex', '-1');
+    if (typeof destino.focus === 'function') destino.focus({ preventScroll: true });
+    const texto = ((titulo && titulo.textContent) || TITULOS[ruta.tipo] || '').trim();
+    if (texto) anuncia(anunciado && anunciado !== texto ? texto + '. ' + anunciado : texto);
+  };
   const muestra = () => {
     if (token !== tokenRender) return;
     if (!enPantalla) {
@@ -5691,6 +5814,7 @@ async function render() {
       ponFoco(foco);
     }
     completa();
+    if (!conserva) presentaVista();
   };
   main.muestra = muestra;
   main.avisoCopia = avisoCopia;
@@ -5765,5 +5889,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   else init();
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos };
+  module.exports = { tituloConRegion, urlWidget, codigoWidget, copiaTexto, abreDialogoWidget, botonWidget, urlIcs, enlaceIcs, ayudaIcs, esperaDeReintento, esperaDeRed, compruebaDirecto, bandaCopia, tablaOficial, apiGet, apiRaiz, conSignal, pideCalendario, enTandas, finDeLiga, sumaSabida, hechosDePlantilla, alcanceEstimacion, coberturaGrupo, estadoPartido, filtraCalendario, categoriaDe, parseHash, qs, normaliza, iniciales, pct, sumaDias, fechaCorta, fechaIsoCorta, diaMadrid, parseId, horaValida, numeroFinito, normalizaMatriz, normalizaTerna, reparteAnchos, claseAlturaBarra, claseCalorMatriz, prediccionMini, agruparCompeticiones, resumenEquipo, filtraResultadosBusqueda, esJugado, etiquetaTerritorioPartido, nombreBonito, recursoInstantanea, TIPOS_BUSQUEDA, plural, sinRepetidos, temporadaDe, filaVigente, traeFilaVigente, golesTexto, errorDeFechas, describeError, conservaPosicion, estadoBusqueda, fechaHora, empezado, cuandoJuega, jornadaDePronostico, jornadaPorFecha, mapaPredicciones, crucesPorJugar, participacion, enPropia, presentaNombres, situaPestanaActiva, cifrasCatalogo, rangoResultados, restauraScroll, vistaCalendario, repinta, nombreFederacion, filaHistorialMovil, goleadoresDe, agrupaCambios, claveMomento, rangosRapidos, nombreGrupo, indexaFases, limpiaSubtitulo, coincideGrupo, nivelDe, nivelCoincide, generoDe, diferenciaTexto, saneaGuardados, textoCategoria, etiquetaDivision, cuentaGrupos, avisosMarcador, formaCuadra, PORTALES, urlPortal, rutaConPortal, cuentaAtajo, catalogoDe, guardadosDe, TEXTO_RESOLUCION, FECHA_SUSPENSION_COVID, TEXTO_NO_DISPUTADO_COVID, TEXTO_CATEGORIA_SIN_RESULTADOS, esEdicionZagalin, esCategoriaSinResultadosGrupo, esCompeticionSuspendidaCovid, motivoSinResultado, textoMotivoSinResultado, esPartidoPendiente, esFechaIsoValida, normalizaSemana, semanaAnterior, semanaSiguiente, esFinDeSemana, esPendienteDesignacion, etiquetaRolArbitro, arbitrosDePartido, normalizaPartidoAgenda, estadoPartidoAgenda, agrupaAgendaPorDia, detectaSolapamientosCampo, campoEnPortal, filtraCamposMapa, claveUbicacionCampo, agrupaCamposPorUbicacion, mediaPorActa, rangoSemanaTexto, ultimaFechaFicha, listaResultados, vistaEquipo, vistaCompeticion, vistaArbitro, vistaCampo, vistaCampos, vistaGuardados };
 }
