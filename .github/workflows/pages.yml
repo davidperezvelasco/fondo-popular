@@ -41,8 +41,8 @@ jobs:
               raise SystemExit("Configura el origen HTTPS aprobado (vars.API_ORIGIN)")
           out = Path("_site")
           out.mkdir()
-          htmls = ("index.html", "castilla-y-leon/index.html", "extremadura/index.html", "404.html")
-          for f in (*htmls, "estilo.css", "front.js"):
+          htmls = ("index.html", "castilla-y-leon/index.html", "extremadura/index.html", "404.html", "widget/widget.html")
+          for f in (*htmls, "estilo.css", "front.js", "widget/widget.js", "widget/widget.css"):
               p = Path(f)
               if p.is_symlink() or not p.is_file():
                   raise SystemExit(f)
@@ -53,10 +53,12 @@ jobs:
                   assert "127.0.0.1" not in data
                   data = data.replace("https://api.example.invalid", api)
                   assert "https://api.example.invalid" not in data
-              if f == "front.js":
+              if f.endswith(".js"):
                   assert "innerHTML" not in data
               (out / f).parent.mkdir(exist_ok=True)
               (out / f).write_text(data, encoding="utf-8")
+          # El widget insertable se abre como /widget/?…: su documento es también el índice de la carpeta.
+          shutil.copy2(out / "widget/widget.html", out / "widget/index.html")
           (out / "config.json").write_text(
               json.dumps({"api": api + "/api/v1", "instantanea": "./instantanea"}),
               encoding="utf-8")

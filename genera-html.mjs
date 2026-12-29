@@ -40,7 +40,7 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <link rel="preconnect" href="${API}" crossorigin>
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${url}">
@@ -117,7 +117,7 @@ salidas['404.html'] = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <meta name="theme-color" content="#11181F">
   <meta name="robots" content="noindex">
   <title>Página no encontrada — Fondo Popular</title>

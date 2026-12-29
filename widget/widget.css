@@ -1,0 +1,118 @@
+/* Widget insertable de Fondo Popular. Adaptable desde 240 px; sin estilos en línea. */
+:root {
+  --fondo: #FFFFFF;
+  --sutil: #F0F3F6;
+  --borde: #E1E6EB;
+  --texto: #1A2027;
+  --suave: #5B6876;
+  --accion: #0B7285;
+  --aviso: #7F5700;
+  --aviso-suave: #FFF4DC;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #151D25;
+    --sutil: #1B252F;
+    --borde: #2A3743;
+    --texto: #E9EEF3;
+    --suave: #93A1AF;
+    --accion: #48BDD1;
+    --aviso: #E3B34E;
+    --aviso-suave: #3A2C10;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #151D25;
+  --sutil: #1B252F;
+  --borde: #2A3743;
+  --texto: #E9EEF3;
+  --suave: #93A1AF;
+  --accion: #48BDD1;
+  --aviso: #E3B34E;
+  --aviso-suave: #3A2C10;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+main { padding: 10px 12px; }
+a { color: var(--accion); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.suave { color: var(--suave); font-size: 12px; }
+.cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cabecera h1 { margin: 0; font-size: 16px; }
+.cabecera p { margin: 2px 0 0; }
+button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--accion);
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 4px 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+button[disabled] { opacity: .6; cursor: default; }
+.estado { margin: 12px 0; }
+h2 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--suave);
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-top: 1px solid var(--borde); }
+.partido {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  gap: 2px 10px;
+  padding: 8px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.partido:hover { background: var(--sutil); }
+.hora { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hora.sin { font-size: 11px; font-weight: 500; color: var(--suave); }
+.equipo { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.goles { font-variant-numeric: tabular-nums; }
+.contexto { display: block; color: var(--suave); font-size: 12px; }
+.marca {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--aviso-suave);
+  color: var(--aviso);
+  font-size: 12px;
+}
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--borde);
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 319px) {
+  main { padding: 8px; }
+  .partido { grid-template-columns: minmax(0, 1fr); }
+}

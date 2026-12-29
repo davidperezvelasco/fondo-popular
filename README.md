@@ -11,6 +11,24 @@ Cada portal fija la federación en `<html data-federacion>` y filtra portada, bu
 próximos, calendario y guardados. Los HTML, el 404, el sitemap y `robots.txt` los escribe `genera-html.mjs`:
 no se editan a mano (`node genera-html.mjs`; con `--comprueba` sólo verifica que están al día).
 
+## Widget insertable
+
+`/widget/` es una página aparte (`widget/widget.html`, `widget.js`, `widget.css`; no carga `front.js`) que
+pinta `GET /api/v1/widget` para incrustarla en otra web. Sin cookies, almacenamiento ni analítica y con `noindex`.
+
+```html
+<iframe src="https://davidperezvelasco.github.io/fondo-popular/widget/?equipos=20325&amp;cantidad=5"
+        title="Próximos partidos" width="100%" height="420" loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        style="border:0;max-width:640px"></iframe>
+```
+
+Parámetros: `clubes`, `equipos` (id de inscripción), `grupos`, `competiciones` (ids por comas; 12 en total),
+`categorias` (sólo filtra clubes), `rango` (`proximos`, `hoy`, `finde`, `semana`), `cantidad` (1–20) y `tema`
+(`claro` u `oscuro`; sin él, el del sistema). `allow-same-origin` es necesario: sin él la API responde 403.
+El workflow lo publica y copia `widget.html` como `widget/index.html`. `genera-html.mjs` no lo genera.
+**Pendiente:** botón «Insertar widget» en equipo, club y competición (`front.js`).
+
 ## Buscadores y enlaces compartidos
 
 Las tres páginas tienen URL canónica bajo `/fondo-popular/`, título y descripción propios, datos
@@ -52,8 +70,8 @@ el servidor; el front solo lee `config.json`.
 1. Repositorio limpio y público: <https://github.com/davidperezvelasco/fondo-popular>.
 2. Copiar a su raíz los HTML (`index.html`, `404.html`, `castilla-y-leon/`, `extremadura/`), `sitemap.xml`,
    `robots.txt`, `favicon.svg`, `og-image.png`, `campos-mapa.json`, `vendor/leaflet/`, `genera-html.mjs`,
-   `actualiza-instantanea.mjs`, `estilo.css`, `front.js` y `.github/workflows/`.
-   Sin `actualiza-instantanea.mjs` el workflow falla y no publica nada.
+   `actualiza-instantanea.mjs`, `estilo.css`, `front.js`, `widget/` y `.github/workflows/`.
+   Sin `actualiza-instantanea.mjs` o sin `widget/` el workflow falla y no publica nada.
 3. Variable `vars.API_ORIGIN=https://servidor.tail4263a0.ts.net`.
 4. Workflow manual `Fondo Popular` (rama `main`) que construye `_site` y despliega en Pages.
    El workflow sustituye `__VERSION__` por el id de la ejecución para evitar caché vieja de CSS/JS.
