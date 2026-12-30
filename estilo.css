@@ -772,6 +772,27 @@ html[data-federacion] .cabecera { border-bottom: 3px solid var(--accion); }
 .portada-general .fed-acceso strong { font-size: 24px; letter-spacing: -.02em; }
 .fed-acceso[data-portal="castilla-leon"] { border-top-color: #84244A; }
 .fed-acceso[data-portal="extremadura"] { border-top-color: #00664F; }
+
+/* Publicidad local: solo se monta si patrocinios.json está activo y hay campaña vigente. */
+.publicidad {
+  padding: 10px 12px; border: 1px dashed var(--borde-fuerte); border-radius: var(--radio);
+  background: var(--fondo-sutil); color: var(--texto);
+}
+.publicidad .pub-contenido, .publicidad .pub-enlace { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: inherit; }
+.pub-etiqueta { align-self: flex-start; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-suave); }
+.pub-imagen { display: block; max-width: 100%; height: auto; border-radius: var(--radio-sm); }
+.pub-texto { font-size: 13px; font-weight: 600; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.pub-enlace:hover .pub-texto { color: var(--accion); }
+.publicidad-lateral-escritorio { display: none; }
+@media (min-width: 1500px) and (min-height: 700px) {
+  .publicidad-lateral-escritorio {
+    display: block; position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+    width: 160px; z-index: 5; box-shadow: var(--sombra, 0 2px 10px rgba(0, 0, 0, .12));
+  }
+}
+@media (max-width: 700px) {
+  .publicidad { padding: 8px 10px; }
+}
 .pie a { color: inherit; text-decoration: underline; }
 @media (max-width: 700px) {
   html .boton-tema { margin-left: 0; }
@@ -983,11 +1004,15 @@ html[data-tema="oscuro"] .agenda-controles button.pastilla.activa { color: #0E13
   padding: 2px 8px; border-radius: 999px; background: var(--empate-suave);
 }
 .agenda-equipos {
-  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   font-size: 15px; font-weight: 700; line-height: 1.3;
 }
-.agenda-equipo { color: var(--texto); overflow-wrap: anywhere; }
+.agenda-equipo { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); overflow-wrap: anywhere; }
+.agenda-equipo-nombre { min-width: 0; overflow-wrap: anywhere; }
 a.agenda-equipo:hover { color: var(--accion); }
+.escudo-agenda { width: 24px; height: 24px; flex: 0 0 24px; font-size: 9px; }
+.agenda-partido-compacto .escudo-agenda { width: 20px; height: 20px; flex-basis: 20px; }
+.agenda-partido-compacto .agenda-equipo { gap: 5px; }
 .agenda-vs { color: var(--texto-suave); font-weight: 500; }
 .agenda-comp { line-height: 1.35; overflow-wrap: anywhere; }
 .agenda-pie {
@@ -999,6 +1024,61 @@ a.agenda-equipo:hover { color: var(--accion); }
 .agenda-detalle-item { overflow-wrap: anywhere; }
 .agenda-arb-item { display: inline; }
 .agenda-vacio { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Calendario semanal y historial de árbitro */
+.agenda-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+.agenda-semana-finde { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.agenda-semana-dia {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 8px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.agenda-semana-finde-dia { border-top: 3px solid var(--accion); }
+.agenda-semana-hoy { box-shadow: inset 0 0 0 2px var(--accion); }
+.agenda-semana-dia-cab { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 24px; }
+.agenda-semana-dia-cab h3 { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 800; color: var(--texto-medio); }
+.agenda-semana-partidos { display: flex; flex-direction: column; gap: 6px; }
+.agenda-semana-vacio { margin: 0; padding: 4px 0; font-size: 12px; color: var(--texto-suave); }
+.cal-partido {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 7px;
+  background: var(--fondo-sutil); border: 1px solid var(--borde); border-radius: var(--radio-sm);
+}
+.cal-cab { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cal-cab .agenda-hora { padding: 1px 5px; font-size: 11px; }
+.cal-cab .agenda-rol { padding: 1px 5px; font-size: 10px; }
+.cal-cat {
+  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+  background: var(--accion-suave); color: var(--accion); font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+.cal-marcador-linea { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cal-marcador-linea .agenda-marcador, .cal-marcador-linea .agenda-estado { padding: 1px 5px; font-size: 11px; }
+.cal-equipos { display: flex; flex-direction: column; gap: 3px; }
+.cal-equipo-fila { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+.cal-equipo {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: var(--texto);
+  font-size: 12.5px; font-weight: 700; line-height: 1.2;
+}
+a.cal-equipo:hover { color: var(--accion); }
+.cal-equipo-nombre { min-width: 0; overflow-wrap: anywhere; }
+.cal-goles { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cal-partido .escudo-agenda { width: 18px; height: 18px; flex-basis: 18px; font-size: 8px; }
+.cal-comp { font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+.cal-pie { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; font-size: 11px; line-height: 1.25; }
+.cal-pie > span { min-width: 0; overflow-wrap: anywhere; }
+.cal-pie .enlace-ver { flex: 0 0 auto; }
+.hist-partido { display: flex; flex-direction: column; gap: 2px; }
+.hist-equipo { display: flex; align-items: center; min-width: 0; }
+.hist-equipo .cal-equipo { font-size: 13px; }
+.hist-equipo .escudo-agenda { width: 20px; height: 20px; flex-basis: 20px; font-size: 8px; }
+.hist-fecha, .hist-res { white-space: nowrap; }
+.hist-fecha .sub { font-weight: 400; }
+.tabla-historial .agenda-rol { font-size: 11px; padding: 1px 6px; }
+.hist-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 1120px) {
+  .agenda-semana { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .agenda-semana, .agenda-semana-finde { grid-template-columns: 1fr; }
+}
 
 /* Mapa de campos */
 .campos-barra {
@@ -1068,6 +1148,20 @@ html[data-tema="oscuro"] .campo-chip.activo { color: #0E1318; }
 .campo-boton-lista:hover { border-color: var(--accion); background: var(--accion-suave); }
 .campo-boton-lista strong { font-size: 13.5px; }
 .campos-panel .tarjeta { box-shadow: none; }
+.campo-equipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 18px; }
+.campo-equipo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--borde); min-width: 0; }
+.campo-equipo-principal { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.campo-equipo-texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.campo-equipo-nombre { font-size: 13.5px; font-weight: 700; overflow-wrap: anywhere; }
+.escudo-campo-equipo { width: 26px; height: 26px; flex-basis: 26px; font-size: 9px; }
+.campo-equipo-partidos { white-space: nowrap; }
+.campos-resultado { display: flex; flex-direction: column; }
+.campos-resultado-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--borde); flex-wrap: wrap; }
+.campos-resultado-item:first-child { border-top: 0; }
+.campos-resultado-info { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1 1 220px; }
+.campos-resultado-info strong { font-size: 14px; overflow-wrap: anywhere; }
+.campos-resultado-equipos { font-size: 12.5px; color: var(--texto-medio); overflow-wrap: anywhere; }
+.campos-resultado-acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* Ajustes Leaflet para tema claro/oscuro y contención */
 .leaflet-container { font-family: inherit; }

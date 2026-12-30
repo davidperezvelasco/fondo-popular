@@ -1,0 +1,48 @@
+{
+  "activo": false,
+  "nota": "Patrocinio directo local. Pon activo=true y una campaña con activa=true, fechas (AAAA-MM-DD), portal y espacio para mostrarla. Las imágenes deben estar en patrocinios/ y ser propias; sin cookies, scripts ni terceros.",
+  "campanas": [
+    {
+      "id": "ejemplo-apagado",
+      "activa": false,
+      "fed": "castilla-leon",
+      "vistas": ["inicio"],
+      "espacio": "inicio-entre-secciones",
+      "desde": null,
+      "hasta": null,
+      "prioridad": 1,
+      "imagen": "patrocinios/ejemplo-escritorio.png",
+      "imagenMovil": "patrocinios/ejemplo-movil.png",
+      "texto": "Tu negocio aquí · Patrocina el fútbol de tu zona",
+      "destino": null
+    },
+    {
+      "id": "ejemplo-lateral-apagado",
+      "activa": false,
+      "fed": "castilla-leon",
+      "vistas": ["inicio"],
+      "espacio": "lateral-escritorio",
+      "desde": null,
+      "hasta": null,
+      "prioridad": 1,
+      "imagen": null,
+      "imagenMovil": null,
+      "texto": "Espacio lateral para publicidad local",
+      "destino": null
+    },
+    {
+      "id": "ejemplo-pie-apagado",
+      "activa": false,
+      "fed": "castilla-leon",
+      "vistas": ["inicio"],
+      "espacio": "pie-vista",
+      "desde": null,
+      "hasta": null,
+      "prioridad": 1,
+      "imagen": null,
+      "imagenMovil": null,
+      "texto": "Espacio de pie para publicidad local",
+      "destino": null
+    }
+  ]
+}

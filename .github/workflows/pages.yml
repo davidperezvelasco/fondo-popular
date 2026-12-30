@@ -67,10 +67,13 @@ jobs:
               if p.is_symlink() or not p.is_file():
                   raise SystemExit(icon)
               shutil.copy2(p, out / icon)
-          for extra in ("robots.txt", "sitemap.xml", "favicon.svg", "og-image.png", "campos-mapa.json"):
+          for extra in ("robots.txt", "sitemap.xml", "favicon.svg", "og-image.png", "campos-mapa.json", "patrocinios.json"):
               ep = Path(extra)
               if ep.is_file():
                   shutil.copy2(ep, out / extra)
+          patrocinios = Path("patrocinios")
+          if patrocinios.is_dir():
+              shutil.copytree(patrocinios, out / "patrocinios", dirs_exist_ok=True)
           vendor = Path("vendor/leaflet")
           if vendor.is_dir():
               shutil.copytree(vendor, out / "vendor/leaflet", dirs_exist_ok=True)

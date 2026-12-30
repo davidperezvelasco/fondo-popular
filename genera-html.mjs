@@ -55,8 +55,9 @@ function iconos(raiz) {
 const ALT = 'Fondo Popular — Resultados y horarios del fútbol federado de Castilla y León y Extremadura';
 const sitioWeb = { '@type': 'WebSite', '@id': SITIO + '#website', name: 'Fondo Popular', url: SITIO, inLanguage: 'es-ES' };
 
-function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
+function documento({ codigo = '', slug = '', titulo, descripcion, h1, robots = 'index,follow', canonical = '' }) {
   const url = SITIO + (slug ? slug + '/' : '');
+  const canonica = canonical || url;
   const raiz = slug ? '../' : './';
   const ld = '\n  ' + JSON.stringify({
     '@context': 'https://schema.org',
@@ -74,8 +75,8 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'sha256-${sha}'; style-src 'self'; style-src-attr 'none'; connect-src 'self' ${API}; img-src 'self' ${API} https://tile.openstreetmap.org data:; font-src 'none'; object-src 'none'; worker-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
   <link rel="preconnect" href="${API}" crossorigin>
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="${url}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${canonica}">
   <meta name="theme-color" content="${TEMA}">
   <meta name="application-name" content="${MANIFEST.name}">
   <meta name="mobile-web-app-capable" content="yes">
@@ -127,8 +128,7 @@ function documento({ codigo = '', slug = '', titulo, descripcion, h1 }) {
 
 const lista = Object.values(PORTALES);
 function aPortales(raiz, actual) {
-  const inicio = actual === '' ? '' : `<li><a href="${raiz}">Portada de Fondo Popular</a></li>`;
-  return '<ul>' + inicio + lista.filter((p) => p.codigo !== actual)
+  return '<ul>' + lista.filter((p) => p.codigo !== actual)
     .map((p) => `<li><a href="${raiz}${p.slug}/">Fútbol de ${p.nombre}</a></li>`).join('') + '</ul>';
 }
 const descripciones = {
@@ -139,8 +139,10 @@ const salidas = {
   'site.webmanifest': JSON.stringify(MANIFEST, null, 2) + '\n',
   'index.html': documento({
     titulo: 'Fondo Popular — Fútbol federado de Castilla y León y Extremadura',
-    descripcion: 'Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. Busca tu equipo, mira la clasificación y encuentra el campo del partido.',
+    descripcion: 'Consulta resultados y horarios del fútbol federado de Castilla y León y Extremadura. El inicio lleva a Castilla y León; Extremadura tiene su propia portada.',
     h1: 'Fondo Popular — Fútbol federado de Castilla y León y Extremadura',
+    robots: 'noindex,follow',
+    canonical: SITIO + 'castilla-y-leon/',
   }),
 };
 for (const p of lista) {
@@ -174,7 +176,7 @@ salidas['404.html'] = `<!doctype html>
 `;
 salidas['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...lista.map((p) => p.slug + '/')].map((r) => `  <url><loc>${SITIO}${r}</loc></url>`).join('\n')}
+${lista.map((p) => `  <url><loc>${SITIO}${p.slug}/</loc></url>`).join('\n')}
 </urlset>
 `;
 salidas['robots.txt'] = `User-agent: *
