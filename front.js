@@ -1459,6 +1459,24 @@ function recuerda(clave, valor) {
   if (memoria.size > MAX_RECORDADAS) memoria.delete(memoria.keys().next().value);
   return valor;
 }
+/* No redirigir a ciegas a la versión del servidor: si el servidor está apagado (p. ej. la guardia de
+ * batería lo apagó) Pages debe quedarse con su copia de respaldo en vez de mandar al visitante a una
+ * dirección inaccesible. La sonda no-cors solo distingue «responde» de «no responde». */
+let sondaServidor = { t: 0, v: false };
+async function servidorResponde() {
+  if (!ORIGIN || typeof fetch === 'undefined') return false;
+  if (Date.now() - sondaServidor.t < 5000) return sondaServidor.v;
+  try {
+    const opciones = { mode: 'no-cors', cache: 'no-store', credentials: 'omit' };
+    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opciones.signal = AbortSignal.timeout(2500);
+    const r = await fetch(ORIGIN + '/api/v1/publico/catalogo-resumen', opciones);
+    sondaServidor = { t: Date.now(), v: Boolean(r) };
+    return sondaServidor.v;
+  } catch {
+    sondaServidor = { t: Date.now(), v: false };
+    return false;
+  }
+}
 async function apiGet(recurso, ttl = TTL_DEFECTO) {
   await obtenerConfig();
   const clave = 'a:' + recurso;
@@ -1481,7 +1499,7 @@ async function apiGet(recurso, ttl = TTL_DEFECTO) {
        * ese salto: se abre sola en vez de dejar una copia parada. */
       if (e && (e.red || !e.status || transitorio(e.status)) && !enDirecto() && ORIGIN && typeof location !== 'undefined') {
         const permiso = await estadoPermisoRed();
-        if (permiso && permiso !== 'granted') {
+        if (permiso && permiso !== 'granted' && await servidorResponde()) {
           location.replace(ORIGIN + (PORTAL ? '/' + PORTAL.slug + '/' : '/') + (location.hash || ''));
           return new Promise(() => {});
         }
