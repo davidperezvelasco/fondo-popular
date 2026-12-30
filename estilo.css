@@ -1260,4 +1260,5 @@ main.pagina > ul a { display: inline-flex; align-items: center; min-height: 36px
 .traspaso-lista li { overflow-wrap: anywhere; }
 .traspaso-confirmacion { margin-top: 10px; }
 .traspaso-confirmacion .traspaso-acciones { margin-top: 8px; }
+.avisos-push-acciones { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .seguimiento-nota { margin: 0; }

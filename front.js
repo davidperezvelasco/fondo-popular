@@ -51,6 +51,9 @@ const PORTALES = {
 };
 const CON_PAGINA = typeof document !== 'undefined' && Boolean(document.documentElement);
 const PORTAL = (CON_PAGINA && PORTALES[(document.documentElement.dataset || {}).federacion]) || null;
+/* Avisos push sin cuenta (R5): piloto sólo en Pages y con el service worker en la raíz de la web. */
+const ORIGEN_PUSH = 'https://davidperezvelasco.github.io';
+const VAPID_PUBLICA_AVISOS = 'BLJaq2YbbTACIZzifZKVRuUwTHSUxBXnggTZCO42wxaxEk3wRrznbZJDBVzqCjSHEMJmU-lchVwkJM_lEkZF3u8';
 /* Raíz de la web (la carpeta de front.js): vale igual en Pages (/fondo-popular/) y en el servidor (/). */
 const BASE_APP = CON_PAGINA && document.currentScript && document.currentScript.src
   ? new URL('.', document.currentScript.src).href : './';
@@ -4894,6 +4897,166 @@ async function vistaJugador(cont, token, ruta) {
   if (bloqueOtros) bloques.push(bloqueOtros);
   cont.appendChild(h('div', { class: 'pila' }, ...bloques));
 }
+/* ---------- avisos push sin cuenta (sólo Pages) ---------- */
+function avisosEnEsteOrigen() {
+  return typeof location !== 'undefined' && location.origin === ORIGEN_PUSH;
+}
+function avisosSoportados() {
+  return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+function equiposParaAvisos(g) {
+  return sinEquiposRepetidos(g && g.equipos).map((x) => equipoEfectivo(x))
+    .filter((id) => Number.isInteger(id) && id > 0).slice(0, 12);
+}
+function bytesBase64Url(texto) {
+  const limpio = String(texto || '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(limpio + '='.repeat((4 - (limpio.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+function textoErrorAvisos(e) {
+  const codigo = e && e.codigo;
+  if (codigo === 'avisos_apagados') return 'Los avisos todavía están apagados en el servidor. Inténtalo cuando estén activados.';
+  if (codigo === 'avisos_completos') return 'Se ha alcanzado el límite de suscripciones del piloto.';
+  if (e && e.status === 429) return 'Demasiados intentos seguidos. Espera un poco y vuelve a probar.';
+  if (e && e.status === 403) return 'Los avisos solo se pueden activar desde la web pública de Pages.';
+  return 'No se han podido activar los avisos. Comprueba la conexión e inténtalo de nuevo.';
+}
+async function pideAvisos(ruta, cuerpo) {
+  await obtenerConfig();
+  const url = ORIGIN + '/api/v1/publico/avisos' + (ruta || '');
+  let r;
+  try {
+    r = await fetch(url, {
+      method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo),
+    });
+  } catch {
+    const err = new Error('sin respuesta'); err.status = 0; throw err;
+  }
+  if (r.ok) return;
+  let codigo = '';
+  try { const obj = await r.json(); codigo = obj && obj.error && obj.error.codigo || ''; } catch { /* sin cuerpo */ }
+  const err = new Error(codigo || ('error ' + r.status));
+  err.status = r.status; err.codigo = codigo;
+  throw err;
+}
+async function registraAvisos(equipos) {
+  if (!avisosEnEsteOrigen() || !avisosSoportados()) throw Object.assign(new Error('no soportado'), { codigo: 'no_soportado' });
+  if (!equipos.length) throw Object.assign(new Error('sin equipos'), { codigo: 'sin_equipos' });
+  if (Notification.permission !== 'granted') {
+    const permiso = await Notification.requestPermission();
+    if (permiso !== 'granted') throw Object.assign(new Error('permiso'), { codigo: 'permiso' });
+  }
+  await navigator.serviceWorker.register(enBase('sw.js'), { scope: enBase('') });
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytesBase64Url(VAPID_PUBLICA_AVISOS) });
+  }
+  await pideAvisos('', { suscripcion: sub.toJSON(), equipos, tipos: ['resultado', 'horario'] });
+  try { localStorage.setItem('fp:avisos:equipos', equipos.slice().sort((a, b) => a - b).join(',')); } catch { /* sin almacenamiento */ }
+  return sub;
+}
+async function quitaAvisos() {
+  if (!avisosSoportados()) return;
+  const reg = await navigator.serviceWorker.getRegistration(enBase(''));
+  const sub = reg ? await reg.pushManager.getSubscription() : null;
+  if (sub) {
+    await pideAvisos('/baja', { endpoint: sub.endpoint });
+    await sub.unsubscribe();
+  }
+  try { localStorage.removeItem('fp:avisos:equipos'); } catch { /* sin almacenamiento */ }
+}
+function bloqueAvisosPush(g, token) {
+  if (!avisosEnEsteOrigen()) return null;
+  const caja = h('div', { class: 'pila u-gap-10' });
+  const pintar = (nodo) => {
+    if (token !== tokenRender) return;
+    vacia(caja); caja.appendChild(nodo);
+  };
+  const pintarError = (texto) => {
+    vacia(caja);
+    caja.appendChild(h('p', { class: 'aviso aviso-error', role: 'alert' }, texto));
+    pintarBoton(caja);
+  };
+  const pintarBoton = (destino, texto = 'Avisarme de resultados y horarios') => {
+    const equipos = equiposParaAvisos(g);
+    const boton = h('button', {
+      type: 'button', class: 'boton', 'data-foco': 'guardados-avisos',
+      disabled: !equipos.length,
+      onclick: async () => {
+        boton.disabled = true; boton.textContent = 'Activando avisos…';
+        try {
+          await registraAvisos(equipos);
+          anuncia('Avisos activados.');
+          await pintaEstado();
+        } catch (e) {
+          if (e && e.codigo === 'permiso') pintar(h('p', { class: 'sub' }, 'No se ha dado permiso para mostrar notificaciones. Puedes cambiar el permiso en los ajustes del navegador.'));
+          else if (e && e.codigo === 'sin_equipos') pintar(h('p', { class: 'sub' }, 'Guarda primero algún equipo para recibir sus avisos.'));
+          else pintarError(textoErrorAvisos(e));
+        }
+      },
+    }, texto);
+    destino.appendChild(h('div', { class: 'avisos-push-acciones' }, boton,
+      h('span', { class: 'sub' }, equipos.length ? plural(equipos.length, 'equipo guardado', 'equipos guardados') + ' en este portal' : 'Guarda un equipo para activar los avisos.')));
+  };
+  const pintarEstado = async () => {
+    if (!avisosSoportados()) {
+      pintar(h('p', { class: 'sub' }, 'Este navegador no permite avisos push. En iPhone o iPad, añade la web a la pantalla de inicio (iOS 16.4 o posterior).'));
+      return;
+    }
+    const equipos = equiposParaAvisos(g);
+    if (Notification.permission === 'denied') {
+      pintar(h('p', { class: 'sub' }, 'Los avisos están bloqueados en este navegador. Puedes permitirlos en los ajustes del sitio y volver a intentarlo.'));
+      return;
+    }
+    let reg = null;
+    try { reg = await navigator.serviceWorker.getRegistration(enBase('')); } catch { reg = null; }
+    let sub = reg ? await reg.pushManager.getSubscription() : null;
+    if (sub) {
+      const firma = equipos.slice().sort((a, b) => a - b).join(',');
+      let guardada = '';
+      try { guardada = localStorage.getItem('fp:avisos:equipos') || ''; } catch { /* sin almacenamiento */ }
+      if (equipos.length && guardada !== firma) {
+        try { await registraAvisos(equipos); } catch { /* se reintentará al pulsar actualizar */ }
+      }
+      const estado = h('span', { class: 'sub' },
+        equipos.length
+          ? 'Avisos activados para ' + plural(equipos.length, 'equipo', 'equipos') + '. Te avisaremos del resultado y de los cambios de hora; no se envían de 22:00 a 09:00.'
+          : 'Avisos activados, pero no tienes equipos guardados en este portal.');
+      const actualizar = h('button', {
+        type: 'button', class: 'boton-secundario', 'data-foco': 'guardados-avisos-actualizar',
+        disabled: !equipos.length,
+        onclick: async (ev) => {
+          const b = ev.currentTarget; b.disabled = true; b.textContent = 'Actualizando…';
+          try { await registraAvisos(equipos); anuncia('Avisos actualizados.'); await pintaEstado(); }
+          catch (e) { pintarError(textoErrorAvisos(e)); }
+        },
+      }, 'Actualizar equipos de los avisos');
+      const quitar = h('button', {
+        type: 'button', class: 'boton-fantasma', 'data-foco': 'guardados-avisos-quitar',
+        onclick: async (ev) => {
+          const b = ev.currentTarget; b.disabled = true; b.textContent = 'Quitando…';
+          try { await quitaAvisos(); anuncia('Avisos desactivados.'); await pintaEstado(); }
+          catch (e) { pintarError(textoErrorAvisos(e)); }
+        },
+      }, 'Quitar avisos');
+      pintar(h('div', { class: 'pila u-gap-8' }, estado, h('div', { class: 'avisos-push-acciones' }, actualizar, quitar)));
+      return;
+    }
+    if (!equipos.length) {
+      pintar(h('p', { class: 'sub' }, 'Guarda algún equipo y podrás activar avisos de resultado y cambio de hora, sin cuenta y sin cookies.'));
+      return;
+    }
+    pintar(h('p', { class: 'sub' }, 'Avisos de resultado y cambio de hora de tus equipos guardados, sin cuenta. El permiso solo se pide al pulsar; no se envían de 22:00 a 09:00.'));
+    pintarBoton(caja);
+  };
+  const nodo = h('section', null,
+    h('h2', null, 'Avisos de tus equipos'),
+    h('div', { class: 'tarjeta tarjeta-pad u-mt-8 pila u-gap-10', 'data-foco': 'guardados-avisos-zona' }, caja));
+  pintarEstado().catch(() => pintar(h('p', { class: 'sub' }, 'No se pudo consultar el estado de los avisos.')));
+  return nodo;
+}
 async function vistaGuardados(cont, token, avisoCambio = null, ruta = null) {
   ponTitulo('Guardados — Fondo Popular');
   const params = ruta && ruta.params ? ruta.params : null;
@@ -5080,6 +5243,7 @@ async function vistaGuardados(cont, token, avisoCambio = null, ruta = null) {
       },
       ruta: (x) => '/equipo/' + equipoEfectivo(x),
     }),
+    bloqueAvisosPush(g, token),
     h('section', null,
       h('h2', null, 'Compartir o traspasar guardados'),
       h('div', { class: 'tarjeta tarjeta-pad u-mt-8 traspaso' },

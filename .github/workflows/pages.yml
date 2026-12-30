@@ -42,7 +42,7 @@ jobs:
           out = Path("_site")
           out.mkdir()
           htmls = ("index.html", "castilla-y-leon/index.html", "extremadura/index.html", "404.html", "widget/widget.html")
-          for f in (*htmls, "estilo.css", "front.js", "widget/widget.js", "widget/widget.css"):
+          for f in (*htmls, "estilo.css", "front.js", "sw.js", "widget/widget.js", "widget/widget.css"):
               p = Path(f)
               if p.is_symlink() or not p.is_file():
                   raise SystemExit(f)
